@@ -275,6 +275,7 @@ export default function MarketPulseRadar() {
             </Link>
             <Link
               href={getLocalizedPath(carbonAlertEvent.ctaLink || '/compare/gemini-4-carbon-vs-claude-sonnet-5.5/')}
+              prefetch={false}
               onClick={() =>
                 trackEvent('radar_featured_click', {
                   event_id: carbonAlertEvent.id,
@@ -388,6 +389,7 @@ export default function MarketPulseRadar() {
                 <div className="pt-2.5 border-t border-zinc-200/60 dark:border-zinc-800/60 flex items-center justify-between gap-2">
                   <Link
                     href={getLocalizedPath(primaryHref)}
+                    prefetch={false}
                     onClick={() =>
                       trackEvent('radar_featured_click', {
                         event_id: ev.id,
@@ -407,6 +409,7 @@ export default function MarketPulseRadar() {
                   {secondaryHref && secondaryLabel ? (
                     <Link
                       href={getLocalizedPath(secondaryHref)}
+                      prefetch={false}
                       onClick={() =>
                         trackEvent('radar_featured_click', {
                           event_id: ev.id,
@@ -496,6 +499,7 @@ export default function MarketPulseRadar() {
                 {hasModelLink ? (
                   <Link
                     href={getLocalizedPath(`/models/${item.modelId}/`)}
+                    prefetch={false}
                     className="inline-flex items-center gap-1 text-indigo-600 dark:text-indigo-400 hover:text-indigo-500 dark:hover:text-indigo-300 font-medium text-[11px] transition-colors"
                   >
                     <span>{radarT.viewDetails}</span>

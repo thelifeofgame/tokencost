@@ -29,7 +29,12 @@
     "gpt-6-astra",
     "claude-sonnet-5",
     "claude-haiku-4.5",
-    "claude-haiku-5.5"
+    "claude-haiku-5.5",
+    "gemini-3.8-flash",
+    "gemini-3.5-flash-lite",
+    "deepseek-v4-pro",
+    "deepseek-r1-0528",
+    "glm-5.2"
   ],
   "seed": [
     "gemini-4-neon-vs-gpt-6.2-sol",
@@ -484,7 +489,28 @@
     "gemini-2.5-flash-vs-mimo-v2.6-flash-mopd",
     "gpt-6.1-terra-vs-mimo-v2.6-flash-mopd",
     "gemini-4-neon-vs-mimo-v2.6-flash-mopd",
-    "claude-haiku-5.5-vs-mimo-v2.6-flash-mopd"
+    "claude-haiku-5.5-vs-mimo-v2.6-flash-mopd",
+    "gemini-2.5-pro-vs-gemini-3.8-flash",
+    "gemini-2.5-flash-vs-gemini-3.5-flash-lite",
+    "deepseek-r1-0528-vs-deepseek-v4-pro",
+    "deepseek-v4-pro-vs-glm-5.2",
+    "gemini-3.8-flash-vs-gpt-6.1-terra",
+    "deepseek-v4-pro-vs-o3",
+    "deepseek-r1-0528-vs-o3-mini",
+    "deepseek-v4.1-flash-vs-glm-5.2",
+    "gemini-3.5-flash-lite-vs-gpt-6.1-terra",
+    "deepseek-v4.1-flash-vs-gemini-3.8-flash",
+    "gemini-3.8-flash-vs-gemini-4-hydrogen",
+    "claude-sonnet-5.5-vs-gemini-3.8-flash",
+    "deepseek-v4.1-flash-vs-gemini-3.5-flash-lite",
+    "gemini-3.5-flash-lite-vs-gpt-4o-mini",
+    "claude-sonnet-5.5-vs-deepseek-v4-pro",
+    "deepseek-v4-pro-vs-gpt-6.2-sol",
+    "deepseek-r1-vs-deepseek-v4-pro",
+    "deepseek-r1-vs-deepseek-r1-0528",
+    "deepseek-r1-0528-vs-o3",
+    "claude-sonnet-5.5-vs-glm-5.2",
+    "glm-5.2-vs-gpt-6.2-sol"
   ],
   "searchConsole": []
 }

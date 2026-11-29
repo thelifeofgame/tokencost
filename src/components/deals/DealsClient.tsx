@@ -26,6 +26,7 @@ import {
 } from '@/types/deals';
 import { useI18n } from '@/i18n/I18nProvider';
 import { trackEvent } from '@/lib/analytics';
+import { getDealsPromoWindowState } from '@/lib/live-copy-helpers';
 import { getDealsFaqs } from '@/lib/deals-faq-data';
 import DealVendorCard from './DealVendorCard';
 import DealsComparisonTable from './DealsComparisonTable';
@@ -46,6 +47,7 @@ export default function DealsClient() {
   const [searchQuery, setSearchQuery] = useState('');
   const [viewMode, setViewMode] = useState<ViewMode>('cards');
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
+  const [utcDate, setUtcDate] = useState<string>(dealsPayload.lastVerifiedDate);
 
   // Read optional URL query params on client mount
   useEffect(() => {
@@ -64,6 +66,7 @@ export default function DealsClient() {
     if (c === 'all' || c === 'subscription' || c === 'api' || c === 'coding_agent') {
       setCategoryFilter(c);
     }
+    setUtcDate(new Date().toISOString().slice(0, 10));
     const v = sp.get('view');
     if (v === 'cards' || v === 'table') {
       setViewMode(v);
@@ -84,6 +87,7 @@ export default function DealsClient() {
   }, [providers]);
 
   const openAiBillingDate = providers.find(provider => provider.id === 'openai')?.billingChange.effectiveDate;
+  const windowState = getDealsPromoWindowState(utcDate, locale, dealsT);
 
   const filteredProviders = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -167,13 +171,26 @@ export default function DealsClient() {
             <span>Verified: {dealsPayload.lastVerifiedDate}</span>
           </span>
 
-          <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-mono font-medium bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/25 text-amber-800 dark:text-amber-300 tabular-nums whitespace-nowrap">
-            <CalendarClock className="h-3.5 w-3.5 shrink-0" />
-            <DealDeadline endsAt={dealsPayload.blackFridayDate} />
+          <span
+            className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-mono font-semibold border tabular-nums whitespace-nowrap max-w-full ${
+              windowState.isUrgentRose
+                ? 'border-rose-200 dark:border-rose-500/35 bg-rose-50 dark:bg-rose-500/15 text-rose-800 dark:text-rose-200'
+                : 'border-zinc-200 dark:border-zinc-700/80 bg-zinc-100 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300'
+            }`}
+          >
+            <CalendarClock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <span>
+              {windowState.pillLabel}
+              {windowState.phase === 'cyber_cutoff' ? ' · 2026-11-30' : ''}
+            </span>
           </span>
 
-          <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-mono font-medium bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300">
-            <span>{dealsT.heroBadge.replace('{date}', dealsPayload.lastVerifiedDate)}</span>
+          <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-mono font-medium bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 tabular-nums whitespace-nowrap max-w-full">
+            <span>
+              {dealsT.heroActiveTotalBadge
+                .replace('{active}', String(stats.active))
+                .replace('{total}', String(stats.total))}
+            </span>
           </span>
         </div>
 

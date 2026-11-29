@@ -14,7 +14,7 @@
       "freeTier": "Free ($0/mo): Unlimited everyday text chat with GPT-5.6 Luna and GPT-6 Luna in Codex desktop app.",
       "source": {
         "url": "https://chatgpt.com/pricing",
-        "verifiedAt": "2026-11-27"
+        "verifiedAt": "2026-11-29"
       },
       "affiliateUrl": null,
       "plans": [
@@ -38,7 +38,7 @@
             "Ad-supported or entry consumer tier"
           ],
           "url": "https://chatgpt.com/pricing",
-          "verifiedAt": "2026-11-27"
+          "verifiedAt": "2026-11-29"
         },
         {
           "name": "Plus",
@@ -62,7 +62,39 @@
             "Codex agent tasks"
           ],
           "url": "https://chatgpt.com/pricing",
-          "verifiedAt": "2026-11-27"
+          "verifiedAt": "2026-11-29"
+        },
+        {
+          "name": "Business",
+          "monthlyUSD": 25,
+          "monthlyUSDMax": 125,
+          "yearlyUSD": 240,
+          "monthlyCNY": null,
+          "yearlyCNY": null,
+          "limits": [
+            "Standard: $20/seat/mo annual ($240/yr) or $25/seat/mo monthly; Premium: $100/seat/mo annual ($1,200/yr) or $125/seat/mo monthly",
+            "2x included base usage + free 1.5x Fast mode through 2026-12-31 for new workspaces created Nov 23-30, 2026"
+          ],
+          "models": [
+            "GPT-6.2 Astra",
+            "GPT-6.2 Sol",
+            "GPT-6 Luna",
+            "Codex"
+          ],
+          "features": [
+            "Admin console, SSO & workspace data excluded from training",
+            "2x included usage & free 1.5x Fast mode through 2026-12-31 (signup cutoff 2026-11-30)",
+            "Shared custom GPTs, Connectors & Codex team workspace"
+          ],
+          "promo": {
+            "title": "New ChatGPT Business 2x Usage + Free 1.5x Fast Mode",
+            "signupDeadline": "2026-11-30",
+            "benefitEndsAt": "2026-12-31",
+            "eligibleScope": "New ChatGPT Business workspaces (Standard & Premium seats) created Nov 23-30, 2026",
+            "benefit": "2x included base usage + free 1.5x Fast mode (no credit drawdown) through 2026-12-31"
+          },
+          "url": "https://chatgpt.com/pricing",
+          "verifiedAt": "2026-11-29"
         },
         {
           "name": "Pro",
@@ -87,7 +119,7 @@
             "Bundled OpenAI API credits matching tier price"
           ],
           "url": "https://chatgpt.com/pricing",
-          "verifiedAt": "2026-11-27"
+          "verifiedAt": "2026-11-29"
         }
       ]
     },
@@ -104,7 +136,7 @@
       "freeTier": "Free ($0/mo): Limited usage every 5 hours and weekly; web, desktop, mobile, Artifacts, Claude Design/Slides/Docs.",
       "source": {
         "url": "https://claude.com/pricing",
-        "verifiedAt": "2026-11-27"
+        "verifiedAt": "2026-11-29"
       },
       "affiliateUrl": null,
       "plans": [
@@ -130,7 +162,7 @@
             "Research & Projects"
           ],
           "url": "https://claude.com/pricing",
-          "verifiedAt": "2026-11-27"
+          "verifiedAt": "2026-11-29"
         },
         {
           "name": "Max",
@@ -154,7 +186,7 @@
             "Priority access at peak times"
           ],
           "url": "https://claude.com/pricing",
-          "verifiedAt": "2026-11-27"
+          "verifiedAt": "2026-11-29"
         },
         {
           "name": "Ultra",
@@ -179,7 +211,7 @@
             "Highest priority compute & early feature access"
           ],
           "url": "https://claude.com/pricing",
-          "verifiedAt": "2026-11-27"
+          "verifiedAt": "2026-11-29"
         }
       ]
     },
@@ -197,7 +229,7 @@
       "freeTier": "Free ($0/mo): Gemini 4 Hydrogen in Gemini app and 15 GB Google storage.",
       "source": {
         "url": "https://one.google.com/about/google-ai-plans/",
-        "verifiedAt": "2026-11-27"
+        "verifiedAt": "2026-11-29"
       },
       "affiliateUrl": null,
       "plans": [
@@ -223,7 +255,7 @@
             "Flow & Whisk creative limits"
           ],
           "url": "https://one.google.com/about/google-ai-plans/",
-          "verifiedAt": "2026-11-27"
+          "verifiedAt": "2026-11-29"
         },
         {
           "name": "Google AI Pro",
@@ -248,7 +280,7 @@
             "Gemini in Workspace apps"
           ],
           "url": "https://one.google.com/about/google-ai-plans/",
-          "verifiedAt": "2026-11-27"
+          "verifiedAt": "2026-11-29"
         },
         {
           "name": "Google AI Ultra",
@@ -272,7 +304,7 @@
             "Priority early model access"
           ],
           "url": "https://one.google.com/about/google-ai-plans/",
-          "verifiedAt": "2026-11-27"
+          "verifiedAt": "2026-11-29"
         }
       ]
     },
@@ -287,7 +319,7 @@
       "freeTier": "Free ($0/mo): Basic Sonar search and limited daily Pro searches.",
       "source": {
         "url": "https://www.perplexity.ai/pro",
-        "verifiedAt": "2026-11-27"
+        "verifiedAt": "2026-11-29"
       },
       "affiliateUrl": null,
       "plans": [
@@ -317,7 +349,7 @@
             "Comet AI browser access"
           ],
           "url": "https://www.perplexity.ai/pro",
-          "verifiedAt": "2026-11-27"
+          "verifiedAt": "2026-11-29"
         },
         {
           "name": "Max",
@@ -343,7 +375,7 @@
             "Priority support & early labs"
           ],
           "url": "https://www.perplexity.ai/pro",
-          "verifiedAt": "2026-11-27"
+          "verifiedAt": "2026-11-29"
         }
       ]
     },
@@ -465,7 +497,7 @@
       "freeTier": "Free ($0/mo): Daily Grok access and starter Cursor coding agent allowance under The X Subscription.",
       "source": {
         "url": "https://grok.com/plans",
-        "verifiedAt": "2026-11-27"
+        "verifiedAt": "2026-11-29"
       },
       "affiliateUrl": null,
       "plans": [
@@ -490,7 +522,7 @@
             "Starter Cursor allowance"
           ],
           "url": "https://grok.com/plans",
-          "verifiedAt": "2026-11-27"
+          "verifiedAt": "2026-11-29"
         },
         {
           "name": "Premium",
@@ -514,7 +546,7 @@
             "X Premium+ (ad-free feed & creator tools)"
           ],
           "url": "https://grok.com/plans",
-          "verifiedAt": "2026-11-27"
+          "verifiedAt": "2026-11-29"
         },
         {
           "name": "Super",
@@ -538,7 +570,7 @@
             "X Premium+ included"
           ],
           "url": "https://grok.com/plans",
-          "verifiedAt": "2026-11-27"
+          "verifiedAt": "2026-11-29"
         },
         {
           "name": "Ultra",
@@ -562,7 +594,7 @@
             "Grok Imagine high-res media"
           ],
           "url": "https://grok.com/plans",
-          "verifiedAt": "2026-11-27"
+          "verifiedAt": "2026-11-29"
         }
       ]
     },

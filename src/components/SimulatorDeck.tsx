@@ -1,7 +1,7 @@
 'use client';
 
 import { useId, useState } from 'react';
-import { Check, ChevronDown, Share2, SlidersHorizontal } from 'lucide-react';
+import { Check, ChevronDown, Clock, Share2, SlidersHorizontal } from 'lucide-react';
 import type { SimulationParams } from '@/types/pricing';
 import { useI18n } from '@/i18n/I18nProvider';
 import { decodeScenario, SCENARIO_PROVIDERS } from '@/lib/scenarios';
@@ -21,6 +21,7 @@ interface Props {
   feedback: string;
   monthlyCost: string;
   modelName: string;
+  supportsOffPeak?: boolean;
   onOpenEstimator?: () => void;
   className?: string;
 }
@@ -80,6 +81,8 @@ export default function SimulatorDeck(props: Props) {
   ] as const;
 
   const hasCustomProviders = !props.selectedProviders.includes('All');
+  const pricingWindow = params.pricingWindow ?? 'peak';
+  const supportsOffPeak = Boolean(props.supportsOffPeak);
 
   return (
     <section
@@ -165,9 +168,25 @@ export default function SimulatorDeck(props: Props) {
             </strong>
             <span className="text-xs font-medium text-zinc-600 dark:text-zinc-400">{t.common.monthly}</span>
           </div>
-          <p className="mt-1 text-[11px] font-mono tabular-nums text-zinc-600 dark:text-zinc-400">
-            {t.simulator.controls.cacheHitRate} {format.format(params.cacheHitRate * 100)}% ·{' '}
-            {t.simulator.controls.batchOffload} {format.format(params.batchRate * 100)}%
+          <p className="mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] font-mono tabular-nums text-zinc-600 dark:text-zinc-400">
+            <span>
+              {t.simulator.controls.cacheHitRate} {format.format(params.cacheHitRate * 100)}% ·{' '}
+              {t.simulator.controls.batchOffload} {format.format(params.batchRate * 100)}%
+            </span>
+            <span aria-hidden="true">·</span>
+            {pricingWindow === 'off_peak' ? (
+              <span
+                className={
+                  supportsOffPeak
+                    ? 'font-semibold text-emerald-700 dark:text-emerald-300'
+                    : 'text-zinc-600 dark:text-zinc-400'
+                }
+              >
+                {supportsOffPeak ? labels.offPeakReadoutActive : labels.offPeakReadoutNa}
+              </span>
+            ) : (
+              <span>{labels.peakTitle} (01–15 UTC)</span>
+            )}
           </p>
         </div>
 
@@ -274,6 +293,103 @@ export default function SimulatorDeck(props: Props) {
                 />
               </label>
             ))}
+          </div>
+
+          {/* Off-Peak UTC Pricing Window Segmented Control */}
+          <div className="space-y-2 rounded-xl border border-zinc-200/80 dark:border-zinc-800/80 bg-zinc-50/70 dark:bg-zinc-950/45 p-2.5">
+            <div className="flex items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-zinc-700 dark:text-zinc-300 min-w-0">
+                <Clock className="h-3.5 w-3.5 text-zinc-500 dark:text-zinc-400 shrink-0" aria-hidden="true" />
+                <span className="truncate">{labels.windowTitle}</span>
+              </span>
+              {pricingWindow === 'off_peak' && (
+                <span
+                  className={`shrink-0 rounded-full border px-1.5 py-0.5 text-[10px] font-mono tabular-nums font-semibold leading-none whitespace-nowrap ${
+                    supportsOffPeak
+                      ? 'border-emerald-300/90 dark:border-emerald-500/40 bg-emerald-50 dark:bg-emerald-500/15 text-emerald-800 dark:text-emerald-300'
+                      : 'border-zinc-300/90 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-800/90 text-zinc-700 dark:text-zinc-300'
+                  }`}
+                >
+                  {supportsOffPeak ? labels.offPeakBadgeActive : labels.offPeakBadgeNa}
+                </span>
+              )}
+            </div>
+
+            <div
+              role="radiogroup"
+              aria-label={labels.windowTitle}
+              className="grid grid-cols-2 gap-1 rounded-lg border border-zinc-200/85 dark:border-zinc-800 bg-zinc-200/60 dark:bg-zinc-900/90 p-1"
+            >
+              <button
+                type="button"
+                role="radio"
+                aria-checked={pricingWindow === 'peak'}
+                onClick={() => {
+                  onChange({ ...params, pricingWindow: 'peak' });
+                  trackEventThrottled('calculator_interact', { action: 'window:peak' });
+                }}
+                className={`min-h-[42px] sm:min-h-[38px] min-w-0 flex flex-col items-start justify-center rounded-md border px-2.5 py-1 text-left transition-all active:scale-[0.98] ${
+                  pricingWindow === 'peak'
+                    ? 'bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-50 border-zinc-300/90 dark:border-zinc-700 shadow-xs font-semibold'
+                    : 'border-transparent text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
+                }`}
+              >
+                <span className="text-[11px] leading-tight truncate w-full">{labels.peakTitle}</span>
+                <span className="text-[10px] font-mono tabular-nums text-zinc-500 dark:text-zinc-400 leading-tight">
+                  01–15 UTC
+                </span>
+              </button>
+
+              <button
+                type="button"
+                role="radio"
+                aria-checked={pricingWindow === 'off_peak'}
+                onClick={() => {
+                  onChange({ ...params, pricingWindow: 'off_peak' });
+                  trackEventThrottled('calculator_interact', { action: 'window:off_peak' });
+                }}
+                className={`min-h-[42px] sm:min-h-[38px] min-w-0 flex flex-col items-start justify-center rounded-md border px-2.5 py-1 text-left transition-all active:scale-[0.98] ${
+                  pricingWindow === 'off_peak'
+                    ? supportsOffPeak
+                      ? 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-900 dark:text-emerald-200 border-emerald-300/95 dark:border-emerald-500/45 shadow-xs font-semibold'
+                      : 'bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 border-zinc-300/95 dark:border-zinc-600 shadow-xs font-semibold'
+                    : 'border-transparent text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
+                }`}
+              >
+                <span className="flex items-center justify-between gap-1 w-full min-w-0">
+                  <span className="text-[11px] leading-tight truncate">{labels.offPeakTitle}</span>
+                  <span
+                    className={`shrink-0 rounded px-1 py-0.5 text-[9px] font-mono leading-none whitespace-nowrap ${
+                      pricingWindow === 'off_peak'
+                        ? supportsOffPeak
+                          ? 'bg-emerald-600 text-white dark:bg-emerald-500 dark:text-zinc-950 font-bold'
+                          : 'bg-zinc-200/90 dark:bg-zinc-700 text-zinc-700 dark:text-zinc-300 font-semibold'
+                        : 'bg-zinc-200/80 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 font-semibold'
+                    }`}
+                  >
+                    {pricingWindow === 'off_peak' && !supportsOffPeak ? 'N/A' : '-50%'}
+                  </span>
+                </span>
+                <span className="text-[10px] font-mono tabular-nums text-zinc-500 dark:text-zinc-400 leading-tight">
+                  15–01 UTC
+                </span>
+              </button>
+            </div>
+
+            <p
+              className={`text-[10px] leading-snug ${
+                pricingWindow === 'off_peak' && supportsOffPeak
+                  ? 'text-emerald-800 dark:text-emerald-300 font-medium'
+                  : 'text-zinc-600 dark:text-zinc-400'
+              }`}
+            >
+              {pricingWindow === 'off_peak'
+                ? (supportsOffPeak ? labels.offPeakNoteSupported : labels.offPeakNoteUnsupported).replace(
+                    '{model}',
+                    props.modelName
+                  )
+                : labels.offPeakNoteIdle}
+            </p>
           </div>
 
           {/* Long Context + Cache Reuse + Token Estimator */}

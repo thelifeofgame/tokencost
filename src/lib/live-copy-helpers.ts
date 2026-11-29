@@ -1,4 +1,5 @@
 import rawSchema from '@/data/model_pricing_schema.json';
+import type { Locale, TranslationDictionary } from '@/i18n/types';
 
 export const LIVE_MODEL_COUNT: number = rawSchema.models.length; // e.g. 363
 
@@ -12,6 +13,129 @@ export function formatShortUsd(val: number): string {
     return `$${str}`;
   }
   return `$${val.toFixed(2)}`;
+}
+
+export type DealsWindowPhase = 'pre_bf' | 'bf_day' | 'cyber_cutoff' | 'post_cyber';
+
+export interface DealsWindowState {
+  phase: DealsWindowPhase;
+  daysToNov30: number;
+  isUrgentRose: boolean;
+  pillLabel: string;
+}
+
+/**
+ * 4-state UTC window machine for Nov 2026 Black Friday -> Cyber Monday (11/30 Cutoff) -> Dec 1 Rate Live.
+ * Driven deterministically by YYYY-MM-DD UTC string for SSR, then synced with current UTC date on client mount.
+ */
+export function getDealsPromoWindowState(
+  utcDateStr: string,
+  locale: Locale,
+  dealsT: TranslationDictionary['deals']
+): DealsWindowState {
+  const [y, m, d] = utcDateStr.split('-').map(Number);
+  const currentUtc = y && m && d ? Date.UTC(y, m - 1, d) : Date.UTC(2026, 10, 29);
+  const bfUtc = Date.UTC(2026, 10, 27); // 2026-11-27
+  const nov30Utc = Date.UTC(2026, 10, 30); // 2026-11-30
+  const dec1Utc = Date.UTC(2026, 11, 1); // 2026-12-01
+
+  if (currentUtc < bfUtc) {
+    const days = Math.max(1, Math.round((bfUtc - currentUtc) / 86400000));
+    return {
+      phase: 'pre_bf',
+      daysToNov30: Math.max(0, Math.round((nov30Utc - currentUtc) / 86400000)),
+      isUrgentRose: false,
+      pillLabel: dealsT.countdownPreBf.replace(/\{days\}/g, String(days)),
+    };
+  }
+
+  if (currentUtc === bfUtc) {
+    return {
+      phase: 'bf_day',
+      daysToNov30: 3,
+      isUrgentRose: false,
+      pillLabel: dealsT.countdownBfDay,
+    };
+  }
+
+  if (currentUtc < dec1Utc) {
+    const daysToNov30 = Math.max(0, Math.round((nov30Utc - currentUtc) / 86400000));
+    let pillLabel: string;
+    if (daysToNov30 === 0) {
+      switch (locale) {
+        case 'zh-CN':
+          pillLabel = '11/30 今日截止';
+          break;
+        case 'zh-TW':
+          pillLabel = '11/30 今日截止';
+          break;
+        case 'ja':
+          pillLabel = '11/30 本日締切';
+          break;
+        case 'ko':
+          pillLabel = '11/30 오늘 마감';
+          break;
+        case 'es':
+          pillLabel = 'CYBER MON · ÚLTIMO DÍA';
+          break;
+        default:
+          pillLabel = 'CYBER MON · LAST DAY';
+      }
+    } else {
+      switch (locale) {
+        case 'zh-CN':
+          pillLabel = `11/30 涨价截止 · T-${daysToNov30}`;
+          break;
+        case 'zh-TW':
+          pillLabel = `11/30 漲價截止 · T-${daysToNov30}`;
+          break;
+        case 'ja':
+          pillLabel = `11/30 改定締切 · T-${daysToNov30}`;
+          break;
+        case 'ko':
+          pillLabel = `11/30 인상 마감 · T-${daysToNov30}`;
+          break;
+        case 'es':
+          pillLabel = `CYBER MON · T-${daysToNov30} LÍMITE`;
+          break;
+        default:
+          pillLabel = `CYBER MON · T-${daysToNov30} CUTOFF`;
+      }
+    }
+    return {
+      phase: 'cyber_cutoff',
+      daysToNov30,
+      isUrgentRose: true,
+      pillLabel,
+    };
+  }
+
+  let postLabel: string;
+  switch (locale) {
+    case 'zh-CN':
+      postLabel = '12/1 新费率生效';
+      break;
+    case 'zh-TW':
+      postLabel = '12/1 新費率生效';
+      break;
+    case 'ja':
+      postLabel = '12/1 新料金適用';
+      break;
+    case 'ko':
+      postLabel = '12/1 신규 요금 적용';
+      break;
+    case 'es':
+      postLabel = 'TARIFA 1 DIC ACTIVA';
+      break;
+    default:
+      postLabel = 'DEC 1 RATE LIVE';
+  }
+  return {
+    phase: 'post_cyber',
+    daysToNov30: 0,
+    isUrgentRose: false,
+    pillLabel: postLabel,
+  };
 }
 
 /**

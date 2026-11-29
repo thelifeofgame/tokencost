@@ -185,6 +185,7 @@ export default function LeaderboardTable({ breakdowns }: LeaderboardTableProps) 
                       <div className="flex items-center gap-2">
                         <Link
                           href={getLocalizedPath(`/models/${item.model.modelId}`)}
+                          prefetch={false}
                           className="font-bold text-zinc-900 dark:text-zinc-200 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
                         >
                           {item.model.modelName}
@@ -277,6 +278,7 @@ export default function LeaderboardTable({ breakdowns }: LeaderboardTableProps) 
                     <div className="flex items-center justify-center gap-1.5">
                       <Link
                         href={getLocalizedPath(`/models/${item.model.modelId}`)}
+                        prefetch={false}
                         className="px-2 py-1 rounded bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white border border-zinc-200/80 dark:border-transparent text-[11px] font-medium transition-colors"
                       >
                         {t.simulator.leaderboard.viewDetails}

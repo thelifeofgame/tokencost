@@ -3,8 +3,8 @@
   "title": "Daily LLM Industry Market Radar & Price Drops",
   "description": "Daily automated intelligence tracking new model releases, API price cuts, batch offload discounts, and prompt caching rate drops across leading foundation model vendors.",
   "version": "1.1.0",
-  "lastUpdated": "2026-11-27T09:02:56.225697+08:00",
-  "date": "2026-11-27",
+  "lastUpdated": "2026-11-29T09:04:23.506362+08:00",
+  "date": "2026-11-29",
   "totalItems": 13,
   "categories": [
     {
@@ -40,9 +40,9 @@
       "effectiveDate": "2026-11-26",
       "link": "https://api-docs.deepseek.com/quick_start/pricing",
       "metrics": {
-        "inputPerM": 0.8882,
-        "outputPerM": 1.5887,
-        "cacheDiscountPercent": 77.48,
+        "inputPerM": 0.89,
+        "outputPerM": 1.5069,
+        "cacheDiscountPercent": 77.53,
         "contextWindow": 1048576,
         "throughputTps": 85.0
       },
@@ -130,9 +130,9 @@
       "effectiveDate": "2026-11-25",
       "link": "https://api-docs.deepseek.com/quick_start/pricing",
       "metrics": {
-        "inputPerM": 0.14,
-        "outputPerM": 0.42,
-        "cacheDiscountPercent": 97.0,
+        "inputPerM": 0.051,
+        "outputPerM": 0.567,
+        "cacheDiscountPercent": 64.71,
         "contextWindow": 1048576,
         "throughputTps": 145.0
       },

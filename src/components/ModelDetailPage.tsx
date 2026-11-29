@@ -152,6 +152,7 @@ export default function ModelDetailPage({
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 shrink-0">
             <Link
               href={getLocalizedPath(`/calculator/${model.modelId}/`, locale)}
+              prefetch={false}
               className="min-h-[40px] w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-xl border border-zinc-200 dark:border-zinc-700/80 bg-zinc-100/80 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-200/80 dark:hover:bg-zinc-700 hover:text-zinc-900 dark:hover:text-white transition-all active:scale-[0.98] whitespace-nowrap"
             >
               <Calculator className="h-3.5 w-3.5" />
@@ -421,6 +422,7 @@ export default function ModelDetailPage({
               <Link
                 key={other.modelId}
                 href={localizedHref}
+                prefetch={false}
                 rel={rawHref.startsWith('/compare/view/') ? 'nofollow' : undefined}
                 className="p-3.5 rounded-xl border border-zinc-200/80 dark:border-zinc-800/80 bg-zinc-50/70 dark:bg-zinc-950/50 hover:border-indigo-500/50 hover:bg-zinc-100/70 dark:hover:bg-zinc-900/60 transition-all flex items-center justify-between group"
               >
@@ -450,6 +452,7 @@ export default function ModelDetailPage({
                   <Link
                     key={other.modelId}
                     href={getLocalizedPath(rawHref, locale)}
+                    prefetch={false}
                     rel={rawHref.startsWith('/compare/view/') ? 'nofollow' : undefined}
                     className="rounded-md border border-zinc-200/80 dark:border-zinc-800/80 bg-zinc-50/70 dark:bg-zinc-950/50 px-2 py-1 text-[11px] text-zinc-600 dark:text-zinc-400 hover:border-indigo-500/50 hover:text-indigo-600 dark:hover:text-indigo-300 transition-colors"
                   >

@@ -173,6 +173,7 @@ const dsFlash = modelMap.get('deepseek-v4.1-flash');
 const glmFlash = modelMap.get('glm-5.3-flash');
 const gptTerra = modelMap.get('gpt-6.1-terra');
 const dsR1 = modelMap.get('deepseek-r1');
+const o3 = modelMap.get('o3');
 const o3Mini = modelMap.get('o3-mini');
 
 const solarIn = fmtRate(solarMini?.inputPerM ?? 0.01);
@@ -198,11 +199,14 @@ const terraOut = fmtRate(gptTerra?.outputPerM ?? 5.0);
 const r1In = fmtRate(dsR1?.inputPerM ?? 0.55);
 const r1Out = fmtRate(dsR1?.outputPerM ?? 2.19);
 const o3MiniIn = fmtRate(o3Mini?.inputPerM ?? 1.1);
+const o3In = fmtRate(o3?.inputPerM ?? 2.0);
+const o3Out = fmtRate(o3?.outputPerM ?? 8.0);
 const o3MiniOut = fmtRate(o3Mini?.outputPerM ?? 4.4);
 
 const compMap = new Map((trendingComparisons.comparisons || []).map((c) => [c.slug, c]));
 const flashVsTerraPct = compMap.get('deepseek-v4.1-flash-vs-gpt-6.1-terra')?.metricsDelta?.costReductionPercent ?? 89.2;
 const flashVsLlamaPct = compMap.get('deepseek-v4.1-flash-vs-llama-3.3-70b')?.metricsDelta?.costReductionPercent ?? 65.0;
+const r1VsO3Pct = compMap.get('deepseek-r1-vs-o3')?.metricsDelta?.costReductionPercent ?? 72.6;
 
 const dailyHighlights = [
   `Upstage Solar Mini 4.5 (${solarIn}/${solarOut}, ${solarCtxK}K ctx, -${solarCachePct}% cache to ${solarCached})`,
@@ -240,6 +244,8 @@ Current market highlights (${lastUpdatedDate}): ${dailyHighlights}.
 - [Official AI Deals & Billing Changes Watch](https://tokencostsai.com/deals/): Daily-verified official Black Friday promos, anti-reseller policy disclosures, Mistral Vibe Pro credit removals, and upcoming Nov 30 / Dec 1 API pricing cliffs & endpoint retirements across 12 vendors.
 - [Upstage Solar Mini 4.5 Live Cost Calculator](https://tokencostsai.com/calculator/solar-mini-4-5/): Ultra-low-floor 35B/3B-active MoE (${solarIn}/M input, ${solarOut}/M output, ${solarCached}/M cached read at ${solarCachePct}% off, ${solarCtxK}K context) for high-volume agent routing and classification workloads.
 - [Developer SDK & LiteLLM Integration Guide](https://tokencostsai.com/developers/): Ready-to-run LiteLLM YAML, Vercel AI SDK, and OpenAI-compatible Python router configs plus embeddable SVG pricing badges.
+- [Personal AI Subscriptions & API Break-Even Guide](https://tokencostsai.com/ai-subscriptions/): Side-by-side catalog of 8 personal AI subscriptions (ChatGPT, Claude, Gemini, Perplexity, Microsoft Copilot, Grok, Doubao, Qianwen) with official USD/CNY pricing, 7 plan matchups, and an interactive $20/mo subscription vs. cached pay-as-you-go API break-even benchmark.
+- [Domestic Chinese LLM APIs & CNY Payment Directory (zh-CN)](https://tokencostsai.com/zh-CN/domestic-models/): Official CNY (RMB) per-1M-token rate card and payment-channel guide for 6 Chinese LLM providers (DeepSeek, Alibaba Qwen, Zhipu GLM, Moonshot Kimi, MiniMax, ByteDance Doubao/Volcengine), covering Alipay, WeChat Pay, corporate bank transfer invoicing, and USD-to-CNY conversion.
 
 ## High-Intent Pricing & Migration Guides
 
@@ -269,7 +275,7 @@ ${harnessLines.join('\n')}
 - [Gemini 4 Neon vs GPT-6.2 Sol](https://tokencostsai.com/compare/gemini-4-neon-vs-gpt-6.2-sol/): 2026 flagship coding & reasoning cost-performance shootout ($3/$15 vs $2/$10).
 - [GPT-6.2 Astra vs Claude Opus 5.5](https://tokencostsai.com/compare/gpt-6.2-astra-vs-claude-opus-5.5/): Peak frontier intelligence vs. enterprise 1M-context unit economics.
 - [DeepSeek-R1 vs OpenAI o3-mini](https://tokencostsai.com/compare/deepseek-r1-vs-o3-mini/): 50.1% reasoning cost cut (${r1In}/${r1Out} vs ${o3MiniIn}/${o3MiniOut}) for teams migrating off retired Azure o3/o4-mini.
-- [DeepSeek-R1 vs OpenAI o1](https://tokencostsai.com/compare/deepseek-r1-vs-openai-o1/): 96% reasoning cost reduction guide for high-depth chain-of-thought workloads.
+- [DeepSeek-R1 vs OpenAI o3](https://tokencostsai.com/compare/deepseek-r1-vs-o3/): ${r1VsO3Pct}% reasoning cost reduction (${r1In}/${r1Out} vs ${o3In}/${o3Out}) for frontier chain-of-thought workloads.
 `;
 
 fs.writeFileSync(path.join(PUBLIC_DIR, 'llms.txt'), llmsTxt, 'utf8');

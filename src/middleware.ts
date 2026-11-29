@@ -30,16 +30,18 @@ export function middleware(request: NextRequest) {
     if (parts.length === 2) {
       const [a, b] = parts;
 
-      // Canonical mapping for o1 vs openai-o1
-      if ((a === 'deepseek-r1' && b === 'o1') || (a === 'o1' && b === 'deepseek-r1')) {
+      // Canonical mapping for o1 vs openai-o1 (canonical static route is deepseek-r1-vs-o1)
+      if (
+        (a === 'deepseek-r1' && b === 'openai-o1') ||
+        (a === 'openai-o1' && b === 'deepseek-r1') ||
+        (a === 'o1' && b === 'deepseek-r1')
+      ) {
         const url = request.nextUrl.clone();
-        url.pathname = '/compare/deepseek-r1-vs-openai-o1/';
+        url.pathname = '/compare/deepseek-r1-vs-o1/';
         return NextResponse.redirect(url, 301);
       }
-      if (a === 'openai-o1' && b === 'deepseek-r1') {
-        const url = request.nextUrl.clone();
-        url.pathname = '/compare/deepseek-r1-vs-openai-o1/';
-        return NextResponse.redirect(url, 301);
+      if (a === 'deepseek-r1' && b === 'o1') {
+        return NextResponse.next();
       }
 
       // Check alphabetical ordering

@@ -396,6 +396,7 @@ export default function HarnessDirectoryClient() {
                           <Link
                             key={m.modelId}
                             href={getLocalizedPath(`/models/${m.modelId}/`)}
+                            prefetch={false}
                             className="px-2 py-1 rounded-md text-[11px] font-mono border border-zinc-200/90 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950/60 text-zinc-700 dark:text-zinc-300 hover:border-indigo-300 dark:hover:border-indigo-500/50 hover:text-indigo-700 dark:hover:text-indigo-300 transition-colors"
                           >
                             {m.modelId}
@@ -506,6 +507,7 @@ export default function HarnessDirectoryClient() {
                   <Link
                     key={m.modelId}
                     href={getLocalizedPath(`/models/${m.modelId}/`)}
+                    prefetch={false}
                     className="px-2 py-1 rounded-md text-[11px] font-mono border border-zinc-200/90 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950/60 text-zinc-700 dark:text-zinc-300"
                   >
                     {m.modelId}

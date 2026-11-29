@@ -290,6 +290,7 @@ export default function ComparePage({
             <div className="mt-6 pt-4 border-t border-zinc-200/80 dark:border-zinc-800 flex items-center justify-between gap-2 flex-wrap">
               <Link
                 href={getLocalizedPath(`/models/${modelA.modelId}/`, locale)}
+                prefetch={false}
                 className="text-xs text-indigo-600 dark:text-indigo-400 hover:text-indigo-500 dark:hover:text-indigo-300 font-medium"
               >
                 {detail.specs}
@@ -371,6 +372,7 @@ export default function ComparePage({
             <div className="mt-6 pt-4 border-t border-zinc-200/80 dark:border-zinc-800 flex items-center justify-between gap-2 flex-wrap">
               <Link
                 href={getLocalizedPath(`/models/${modelB.modelId}/`, locale)}
+                prefetch={false}
                 className="text-xs text-indigo-600 dark:text-indigo-400 hover:text-indigo-500 dark:hover:text-indigo-300 font-medium"
               >
                 {detail.specs}

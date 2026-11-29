@@ -10,14 +10,26 @@
         "output": 27,
         "cached": 0.3
       },
-      "priceVerifiedAt": "2026-11-27",
+      "priceVerifiedAt": "2026-11-29",
       "paymentMethods": [
         "支付宝",
         "微信支付",
         "银行对公汇款（仅企业实名认证）"
       ],
       "paymentSource": "https://static.deepseek.com/faq/index.html?lang=zh",
-      "paymentVerifiedAt": "2026-11-27"
+      "paymentVerifiedAt": "2026-11-29",
+      "schemaUsdPerMillion": {
+        "input": 0.89,
+        "output": 1.5069,
+        "cached": 0.2
+      },
+      "offPeakSupported": true,
+      "offPeakCnyPerMillion": {
+        "input": 4.5,
+        "output": 13.5,
+        "cached": 0.15
+      },
+      "offPeakNote": "官方峰期（工作日 UTC 01:00-04:00 & 06:00-10:00，即北京时间 09:00-12:00 & 14:00-18:00）外及周末/法定节假日享 50% 谷期折扣；DeepSeek-V4.1-Flash (deepseek-flash) 官方峰期 ¥2/¥8/¥0.04、谷期 ¥1/¥4/¥0.02。"
     },
     {
       "id": "qwen",
@@ -29,7 +41,7 @@
         "output": 2,
         "cached": 0.08
       },
-      "priceVerifiedAt": "2026-11-27",
+      "priceVerifiedAt": "2026-11-29",
       "paymentMethods": [
         "支付宝",
         "个人网银",
@@ -38,7 +50,14 @@
         "银行账户对公汇款"
       ],
       "paymentSource": "https://help.aliyun.com/zh/user-center/use-alipay-online-banking-to-recharge-online",
-      "paymentVerifiedAt": "2026-11-27"
+      "paymentVerifiedAt": "2026-11-29",
+      "schemaUsdPerMillion": {
+        "input": 0.26,
+        "output": 0.78,
+        "cached": 0.052
+      },
+      "offPeakSupported": false,
+      "offPeakNote": "按量付费 24/7 固定费率（支持 50% Batch 折扣）；夜间优惠（22:00-08:00 UTC+8）仅限百炼 Token Plan 订阅套餐。"
     },
     {
       "id": "glm",
@@ -50,14 +69,21 @@
         "output": 18,
         "cached": 1
       },
-      "priceVerifiedAt": "2026-11-27",
+      "priceVerifiedAt": "2026-11-29",
       "paymentMethods": [
         "支付宝",
         "微信支付",
         "银行对公汇款（企业实名认证）"
       ],
       "paymentSource": "https://docs.bigmodel.cn/cn/terms/recharge-agreement",
-      "paymentVerifiedAt": "2026-11-27"
+      "paymentVerifiedAt": "2026-11-29",
+      "schemaUsdPerMillion": {
+        "input": 1.0,
+        "output": 3.2,
+        "cached": 0.2
+      },
+      "offPeakSupported": false,
+      "offPeakNote": "按量付费 24/7 固定费率（支持 50% Batch 折扣）；错峰 0.5x 仅限 Coding Plan 订阅套餐。"
     },
     {
       "id": "kimi",
@@ -69,14 +95,21 @@
         "output": 100,
         "cached": 2
       },
-      "priceVerifiedAt": "2026-11-27",
+      "priceVerifiedAt": "2026-11-29",
       "paymentMethods": [
         "微信支付",
         "支付宝",
         "银行对公汇款（企业实名认证）"
       ],
       "paymentSource": "https://platform.kimi.com/docs/guide/account-and-payments",
-      "paymentVerifiedAt": "2026-11-27"
+      "paymentVerifiedAt": "2026-11-29",
+      "schemaUsdPerMillion": {
+        "input": 0.192,
+        "output": 16.0,
+        "cached": 0.182
+      },
+      "offPeakSupported": false,
+      "offPeakNote": "按量付费无分时段谷期折扣（支持 50% Batch 折扣）；国内标价 ¥20/¥100/¥2。"
     },
     {
       "id": "minimax",
@@ -88,14 +121,21 @@
         "output": 8.4,
         "cached": 0.42
       },
-      "priceVerifiedAt": "2026-11-27",
+      "priceVerifiedAt": "2026-11-29",
       "paymentMethods": [
         "支付宝",
         "微信支付",
         "银行对公汇款（仅企业用户）"
       ],
       "paymentSource": "https://platform.minimax.cn/docs/faq/about-account",
-      "paymentVerifiedAt": "2026-11-27"
+      "paymentVerifiedAt": "2026-11-29",
+      "schemaUsdPerMillion": {
+        "input": 0.3,
+        "output": 1.2,
+        "cached": 0.06
+      },
+      "offPeakSupported": false,
+      "offPeakNote": "MiniMax 官方直连按量付费 24/7 固定费率（无分时段谷期折扣，M3.1-Flash 官方 ¥1/¥4）；仅 OpenRouter 第三方路由对 M3.1-Flash 设有 15:00-01:00 UTC 折扣。"
     },
     {
       "id": "doubao",
@@ -107,7 +147,7 @@
         "output": 15,
         "cached": 0.6
       },
-      "priceVerifiedAt": "2026-11-27",
+      "priceVerifiedAt": "2026-11-29",
       "paymentMethods": [
         "支付宝",
         "微信支付",
@@ -115,7 +155,14 @@
         "线下银行对公转账"
       ],
       "paymentSource": "https://docs.volcengine.com/docs/billing-center/overview-of-enterprise-financial-management?lang=zh",
-      "paymentVerifiedAt": "2026-11-27"
+      "paymentVerifiedAt": "2026-11-29",
+      "schemaUsdPerMillion": {
+        "input": 0.5,
+        "output": 2.5,
+        "cached": 0.2
+      },
+      "offPeakSupported": false,
+      "offPeakNote": "火山方舟按量付费 24/7 固定费率，无分时段谷期折扣。"
     }
   ],
   "usdQuotes": [
@@ -124,40 +171,40 @@
       "name": "DeepSeek V4 Pro 0423",
       "region": "domestic",
       "modelId": "deepseek-v4-pro",
-      "input": 0.8882,
-      "output": 1.5887,
+      "input": 0.89,
+      "output": 1.5069,
       "url": "https://api-docs.deepseek.com/quick_start/pricing",
-      "verifiedAt": "2026-11-27"
+      "verifiedAt": "2026-11-29"
     },
     {
       "key": "gpt-6.2-sol",
       "name": "GPT-6.2 Sol",
       "region": "foreign",
       "modelId": "gpt-6.2-sol",
-      "input": 2,
-      "output": 10,
+      "input": 2.0,
+      "output": 10.0,
       "url": "https://openai.com/business/pricing/#api",
-      "verifiedAt": "2026-11-27"
+      "verifiedAt": "2026-11-29"
     },
     {
       "key": "gpt-6.2-astra",
       "name": "GPT-6.2 Astra",
       "region": "foreign",
       "modelId": "gpt-6.2-astra",
-      "input": 8,
-      "output": 40,
+      "input": 8.0,
+      "output": 40.0,
       "url": "https://openai.com/business/pricing/#api",
-      "verifiedAt": "2026-11-27"
+      "verifiedAt": "2026-11-29"
     },
     {
       "key": "claude-fable-5.2",
       "name": "Claude Fable 5.2",
       "region": "foreign",
       "modelId": "claude-fable-5.2",
-      "input": 8,
-      "output": 40,
+      "input": 8.0,
+      "output": 40.0,
       "url": "https://claude.com/pricing",
-      "verifiedAt": "2026-11-27"
+      "verifiedAt": "2026-11-29"
     }
   ]
 }

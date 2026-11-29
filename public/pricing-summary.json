@@ -1,23 +1,31 @@
 {
-  "generatedAt": "2026-11-27T09:02:55.698297+08:00",
-  "lastUpdated": "2026-11-27T09:02:55.698297+08:00",
-  "totalModels": 364,
+  "generatedAt": "2026-11-29T10:17:42.168598+08:00",
+  "lastUpdated": "2026-11-29T10:17:42.168598+08:00",
+  "totalModels": 363,
   "totalProviders": 22,
   "providerOrgsCount": 58,
   "unit": "per_1m_tokens",
   "currency": "USD",
   "alerts": [
     {
-      "id": "radar-2026-016",
-      "badgeText": "Black Friday · T-3",
-      "title": "BF 2026: Business 2x Usage, Google AI Phase 2 & Kimi K2 Re-Listed",
-      "highlight": "364 Models · Kimi K2 & LingSante",
-      "primaryUrl": "/calculator/kimi-k2-0905/",
+      "id": "radar-2026-018",
+      "badgeText": "GLM $0.007 · R1-0528 -12% · T-1",
+      "title": "GLM 5.2 ($0.007 In) & DeepSeek R1-0528 (-12%) Drop; T-1 Cutoff Alert",
+      "highlight": "R1-0528 $0.50/$2.18 · Carbon T-1",
+      "primaryUrl": "/calculator/deepseek-r1-0528/",
+      "secondaryUrl": null
+    },
+    {
+      "id": "radar-2026-017",
+      "badgeText": "-44% V4 Pro · Ling 3.2",
+      "title": "DeepSeek V4 Pro (-44%) & Gemma 3 (-64%) Cut; Ling 3.2 Flash Paid + T-2 Nov 30 Cutoff",
+      "highlight": "V4 Pro $0.493 · Ling 3.2 $0.30/$0.90",
+      "primaryUrl": "/calculator/deepseek-v4-pro/",
       "secondaryUrl": null
     },
     {
       "id": "radar-2026-003",
-      "badgeText": "3 Days Left: Nov 30 Cutoff",
+      "badgeText": "1 Day Left: Nov 30 Cutoff",
       "title": "Gemini 4 Carbon & Argon Intro $2/$10 Pricing Expires Nov 30",
       "highlight": "Doubles to $4/$20 on Dec 1",
       "primaryUrl": "/pricing/gemini-4-carbon-dec-1-migration-guide/",
@@ -90,8 +98,8 @@
       "maxOutputTokens": 943718,
       "latencyTier": "fast",
       "intelligenceIndex": 61.5,
-      "codingIndex": 1434,
-      "arenaElo": 1486,
+      "codingIndex": 1299,
+      "arenaElo": 1384,
       "throughputTps": 145,
       "ttftSec": 0.25
     },
@@ -109,7 +117,7 @@
       "latencyTier": "reasoning-medium",
       "intelligenceIndex": 60.1,
       "codingIndex": 1433,
-      "arenaElo": 1256,
+      "arenaElo": 1270,
       "throughputTps": 145,
       "ttftSec": 0.25,
       "pricingNote": "Promotional $2.00/$10.00 expires Nov 30, 2026; doubles +100% to $4.00/$20.00 on Dec 1, 2026."
@@ -127,8 +135,8 @@
       "maxOutputTokens": 128000,
       "latencyTier": "reasoning-heavy",
       "intelligenceIndex": 59.1,
-      "codingIndex": 1308,
-      "arenaElo": 1401,
+      "codingIndex": 1309,
+      "arenaElo": 1402,
       "throughputTps": 45,
       "ttftSec": 0.85
     },
@@ -145,8 +153,8 @@
       "maxOutputTokens": 128000,
       "latencyTier": "standard",
       "intelligenceIndex": 54.7,
-      "codingIndex": 1291,
-      "arenaElo": 1262,
+      "codingIndex": 1292,
+      "arenaElo": 1259,
       "throughputTps": 85,
       "ttftSec": 0.45
     },
@@ -163,8 +171,8 @@
       "maxOutputTokens": 131072,
       "latencyTier": "fast",
       "intelligenceIndex": null,
-      "codingIndex": 1116,
-      "arenaElo": 1116,
+      "codingIndex": 1233,
+      "arenaElo": 1233,
       "throughputTps": 145,
       "ttftSec": 0.25,
       "pricingNote": "Preview floor $0.01/$0.04 ($0.001/M cached, 524K ctx) through Nov 30, 2026."
@@ -173,20 +181,20 @@
       "id": "deepseek-v4.1-flash",
       "name": "DeepSeek: DeepSeek V4.1 Flash",
       "provider": "DeepSeek",
-      "inputPerM": 0.14,
-      "outputPerM": 0.42,
-      "cachedInputPerM": 0.0042,
-      "cacheDiscountPercent": 97,
-      "batchDiscountPercent": 64.29,
+      "inputPerM": 0.051,
+      "outputPerM": 0.567,
+      "cachedInputPerM": 0.018,
+      "cacheDiscountPercent": 64.71,
+      "batchDiscountPercent": 1.96,
       "contextWindow": 1048576,
-      "maxOutputTokens": 393216,
+      "maxOutputTokens": 943718,
       "latencyTier": "fast",
       "intelligenceIndex": null,
       "codingIndex": null,
       "arenaElo": null,
       "throughputTps": 145,
       "ttftSec": 0.25,
-      "pricingNote": "Live OpenRouter floor $0.14/$0.42 ($0.0042/M cached, -97% cache); official on-demand Peak $0.30/$1.20, Off-Peak $0.15/$0.60."
+      "pricingNote": "Live OpenRouter floor $0.051/$0.567 ($0.018/M cached, -65% cache); official on-demand Peak $0.30/$1.20, Off-Peak $0.15/$0.60."
     },
     {
       "id": "glm-5.3-flash",
@@ -506,7 +514,7 @@
       "slug": "gpt-6.2-astra-vs-claude-opus-5.5",
       "category": "frontier_flagship",
       "badge": "Peak Intelligence",
-      "headline": "GPT-6.2 Astra vs Claude Opus 5.5: AA 62.1 算力巅峰对决 ELO 1401 编程王者",
+      "headline": "GPT-6.2 Astra vs Claude Opus 5.5: AA 62.1 算力巅峰对决 ELO 1402 编程王者",
       "cheaperModel": "claude-opus-5.5",
       "costReductionPercent": 50,
       "url": "/compare/gpt-6.2-astra-vs-claude-opus-5.5/"
@@ -516,23 +524,33 @@
       "slug": "deepseek-v4.1-flash-vs-llama-3.3-70b",
       "category": "ultra_lightweight",
       "badge": "420 t/s LPU Speed",
-      "headline": "DeepSeek-V4.1-Flash vs Groq Llama 3.3 70B: 97.0% 缓存降本 vs 420 t/s 极速",
+      "headline": "DeepSeek-V4.1-Flash vs Groq Llama 3.3 70B: 64.7% 缓存降本 vs 420 t/s 极速",
       "cheaperModel": "deepseek-v4.1-flash",
-      "costReductionPercent": 65.5,
+      "costReductionPercent": 68.3,
       "url": "/compare/deepseek-v4.1-flash-vs-llama-3.3-70b/"
     },
     {
       "rank": 5,
       "slug": "deepseek-v4.1-flash-vs-gpt-6.1-terra",
       "category": "ultra_lightweight",
-      "badge": "$0.0042/M Cache Floor",
-      "headline": "DeepSeek-V4.1-Flash vs GPT-6.1 Terra: $0.0042/M 缓存地板价降本大战",
+      "badge": "$0.018/M Cache Floor",
+      "headline": "DeepSeek-V4.1-Flash vs GPT-6.1 Terra: $0.018/M 缓存地板价降本大战",
       "cheaperModel": "deepseek-v4.1-flash",
-      "costReductionPercent": 89.8,
+      "costReductionPercent": 90.6,
       "url": "/compare/deepseek-v4.1-flash-vs-gpt-6.1-terra/"
     },
     {
       "rank": 6,
+      "slug": "gemini-4-argon-vs-gemini-4-hydrogen",
+      "category": "frontier_flagship",
+      "badge": "Same-Vendor Upgrade",
+      "headline": "Gemini 4 Argon vs Hydrogen: 同厂不仅便宜 25%–62.5%，AA 与编程跑分还全面反超",
+      "cheaperModel": "gemini-4-hydrogen",
+      "costReductionPercent": 25,
+      "url": "/compare/gemini-4-argon-vs-gemini-4-hydrogen/"
+    },
+    {
+      "rank": 7,
       "slug": "deepseek-r1-vs-o3",
       "category": "reasoning_battle",
       "badge": "72.6% Cost Slash",
@@ -542,27 +560,37 @@
       "url": "/compare/deepseek-r1-vs-o3/"
     },
     {
-      "rank": 7,
+      "rank": 8,
       "slug": "gemini-4-carbon-vs-claude-sonnet-5.5",
       "category": "long_context_rag",
-      "badge": "1M+ Context RAG",
-      "headline": "Gemini 4 Carbon vs Claude Sonnet 5.5: 145 t/s 吞吐与 95% 缓存 ROI",
+      "badge": "Dec 1 Hike + Fallback",
+      "headline": "Gemini 4 Carbon vs Claude Sonnet 5.5: 12/1 翻倍前迁移与同厂替代路径",
       "cheaperModel": "gemini-4-carbon",
       "costReductionPercent": 0,
       "url": "/compare/gemini-4-carbon-vs-claude-sonnet-5.5/"
     },
     {
-      "rank": 8,
+      "rank": 9,
       "slug": "deepseek-v4.1-flash-vs-gemini-2.5-flash",
       "category": "long_context_rag",
       "badge": "Massive Ingestion",
       "headline": "DeepSeek-V4.1-Flash vs Gemini 2.5 Flash: Massive Ingestion FinOps",
       "cheaperModel": "deepseek-v4.1-flash",
-      "costReductionPercent": 76.7,
+      "costReductionPercent": 78.6,
       "url": "/compare/deepseek-v4.1-flash-vs-gemini-2.5-flash/"
     },
     {
-      "rank": 9,
+      "rank": 10,
+      "slug": "gemini-2.5-pro-vs-gemini-3.8-flash",
+      "category": "reasoning_battle",
+      "badge": "Dec 1 Auto-Route",
+      "headline": "Gemini 2.5 Pro vs 3.8 Flash: 12/1 官方自动路由落地后的费率降幅实测",
+      "cheaperModel": "gemini-3.8-flash",
+      "costReductionPercent": 53.2,
+      "url": "/compare/gemini-2.5-pro-vs-gemini-3.8-flash/"
+    },
+    {
+      "rank": 11,
       "slug": "deepseek-r1-vs-o3-mini",
       "category": "reasoning_battle",
       "badge": "Mini vs Open Reasoning",
@@ -572,34 +600,14 @@
       "url": "/compare/deepseek-r1-vs-o3-mini/"
     },
     {
-      "rank": 10,
-      "slug": "gemini-4-carbon-vs-claude-opus-5.5",
-      "category": "long_context_rag",
-      "badge": "145 t/s vs ELO 1401",
-      "headline": "Gemini 4 Carbon vs Claude Opus 5.5: 145 t/s Throughput vs Coding ELO",
-      "cheaperModel": "gemini-4-carbon",
-      "costReductionPercent": 50,
-      "url": "/compare/gemini-4-carbon-vs-claude-opus-5.5/"
-    },
-    {
-      "rank": 11,
-      "slug": "deepseek-r1-vs-gpt-6.1-sol-pro",
-      "category": "reasoning_battle",
-      "badge": "Frontier CoT Battle",
-      "headline": "DeepSeek-R1 vs GPT-6.1 Sol-Pro: Frontier CoT Battle & Open vs Closed",
-      "cheaperModel": "deepseek-r1",
-      "costReductionPercent": 76.3,
-      "url": "/compare/deepseek-r1-vs-gpt-6.1-sol-pro/"
-    },
-    {
       "rank": 12,
-      "slug": "gemini-2.5-flash-vs-gpt-6.1-terra",
-      "category": "ultra_lightweight",
-      "badge": "Economy Workhorse",
-      "headline": "Gemini 2.5 Flash vs GPT-6.1 Terra: Sub-Second TTFT & Lightweight Dual",
-      "cheaperModel": "gemini-2.5-flash",
-      "costReductionPercent": 56.4,
-      "url": "/compare/gemini-2.5-flash-vs-gpt-6.1-terra/"
+      "slug": "gemini-4-argon-vs-gpt-6.2-sol",
+      "category": "frontier_flagship",
+      "badge": "Dec 1 2x Price Cliff",
+      "headline": "Gemini 4 Argon vs GPT-6.2 Sol: 12/1 Argon 翻倍涨价后的性价比逆转",
+      "cheaperModel": "gemini-4-argon",
+      "costReductionPercent": 0,
+      "url": "/compare/gemini-4-argon-vs-gpt-6.2-sol/"
     }
   ],
   "endpoints": {

@@ -14,6 +14,10 @@ export interface DomesticProvider {
   paymentMethods: string[] | null;
   paymentSource: string | null;
   paymentVerifiedAt: string | null;
+  offPeakSupported?: boolean;
+  offPeakNote?: string;
+  offPeakCnyPerMillion?: CnyRate;
+  schemaUsdPerMillion?: CnyRate;
 }
 
 export interface UsdQuote {

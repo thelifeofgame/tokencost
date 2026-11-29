@@ -3,9 +3,9 @@
   "title": "Daily Trending LLM API Model Comparisons (2026)",
   "description": "Daily automated algorithmic selection of top head-to-head model matchups across 2026 frontier flagship, reasoning ROI, ultra-low cost scaling, Groq throughput, and prompt caching economics.",
   "version": "1.0.0",
-  "lastUpdated": "2026-11-27T10:30:12.720985+08:00",
-  "date": "2026-11-27",
-  "totalComparisons": 12,
+  "lastUpdated": "2026-11-29T10:21:37.905400+08:00",
+  "date": "2026-11-29",
+  "totalComparisons": 18,
   "sources": [
     "Artificial Analysis Benchmarks & Trending (https://artificialanalysis.ai/models)",
     "OpenRouter Live Rankings & Weekly Token Velocity (https://openrouter.ai/rankings)",
@@ -75,8 +75,8 @@
         "throughputTps": 145.0,
         "ttftSec": 0.25,
         "intelligenceIndex": 61.5,
-        "codingIndex": 1434,
-        "arenaElo": 1486,
+        "codingIndex": 1299,
+        "arenaElo": 1384,
         "officialDocUrl": "https://ai.google.dev/pricing"
       },
       "modelB": {
@@ -138,7 +138,7 @@
       "targetKeyword": "gemini 4 neon vs claude sonnet 5.5 coding cost",
       "title": "Google Gemini 4 Neon vs Anthropic Claude Sonnet 5.5: Coding Agent Cost & Speed",
       "headline": "Gemini 4 Neon vs Claude Sonnet 5.5: 145 t/s 极速智能 vs 编程生态霸主",
-      "editorialFocus": "2026 Coding Agent 首选双雄！Gemini 4 Neon ($3.00/$15.00, AA 61.4, 145 t/s) 对阵 Claude Sonnet 5.5 ($2.00/$10.00, AA 54.5, Coding 1291, ELO 1262)。双方均提供 1M 原生上下文与 95% 缓存读取折扣（折后 $0.15 vs $0.10/M）。",
+      "editorialFocus": "2026 Coding Agent 首选双雄！Gemini 4 Neon ($3.00/$15.00, AA 61.4, 145 t/s) 对阵 Claude Sonnet 5.5 ($2.00/$10.00, AA 54.5, Coding 1292, ELO 1259)。双方均提供 1M 原生上下文与 95% 缓存读取折扣（折后 $0.15 vs $0.10/M）。",
       "modelA": {
         "modelId": "gemini-4-neon",
         "modelName": "Google: Gemini 4 Neon",
@@ -153,8 +153,8 @@
         "throughputTps": 145.0,
         "ttftSec": 0.25,
         "intelligenceIndex": 61.5,
-        "codingIndex": 1434,
-        "arenaElo": 1486,
+        "codingIndex": 1299,
+        "arenaElo": 1384,
         "officialDocUrl": "https://ai.google.dev/pricing"
       },
       "modelB": {
@@ -171,8 +171,8 @@
         "throughputTps": 85.0,
         "ttftSec": 0.45,
         "intelligenceIndex": 54.7,
-        "codingIndex": 1291,
-        "arenaElo": 1262,
+        "codingIndex": 1292,
+        "arenaElo": 1259,
         "officialDocUrl": "https://www.anthropic.com/pricing"
       },
       "metricsDelta": {
@@ -187,14 +187,14 @@
         "ttftDeltaSec": 0.2,
         "higherIntelligenceModel": "gemini-4-neon",
         "intelligenceDelta": 6.8,
-        "codingDelta": 143,
-        "eloDelta": 224
+        "codingDelta": 7,
+        "eloDelta": 125
       },
       "highlights": [
         "费率优势：Anthropic: Claude Sonnet 5.5 综合节省 33.3%（输入 $2.000 vs $3.000 / 1M），适合大规模长期调用流水线。",
         "Prompt Caching 经济学：Google: Gemini 4 Neon 缓存折扣 95.0%（折后 $0.150/1M）vs Anthropic: Claude Sonnet 5.5 缓存折扣 95.0%（折后 $0.100/1M）（缓存单价跨模型直降 33.3%），极大释放高频 Agent 与多轮对话红利。",
         "吞吐与延迟天花板：Google: Gemini 4 Neon 具备 1.71x 极速输出（145 t/s vs 85 t/s），首字时延仅 0.25s，彻底消灭生成卡顿。",
-        "Chatbot Arena 竞技场：Google: Gemini 4 Neon ELO 评分达 1486 分（领先 +224 分），人类对齐盲测与指令遵循表现更为拔尖。",
+        "Chatbot Arena 竞技场：Google: Gemini 4 Neon ELO 评分达 1384 分（领先 +125 分），人类对齐盲测与指令遵循表现更为拔尖。",
         "上下文架构容量：Google: Gemini 4 Neon 提供高达 1,048,576 Tokens 上下文（比 Anthropic: Claude Sonnet 5.5 多 1 倍），海量文档与代码库检索免分块。"
       ],
       "rank": 2
@@ -209,14 +209,14 @@
       "badge": "Peak Intelligence",
       "tags": [
         "AA 62.1 Peak",
-        "ELO 1401 King",
+        "ELO 1402 King",
         "50% Cost Delta"
       ],
       "heatScore": 101.0,
       "targetKeyword": "gpt 6.2 astra vs claude opus 5.5 pricing comparison",
       "title": "OpenAI GPT-6.2 Astra vs Anthropic Claude Opus 5.5: Peak Frontier Cost & ROI",
-      "headline": "GPT-6.2 Astra vs Claude Opus 5.5: AA 62.1 算力巅峰对决 ELO 1401 编程王者",
-      "editorialFocus": "2026 最强旗舰终极碰撞！OpenAI GPT-6.2 Astra ($8.00/$40.00, AA 智能指数 62.1 登顶) 对决 Anthropic Claude Opus 5.5 ($4.00/$20.00, AA 59.1, ELO 1401)——Opus 5.5 价格仅为 Astra 的一半且支持 95% 缓存 ($0.20/M)。",
+      "headline": "GPT-6.2 Astra vs Claude Opus 5.5: AA 62.1 算力巅峰对决 ELO 1402 编程王者",
+      "editorialFocus": "2026 最强旗舰终极碰撞！OpenAI GPT-6.2 Astra ($8.00/$40.00, AA 智能指数 62.1 登顶) 对决 Anthropic Claude Opus 5.5 ($4.00/$20.00, AA 59.1, ELO 1402)——Opus 5.5 价格仅为 Astra 的一半且支持 95% 缓存 ($0.20/M)。",
       "modelA": {
         "modelId": "gpt-6.2-astra",
         "modelName": "OpenAI: GPT-6.2 Astra",
@@ -249,8 +249,8 @@
         "throughputTps": 45.0,
         "ttftSec": 0.85,
         "intelligenceIndex": 59.1,
-        "codingIndex": 1308,
-        "arenaElo": 1401,
+        "codingIndex": 1309,
+        "arenaElo": 1402,
         "officialDocUrl": "https://www.anthropic.com/pricing"
       },
       "metricsDelta": {
@@ -287,25 +287,25 @@
       "badge": "420 t/s LPU Speed",
       "tags": [
         "420 t/s LPU Speed",
-        "97.0% Cache Discount",
+        "64.7% Cache Discount",
         "Sub-Second TTFT"
       ],
       "heatScore": 99.4,
       "targetKeyword": "deepseek v4.1 flash vs groq llama 3.3 70b",
-      "title": "DeepSeek-V4.1-Flash vs Groq Llama 3.3 70B: 97.0% Cache Savings vs 420 Tokens/sec",
-      "headline": "DeepSeek-V4.1-Flash vs Groq Llama 3.3 70B: 97.0% 缓存降本 vs 420 t/s 极速",
-      "editorialFocus": "极致缓存成本（DeepSeek-V4.1-Flash 官方按需峰期 $0.30/$1.20、谷期 $0.15/$0.60，聚合路由低至 $0.14/$0.42，97.0% 缓存折后仅 $0.0042/M）vs 速度天花板（Groq LPU 420 t/s、首字延迟 0.18s；缓存单价较 Llama 3.3 70B 的 $0.295/M 节省 98.6%），语音交互与实时 Agent 路由终极权衡。",
+      "title": "DeepSeek-V4.1-Flash vs Groq Llama 3.3 70B: 64.7% Cache Savings vs 420 Tokens/sec",
+      "headline": "DeepSeek-V4.1-Flash vs Groq Llama 3.3 70B: 64.7% 缓存降本 vs 420 t/s 极速",
+      "editorialFocus": "极致缓存成本（DeepSeek-V4.1-Flash 官方按需峰期 $0.30/$1.20、谷期 $0.15/$0.60，聚合路由低至 $0.05/$0.57，64.7% 缓存折后仅 $0.018/M）vs 速度天花板（Groq LPU 420 t/s、首字延迟 0.18s；缓存单价较 Llama 3.3 70B 的 $0.295/M 节省 93.9%），语音交互与实时 Agent 路由终极权衡。",
       "modelA": {
         "modelId": "deepseek-v4.1-flash",
         "modelName": "DeepSeek: DeepSeek V4.1 Flash",
         "providerOrg": "DeepSeek",
-        "inputPerM": 0.14,
-        "outputPerM": 0.42,
-        "cachedInputPerM": 0.0042,
-        "cacheDiscountPercent": 97.0,
-        "batchDiscountPercent": 64.29,
+        "inputPerM": 0.051,
+        "outputPerM": 0.567,
+        "cachedInputPerM": 0.018,
+        "cacheDiscountPercent": 64.71,
+        "batchDiscountPercent": 1.96,
         "contextWindow": 1048576,
-        "maxOutputTokens": 393216,
+        "maxOutputTokens": 943718,
         "throughputTps": 145.0,
         "ttftSec": 0.25,
         "intelligenceIndex": null,
@@ -333,10 +333,10 @@
       },
       "metricsDelta": {
         "cheaperModel": "deepseek-v4.1-flash",
-        "inputSavingsPercent": 76.3,
-        "outputSavingsPercent": 46.8,
-        "costReductionPercent": 65.5,
-        "cachedSavingsPercent": 98.6,
+        "inputSavingsPercent": 91.4,
+        "outputSavingsPercent": 28.2,
+        "costReductionPercent": 68.3,
+        "cachedSavingsPercent": 93.9,
         "fasterModel": "llama-3.3-70b",
         "throughputMultiplier": 2.9,
         "throughputDeltaTps": 275.0,
@@ -347,8 +347,8 @@
         "eloDelta": null
       },
       "highlights": [
-        "震撼级成本降幅：DeepSeek: DeepSeek V4.1 Flash 相比 Llama 3.3 70B Versatile 综合调用成本骤降 65.5%（输入节省 76.3%，输出节省 46.8%），高并发生产部署 ROI 极高。",
-        "Prompt Caching 经济学：DeepSeek: DeepSeek V4.1 Flash 缓存折扣 97.0%（折后 $0.0042/1M）vs Llama 3.3 70B Versatile 缓存折扣 50.0%（折后 $0.295/1M）（缓存单价跨模型直降 98.6%），极大释放高频 Agent 与多轮对话红利。",
+        "震撼级成本降幅：DeepSeek: DeepSeek V4.1 Flash 相比 Llama 3.3 70B Versatile 综合调用成本骤降 68.3%（输入节省 91.4%，输出节省 28.2%），高并发生产部署 ROI 极高。",
+        "Prompt Caching 经济学：DeepSeek: DeepSeek V4.1 Flash 缓存折扣 64.7%（折后 $0.018/1M）vs Llama 3.3 70B Versatile 缓存折扣 50.0%（折后 $0.295/1M）（缓存单价跨模型直降 93.9%），极大释放高频 Agent 与多轮对话红利。",
         "吞吐与延迟天花板：Llama 3.3 70B Versatile 具备 2.9x 极速输出（420 t/s vs 145 t/s），首字时延仅 0.18s，彻底消灭生成卡顿。",
         "上下文架构容量：DeepSeek: DeepSeek V4.1 Flash 提供高达 1,048,576 Tokens 上下文（比 Llama 3.3 70B Versatile 多 8 倍），海量文档与代码库检索免分块。"
       ],
@@ -361,28 +361,28 @@
       "category": "ultra_lightweight",
       "categoryName": "极速超轻量降本",
       "categoryNameEn": "Lightweight & Extreme Throughput Duels",
-      "badge": "$0.0042/M Cache Floor",
+      "badge": "$0.018/M Cache Floor",
       "tags": [
-        "$0.0042/M Cache Floor",
-        "97.0% Cache Discount",
+        "$0.018/M Cache Floor",
+        "64.7% Cache Discount",
         "Extreme Scaling"
       ],
       "heatScore": 99.1,
       "targetKeyword": "deepseek v4.1 flash vs gpt 6.1 terra cost",
       "title": "OpenAI GPT-6.1 Terra vs DeepSeek-V4.1-Flash: Sub-Dollar Economy Titans",
-      "headline": "DeepSeek-V4.1-Flash vs GPT-6.1 Terra: $0.0042/M 缓存地板价降本大战",
-      "editorialFocus": "高并发轻量调用对决！GPT-6.1 Terra 定价 $1.00/$5.00（95% 缓存 = $0.05/M），DeepSeek-V4.1-Flash 官方按需峰期 $0.30/$1.20（谷期 $0.15/$0.60）、聚合路由低至 $0.14/$0.42 且缓存仅 $0.0042/M（97.0% 折扣），综合成本直降 89.8%。",
+      "headline": "DeepSeek-V4.1-Flash vs GPT-6.1 Terra: $0.018/M 缓存地板价降本大战",
+      "editorialFocus": "高并发轻量调用对决！GPT-6.1 Terra 定价 $1.00/$5.00（95% 缓存 = $0.05/M），DeepSeek-V4.1-Flash 官方按需峰期 $0.30/$1.20（谷期 $0.15/$0.60）、聚合路由低至 $0.05/$0.57 且缓存仅 $0.018/M（64.7% 折扣），综合成本直降 90.6%。",
       "modelA": {
         "modelId": "deepseek-v4.1-flash",
         "modelName": "DeepSeek: DeepSeek V4.1 Flash",
         "providerOrg": "DeepSeek",
-        "inputPerM": 0.14,
-        "outputPerM": 0.42,
-        "cachedInputPerM": 0.0042,
-        "cacheDiscountPercent": 97.0,
-        "batchDiscountPercent": 64.29,
+        "inputPerM": 0.051,
+        "outputPerM": 0.567,
+        "cachedInputPerM": 0.018,
+        "cacheDiscountPercent": 64.71,
+        "batchDiscountPercent": 1.96,
         "contextWindow": 1048576,
-        "maxOutputTokens": 393216,
+        "maxOutputTokens": 943718,
         "throughputTps": 145.0,
         "ttftSec": 0.25,
         "intelligenceIndex": null,
@@ -410,10 +410,10 @@
       },
       "metricsDelta": {
         "cheaperModel": "deepseek-v4.1-flash",
-        "inputSavingsPercent": 86.0,
-        "outputSavingsPercent": 91.6,
-        "costReductionPercent": 89.8,
-        "cachedSavingsPercent": 91.6,
+        "inputSavingsPercent": 94.9,
+        "outputSavingsPercent": 88.7,
+        "costReductionPercent": 90.6,
+        "cachedSavingsPercent": 64.0,
         "fasterModel": "deepseek-v4.1-flash",
         "throughputMultiplier": 1.71,
         "throughputDeltaTps": 60.0,
@@ -424,12 +424,92 @@
         "eloDelta": null
       },
       "highlights": [
-        "震撼级成本降幅：DeepSeek: DeepSeek V4.1 Flash 相比 OpenAI: GPT-6.1 Terra 综合调用成本骤降 89.8%（输入节省 86.0%，输出节省 91.6%），高并发生产部署 ROI 极高。",
-        "Prompt Caching 经济学：DeepSeek: DeepSeek V4.1 Flash 缓存折扣 97.0%（折后 $0.0042/1M）vs OpenAI: GPT-6.1 Terra 缓存折扣 95.0%（折后 $0.050/1M）（缓存单价跨模型直降 91.6%），极大释放高频 Agent 与多轮对话红利。",
+        "震撼级成本降幅：DeepSeek: DeepSeek V4.1 Flash 相比 OpenAI: GPT-6.1 Terra 综合调用成本骤降 90.6%（输入节省 94.9%，输出节省 88.7%），高并发生产部署 ROI 极高。",
+        "Prompt Caching 经济学：DeepSeek: DeepSeek V4.1 Flash 缓存折扣 64.7%（折后 $0.018/1M）vs OpenAI: GPT-6.1 Terra 缓存折扣 95.0%（折后 $0.050/1M）（缓存单价跨模型直降 64.0%），极大释放高频 Agent 与多轮对话红利。",
         "吞吐与延迟天花板：DeepSeek: DeepSeek V4.1 Flash 具备 1.71x 极速输出（145 t/s vs 85 t/s），首字时延仅 0.25s，彻底消灭生成卡顿。",
         "上下文架构容量：OpenAI: GPT-6.1 Terra 提供高达 1,050,000 Tokens 上下文（比 DeepSeek: DeepSeek V4.1 Flash 多 1 倍），海量文档与代码库检索免分块。"
       ],
       "rank": 5
+    },
+    {
+      "id": "gemini-4-argon-vs-gemini-4-hydrogen",
+      "slug": "gemini-4-argon-vs-gemini-4-hydrogen",
+      "canonicalSlug": "gemini-4-argon-vs-gemini-4-hydrogen",
+      "category": "frontier_flagship",
+      "categoryName": "2026 旗舰巅峰",
+      "categoryNameEn": "2026 Frontier Flagship Duels",
+      "badge": "Same-Vendor Upgrade",
+      "tags": [
+        "Argon Doubles Dec 1 ($4/$20)",
+        "Hydrogen Beats on AA/Coding",
+        "25%->62.5% Cheaper"
+      ],
+      "heatScore": 99.1,
+      "targetKeyword": "gemini 4 argon vs gemini 4 hydrogen pricing benchmarks",
+      "title": "Gemini 4 Argon vs Gemini 4 Hydrogen: Same-Vendor Pre-Dec-1 Migration Guide",
+      "headline": "Gemini 4 Argon vs Hydrogen: 同厂不仅便宜 25%–62.5%，AA 与编程跑分还全面反超",
+      "editorialFocus": "Google 内部最值得立即执行的 FinOps 迁移！Gemini 4 Argon 当前 $2.00/$10.00（2026-12-01 翻倍至 $4.00/$20.00），而同厂 Gemini 4 Hydrogen 仅 $1.50/$7.50，且在 AA 智能指数（54.1 vs 50.5）、Coding（1387 vs 1277）与 Arena ELO（1314 vs 1266）三项指标全面领先。",
+      "modelA": {
+        "modelId": "gemini-4-argon",
+        "modelName": "Google: Gemini 4 Argon",
+        "providerOrg": "Google",
+        "inputPerM": 2.0,
+        "outputPerM": 10.0,
+        "cachedInputPerM": 0.1,
+        "cacheDiscountPercent": 95.0,
+        "batchDiscountPercent": 50.0,
+        "contextWindow": 1048576,
+        "maxOutputTokens": 943718,
+        "throughputTps": 145.0,
+        "ttftSec": 0.25,
+        "intelligenceIndex": 50.5,
+        "codingIndex": 1277,
+        "arenaElo": 1266,
+        "officialDocUrl": "https://ai.google.dev/pricing",
+        "status": "scheduled_price_change",
+        "effectiveChangeDate": "2026-12-01"
+      },
+      "modelB": {
+        "modelId": "gemini-4-hydrogen",
+        "modelName": "Google: Gemini 4 Hydrogen",
+        "providerOrg": "Google",
+        "inputPerM": 1.5,
+        "outputPerM": 7.5,
+        "cachedInputPerM": 0.075,
+        "cacheDiscountPercent": 95.0,
+        "batchDiscountPercent": 50.0,
+        "contextWindow": 1048576,
+        "maxOutputTokens": 943718,
+        "throughputTps": 145.0,
+        "ttftSec": 0.25,
+        "intelligenceIndex": 54.1,
+        "codingIndex": 1387,
+        "arenaElo": 1314,
+        "officialDocUrl": "https://ai.google.dev/pricing"
+      },
+      "metricsDelta": {
+        "cheaperModel": "gemini-4-hydrogen",
+        "inputSavingsPercent": 25.0,
+        "outputSavingsPercent": 25.0,
+        "costReductionPercent": 25.0,
+        "cachedSavingsPercent": 25.0,
+        "fasterModel": "gemini-4-argon",
+        "throughputMultiplier": 1.0,
+        "throughputDeltaTps": 0.0,
+        "ttftDeltaSec": 0.0,
+        "higherIntelligenceModel": "gemini-4-hydrogen",
+        "intelligenceDelta": 3.6,
+        "codingDelta": 110,
+        "eloDelta": 48
+      },
+      "highlights": [
+        "费率优势：Google: Gemini 4 Hydrogen 综合节省 25.0%（输入 $1.500 vs $2.000 / 1M），适合大规模长期调用流水线。",
+        "Prompt Caching 经济学：Google: Gemini 4 Argon 缓存折扣 95.0%（折后 $0.100/1M）vs Google: Gemini 4 Hydrogen 缓存折扣 95.0%（折后 $0.075/1M）（缓存单价跨模型直降 25.0%），极大释放高频 Agent 与多轮对话红利。",
+        "生产级吞吐性能：两者流式生成速度平稳（145 t/s vs 145 t/s），首字延迟均在毫秒级生产线标准。",
+        "Chatbot Arena 竞技场：Google: Gemini 4 Hydrogen ELO 评分达 1314 分（领先 +48 分），人类对齐盲测与指令遵循表现更为拔尖。",
+        "📈 调价节点提醒：gemini-4-argon 将于 2026-12-01 调整至 $4.0/$20.0 / 1M。"
+      ],
+      "rank": 6
     },
     {
       "id": "deepseek-r1-vs-o3",
@@ -507,7 +587,7 @@
         "Chatbot Arena 竞技场：DeepSeek-R1 (deepseek-reasoner) ELO 评分达 1360 分（领先 +299 分），人类对齐盲测与指令遵循表现更为拔尖。",
         "上下文架构容量：OpenAI: o3 提供高达 200,000 Tokens 上下文（比 DeepSeek-R1 (deepseek-reasoner) 多 1 倍），海量文档与代码库检索免分块。"
       ],
-      "rank": 6
+      "rank": 7
     },
     {
       "id": "gemini-4-carbon-vs-claude-sonnet-5.5",
@@ -516,17 +596,17 @@
       "category": "long_context_rag",
       "categoryName": "2M长文档RAG",
       "categoryNameEn": "Massive Context & Cache ROI Duels",
-      "badge": "1M+ Context RAG",
+      "badge": "Dec 1 Hike + Fallback",
       "tags": [
-        "3D Left: Dec 1 Hike",
-        "1M Context",
-        "Enterprise RAG"
+        "Dec 1 Doubles ($4/$20)",
+        "Same-Vendor: Hydrogen $1.50/$7.50",
+        "1M Context RAG"
       ],
       "heatScore": 98.5,
       "targetKeyword": "gemini 4 carbon vs claude sonnet 5.5 2m context caching",
       "title": "Gemini 4 Carbon vs Claude Sonnet 5.5: Enterprise RAG Architecture",
-      "headline": "Gemini 4 Carbon vs Claude Sonnet 5.5: 145 t/s 吞吐与 95% 缓存 ROI",
-      "editorialFocus": "⚠️ 11月30日（仅剩3天）后 Carbon 将翻倍至 $4.00/$20.00！当前同为 $2.00/$10.00 定价与 95% 缓存（$0.10/M），Gemini 4 Carbon（AA 60.0, Coding 1433, 145 t/s）对比 Claude Sonnet 5.5（AA 54.5, Coding 1291, 85 t/s），建议提前规划 12/1 涨价前迁移与路由。",
+      "headline": "Gemini 4 Carbon vs Claude Sonnet 5.5: 12/1 翻倍前迁移与同厂替代路径",
+      "editorialFocus": "⚠️ Carbon 入门价于 2026-11-30 截止，2026-12-01 起翻倍至 $4.00/$20.00（Batch $2/$10）！当前 $2.00/$10.00 阶段 Carbon（AA 60.1, 145 t/s）对比 Claude Sonnet 5.5（$2.00/$10.00 稳态）；若需留在 Google 体系控费，同厂备选可直接切至 gemini-4-hydrogen（$1.50/$7.50, AA 54.1）或 gemini-3.8-flash（$0.825/$4.125）。",
       "modelA": {
         "modelId": "gemini-4-carbon",
         "modelName": "Google: Gemini 4 Carbon",
@@ -542,8 +622,10 @@
         "ttftSec": 0.25,
         "intelligenceIndex": 60.1,
         "codingIndex": 1433,
-        "arenaElo": 1256,
-        "officialDocUrl": "https://ai.google.dev/pricing"
+        "arenaElo": 1270,
+        "officialDocUrl": "https://ai.google.dev/pricing",
+        "status": "scheduled_price_change",
+        "effectiveChangeDate": "2026-12-01"
       },
       "modelB": {
         "modelId": "claude-sonnet-5.5",
@@ -559,8 +641,8 @@
         "throughputTps": 85.0,
         "ttftSec": 0.45,
         "intelligenceIndex": 54.7,
-        "codingIndex": 1291,
-        "arenaElo": 1262,
+        "codingIndex": 1292,
+        "arenaElo": 1259,
         "officialDocUrl": "https://www.anthropic.com/pricing"
       },
       "metricsDelta": {
@@ -575,17 +657,18 @@
         "ttftDeltaSec": 0.2,
         "higherIntelligenceModel": "gemini-4-carbon",
         "intelligenceDelta": 5.4,
-        "codingDelta": 142,
-        "eloDelta": 6
+        "codingDelta": 141,
+        "eloDelta": 11
       },
       "highlights": [
         "费率持平：两者定价高度接近（输入 $2.00 vs $2.00，输出 $10.00 vs $10.00 / 1M），核心胜负在于推理质量与吞吐性能。",
         "Prompt Caching 经济学：Google: Gemini 4 Carbon 缓存折扣 95.0%（折后 $0.100/1M）vs Anthropic: Claude Sonnet 5.5 缓存折扣 95.0%（折后 $0.100/1M），极大释放高频 Agent 与多轮对话红利。",
         "吞吐与延迟天花板：Google: Gemini 4 Carbon 具备 1.71x 极速输出（145 t/s vs 85 t/s），首字时延仅 0.25s，彻底消灭生成卡顿。",
-        "Chatbot Arena 竞技场：Anthropic: Claude Sonnet 5.5 ELO 评分达 1262 分（领先 +6 分），人类对齐盲测与指令遵循表现更为拔尖。",
-        "上下文架构容量：Google: Gemini 4 Carbon 提供高达 1,048,576 Tokens 上下文（比 Anthropic: Claude Sonnet 5.5 多 1 倍），海量文档与代码库检索免分块。"
+        "Chatbot Arena 竞技场：Google: Gemini 4 Carbon ELO 评分达 1270 分（领先 +11 分），人类对齐盲测与指令遵循表现更为拔尖。",
+        "上下文架构容量：Google: Gemini 4 Carbon 提供高达 1,048,576 Tokens 上下文（比 Anthropic: Claude Sonnet 5.5 多 1 倍），海量文档与代码库检索免分块。",
+        "📈 调价节点提醒：gemini-4-carbon 将于 2026-12-01 调整至 $4.0/$20.0 / 1M。"
       ],
-      "rank": 7
+      "rank": 8
     },
     {
       "id": "deepseek-v4.1-flash-vs-gemini-2.5-flash",
@@ -604,18 +687,18 @@
       "targetKeyword": "deepseek v4.1 flash vs gemini 2.5 flash rag cost",
       "title": "DeepSeek-V4.1-Flash vs Gemini 2.5 Flash: High-Volume Retrieval at Scale",
       "headline": "DeepSeek-V4.1-Flash vs Gemini 2.5 Flash: Massive Ingestion FinOps",
-      "editorialFocus": "千万级文档切片并发检索的最优 FinOps 架构。DeepSeek-V4.1-Flash 官方按需峰期 $0.30/$1.20（谷期 $0.15/$0.60），聚合路由低至 $0.14/$0.42 与 97.0% 缓存 ($0.0042/M)，对决 Gemini 2.5 Flash ($0.30/$2.50, 1M 窗口)。",
+      "editorialFocus": "千万级文档切片并发检索的最优 FinOps 架构。DeepSeek-V4.1-Flash 官方按需峰期 $0.30/$1.20（谷期 $0.15/$0.60），聚合路由低至 $0.05/$0.57 与 64.7% 缓存 ($0.018/M)，对决 Gemini 2.5 Flash ($0.30/$2.50, 1M 窗口)。",
       "modelA": {
         "modelId": "deepseek-v4.1-flash",
         "modelName": "DeepSeek: DeepSeek V4.1 Flash",
         "providerOrg": "DeepSeek",
-        "inputPerM": 0.14,
-        "outputPerM": 0.42,
-        "cachedInputPerM": 0.0042,
-        "cacheDiscountPercent": 97.0,
-        "batchDiscountPercent": 64.29,
+        "inputPerM": 0.051,
+        "outputPerM": 0.567,
+        "cachedInputPerM": 0.018,
+        "cacheDiscountPercent": 64.71,
+        "batchDiscountPercent": 1.96,
         "contextWindow": 1048576,
-        "maxOutputTokens": 393216,
+        "maxOutputTokens": 943718,
         "throughputTps": 145.0,
         "ttftSec": 0.25,
         "intelligenceIndex": null,
@@ -639,14 +722,16 @@
         "intelligenceIndex": null,
         "codingIndex": 1145,
         "arenaElo": 1035,
-        "officialDocUrl": "https://ai.google.dev/pricing"
+        "officialDocUrl": "https://ai.google.dev/pricing",
+        "status": "scheduled_auto_route",
+        "effectiveChangeDate": "2026-12-01"
       },
       "metricsDelta": {
         "cheaperModel": "deepseek-v4.1-flash",
-        "inputSavingsPercent": 53.3,
-        "outputSavingsPercent": 83.2,
-        "costReductionPercent": 76.7,
-        "cachedSavingsPercent": 86.0,
+        "inputSavingsPercent": 83.0,
+        "outputSavingsPercent": 77.3,
+        "costReductionPercent": 78.6,
+        "cachedSavingsPercent": 40.0,
         "fasterModel": "deepseek-v4.1-flash",
         "throughputMultiplier": 1.0,
         "throughputDeltaTps": 0.0,
@@ -657,11 +742,92 @@
         "eloDelta": null
       },
       "highlights": [
-        "震撼级成本降幅：DeepSeek: DeepSeek V4.1 Flash 相比 Google: Gemini 2.5 Flash 综合调用成本骤降 76.7%（输入节省 53.3%，输出节省 83.2%），高并发生产部署 ROI 极高。",
-        "Prompt Caching 经济学：DeepSeek: DeepSeek V4.1 Flash 缓存折扣 97.0%（折后 $0.0042/1M）vs Google: Gemini 2.5 Flash 缓存折扣 90.0%（折后 $0.030/1M）（缓存单价跨模型直降 86.0%），极大释放高频 Agent 与多轮对话红利。",
-        "生产级吞吐性能：两者流式生成速度平稳（145 t/s vs 145 t/s），首字延迟均在毫秒级生产线标准。"
+        "震撼级成本降幅：DeepSeek: DeepSeek V4.1 Flash 相比 Google: Gemini 2.5 Flash 综合调用成本骤降 78.6%（输入节省 83.0%，输出节省 77.3%），高并发生产部署 ROI 极高。",
+        "Prompt Caching 经济学：DeepSeek: DeepSeek V4.1 Flash 缓存折扣 64.7%（折后 $0.018/1M）vs Google: Gemini 2.5 Flash 缓存折扣 90.0%（折后 $0.030/1M）（缓存单价跨模型直降 40.0%），极大释放高频 Agent 与多轮对话红利。",
+        "生产级吞吐性能：两者流式生成速度平稳（145 t/s vs 145 t/s），首字延迟均在毫秒级生产线标准。",
+        "🔄 自动路由提醒：gemini-2.5-flash 将于 2026-12-01 起自动路由至 gemini-3.5-flash-lite。"
       ],
-      "rank": 8
+      "rank": 9
+    },
+    {
+      "id": "gemini-2.5-pro-vs-gemini-3.8-flash",
+      "slug": "gemini-2.5-pro-vs-gemini-3.8-flash",
+      "canonicalSlug": "gemini-2.5-pro-vs-gemini-3.8-flash",
+      "category": "reasoning_battle",
+      "categoryName": "深度推理神仙打架",
+      "categoryNameEn": "Reasoning & Math Benchmark Duels",
+      "badge": "Dec 1 Auto-Route",
+      "tags": [
+        "Auto-Route 2026-12-01",
+        "-34% In / -58.8% Out",
+        "Official Migration"
+      ],
+      "heatScore": 97.9,
+      "targetKeyword": "gemini 2.5 pro auto route gemini 3.8 flash pricing",
+      "title": "Gemini 2.5 Pro vs Gemini 3.8 Flash: Dec 1 Auto-Route Cost & Benchmark Shift",
+      "headline": "Gemini 2.5 Pro vs 3.8 Flash: 12/1 官方自动路由落地后的费率降幅实测",
+      "editorialFocus": "⚠️ Google 官方公告：已弃用的 gemini-2.5-pro（$1.25/$10.00）自 2026-12-01 起所有请求将自动路由至 gemini-3.8-flash（$0.825/$4.125, $0.0825 缓存），输入直降 34%、输出骤降 58.8%，同时 Coding ELO 升至 1206（vs 1193）。",
+      "modelA": {
+        "modelId": "gemini-2.5-pro",
+        "modelName": "Google: Gemini 2.5 Pro",
+        "providerOrg": "Google",
+        "inputPerM": 1.25,
+        "outputPerM": 10.0,
+        "cachedInputPerM": 0.125,
+        "cacheDiscountPercent": 90.0,
+        "batchDiscountPercent": 50.0,
+        "contextWindow": 1048576,
+        "maxOutputTokens": 65536,
+        "throughputTps": 145.0,
+        "ttftSec": 0.25,
+        "intelligenceIndex": null,
+        "codingIndex": 1193,
+        "arenaElo": 1045,
+        "officialDocUrl": "https://ai.google.dev/pricing",
+        "status": "scheduled_auto_route",
+        "effectiveChangeDate": "2026-12-01"
+      },
+      "modelB": {
+        "modelId": "gemini-3.8-flash",
+        "modelName": "Google: Gemini 3.8 Flash",
+        "providerOrg": "Google",
+        "inputPerM": 0.825,
+        "outputPerM": 4.125,
+        "cachedInputPerM": 0.0825,
+        "cacheDiscountPercent": 90.0,
+        "batchDiscountPercent": 54.55,
+        "contextWindow": 1048576,
+        "maxOutputTokens": 65536,
+        "throughputTps": 145.0,
+        "ttftSec": 0.25,
+        "intelligenceIndex": 30.7,
+        "codingIndex": 1206,
+        "arenaElo": 1088,
+        "officialDocUrl": "https://ai.google.dev/pricing"
+      },
+      "metricsDelta": {
+        "cheaperModel": "gemini-3.8-flash",
+        "inputSavingsPercent": 34.0,
+        "outputSavingsPercent": 58.8,
+        "costReductionPercent": 53.2,
+        "cachedSavingsPercent": 34.0,
+        "fasterModel": "gemini-2.5-pro",
+        "throughputMultiplier": 1.0,
+        "throughputDeltaTps": 0.0,
+        "ttftDeltaSec": 0.0,
+        "higherIntelligenceModel": null,
+        "intelligenceDelta": null,
+        "codingDelta": 13,
+        "eloDelta": 43
+      },
+      "highlights": [
+        "震撼级成本降幅：Google: Gemini 3.8 Flash 相比 Google: Gemini 2.5 Pro 综合调用成本骤降 53.2%（输入节省 34.0%，输出节省 58.8%），高并发生产部署 ROI 极高。",
+        "Prompt Caching 经济学：Google: Gemini 2.5 Pro 缓存折扣 90.0%（折后 $0.125/1M）vs Google: Gemini 3.8 Flash 缓存折扣 90.0%（折后 $0.083/1M）（缓存单价跨模型直降 34.0%），极大释放高频 Agent 与多轮对话红利。",
+        "生产级吞吐性能：两者流式生成速度平稳（145 t/s vs 145 t/s），首字延迟均在毫秒级生产线标准。",
+        "Chatbot Arena 竞技场：Google: Gemini 3.8 Flash ELO 评分达 1088 分（领先 +43 分），人类对齐盲测与指令遵循表现更为拔尖。",
+        "🔄 自动路由提醒：gemini-2.5-pro 将于 2026-12-01 起自动路由至 gemini-3.8-flash。"
+      ],
+      "rank": 10
     },
     {
       "id": "deepseek-r1-vs-o3-mini",
@@ -739,7 +905,88 @@
         "Chatbot Arena 竞技场：DeepSeek-R1 (deepseek-reasoner) ELO 评分达 1360 分（领先 +40 分），人类对齐盲测与指令遵循表现更为拔尖。",
         "上下文架构容量：OpenAI o3-mini 提供高达 200,000 Tokens 上下文（比 DeepSeek-R1 (deepseek-reasoner) 多 1 倍），海量文档与代码库检索免分块。"
       ],
-      "rank": 9
+      "rank": 11
+    },
+    {
+      "id": "gemini-4-argon-vs-gpt-6.2-sol",
+      "slug": "gemini-4-argon-vs-gpt-6.2-sol",
+      "canonicalSlug": "gemini-4-argon-vs-gpt-6.2-sol",
+      "category": "frontier_flagship",
+      "categoryName": "2026 旗舰巅峰",
+      "categoryNameEn": "2026 Frontier Flagship Duels",
+      "badge": "Dec 1 2x Price Cliff",
+      "tags": [
+        "Argon $2/$10 -> $4/$20",
+        "Sol Flat $2/$10",
+        "AA 50.5 vs 57.3"
+      ],
+      "heatScore": 97.4,
+      "targetKeyword": "gemini 4 argon vs gpt 6.2 sol pricing comparison",
+      "title": "Gemini 4 Argon vs GPT-6.2 Sol: Pricing Cliff After Dec 1, 2026",
+      "headline": "Gemini 4 Argon vs GPT-6.2 Sol: 12/1 Argon 翻倍涨价后的性价比逆转",
+      "editorialFocus": "2026-11-30 前两者同为 $2.00/$10.00（95% 缓存 $0.10/M），但 Argon 将于 2026-12-01 翻倍至 $4.00/$20.00；GPT-6.2 Sol 维持 $2.00/$10.00 且 AA 智能指数领先（57.3 vs 50.5），12/1 后 Sol 在跨厂路由中性价比优势扩大至 2 倍。",
+      "modelA": {
+        "modelId": "gemini-4-argon",
+        "modelName": "Google: Gemini 4 Argon",
+        "providerOrg": "Google",
+        "inputPerM": 2.0,
+        "outputPerM": 10.0,
+        "cachedInputPerM": 0.1,
+        "cacheDiscountPercent": 95.0,
+        "batchDiscountPercent": 50.0,
+        "contextWindow": 1048576,
+        "maxOutputTokens": 943718,
+        "throughputTps": 145.0,
+        "ttftSec": 0.25,
+        "intelligenceIndex": 50.5,
+        "codingIndex": 1277,
+        "arenaElo": 1266,
+        "officialDocUrl": "https://ai.google.dev/pricing",
+        "status": "scheduled_price_change",
+        "effectiveChangeDate": "2026-12-01"
+      },
+      "modelB": {
+        "modelId": "gpt-6.2-sol",
+        "modelName": "OpenAI: GPT-6.2 Sol",
+        "providerOrg": "OpenAI",
+        "inputPerM": 2.0,
+        "outputPerM": 10.0,
+        "cachedInputPerM": 0.1,
+        "cacheDiscountPercent": 95.0,
+        "batchDiscountPercent": 50.0,
+        "contextWindow": 1050000,
+        "maxOutputTokens": 128000,
+        "throughputTps": 85.0,
+        "ttftSec": 0.45,
+        "intelligenceIndex": 57.3,
+        "codingIndex": null,
+        "arenaElo": null,
+        "officialDocUrl": "https://openai.com/api/pricing/"
+      },
+      "metricsDelta": {
+        "cheaperModel": "gemini-4-argon",
+        "inputSavingsPercent": 0.0,
+        "outputSavingsPercent": 0.0,
+        "costReductionPercent": 0.0,
+        "cachedSavingsPercent": 0.0,
+        "fasterModel": "gemini-4-argon",
+        "throughputMultiplier": 1.71,
+        "throughputDeltaTps": 60.0,
+        "ttftDeltaSec": 0.2,
+        "higherIntelligenceModel": "gpt-6.2-sol",
+        "intelligenceDelta": 6.8,
+        "codingDelta": null,
+        "eloDelta": null
+      },
+      "highlights": [
+        "费率持平：两者定价高度接近（输入 $2.00 vs $2.00，输出 $10.00 vs $10.00 / 1M），核心胜负在于推理质量与吞吐性能。",
+        "Prompt Caching 经济学：Google: Gemini 4 Argon 缓存折扣 95.0%（折后 $0.100/1M）vs OpenAI: GPT-6.2 Sol 缓存折扣 95.0%（折后 $0.100/1M），极大释放高频 Agent 与多轮对话红利。",
+        "吞吐与延迟天花板：Google: Gemini 4 Argon 具备 1.71x 极速输出（145 t/s vs 85 t/s），首字时延仅 0.25s，彻底消灭生成卡顿。",
+        "Artificial Analysis 智能评测：OpenAI: GPT-6.2 Sol 智能指数达 57.3 分（分差 +6.8），在复杂逻辑与长程规划任务更胜一筹。",
+        "上下文架构容量：OpenAI: GPT-6.2 Sol 提供高达 1,050,000 Tokens 上下文（比 Google: Gemini 4 Argon 多 1 倍），海量文档与代码库检索免分块。",
+        "📈 调价节点提醒：gemini-4-argon 将于 2026-12-01 调整至 $4.0/$20.0 / 1M。"
+      ],
+      "rank": 12
     },
     {
       "id": "gemini-4-carbon-vs-claude-opus-5.5",
@@ -748,17 +995,17 @@
       "category": "long_context_rag",
       "categoryName": "2M长文档RAG",
       "categoryNameEn": "Massive Context & Cache ROI Duels",
-      "badge": "145 t/s vs ELO 1401",
+      "badge": "145 t/s vs ELO 1402",
       "tags": [
-        "3D Left: Dec 1 Hike",
-        "AA 60.0 vs 59.1",
-        "ELO 1401"
+        "Dec 1 Doubles ($4/$20)",
+        "AA 60.1 vs 59.1",
+        "ELO 1402"
       ],
       "heatScore": 97.3,
       "targetKeyword": "gemini 4 carbon vs claude opus 5.5 benchmarks",
       "title": "Gemini 4 Carbon vs Claude Opus 5.5: High-Speed Context vs Peak Reasoning ELO",
       "headline": "Gemini 4 Carbon vs Claude Opus 5.5: 145 t/s Throughput vs Coding ELO",
-      "editorialFocus": "⚠️ 11月30日优惠到期提醒（仅剩3天，12/1起 Carbon 翻倍至 $4/$20 与 Opus 5.5 持平）：当前 Gemini 4 Carbon（$2/$10, AA 60.0, 145 t/s）对战 Anthropic 顶级旗舰 Opus 5.5（$4/$20, AA 59.1, ELO 1401），吞吐速度高达 3.2 倍且当前成本减半。",
+      "editorialFocus": "⚠️ 入门价 2026-11-30 到期（2026-12-01 起 Carbon 翻倍至 $4/$20 与 Opus 5.5 持平）：Gemini 4 Carbon（当前 $2/$10, AA 60.1, 145 t/s）对战 Anthropic 顶级旗舰 Opus 5.5（$4/$20, AA 59.1, ELO 1402）；12/1 后同预算下也可评估同厂 gemini-4-hydrogen（$1.50/$7.50）。",
       "modelA": {
         "modelId": "gemini-4-carbon",
         "modelName": "Google: Gemini 4 Carbon",
@@ -774,8 +1021,10 @@
         "ttftSec": 0.25,
         "intelligenceIndex": 60.1,
         "codingIndex": 1433,
-        "arenaElo": 1256,
-        "officialDocUrl": "https://ai.google.dev/pricing"
+        "arenaElo": 1270,
+        "officialDocUrl": "https://ai.google.dev/pricing",
+        "status": "scheduled_price_change",
+        "effectiveChangeDate": "2026-12-01"
       },
       "modelB": {
         "modelId": "claude-opus-5.5",
@@ -791,8 +1040,8 @@
         "throughputTps": 45.0,
         "ttftSec": 0.85,
         "intelligenceIndex": 59.1,
-        "codingIndex": 1308,
-        "arenaElo": 1401,
+        "codingIndex": 1309,
+        "arenaElo": 1402,
         "officialDocUrl": "https://www.anthropic.com/pricing"
       },
       "metricsDelta": {
@@ -807,17 +1056,263 @@
         "ttftDeltaSec": 0.6,
         "higherIntelligenceModel": "gemini-4-carbon",
         "intelligenceDelta": 1.0,
-        "codingDelta": 125,
-        "eloDelta": 145
+        "codingDelta": 124,
+        "eloDelta": 132
       },
       "highlights": [
         "震撼级成本降幅：Google: Gemini 4 Carbon 相比 Anthropic: Claude Opus 5.5 综合调用成本骤降 50.0%（输入节省 50.0%，输出节省 50.0%），高并发生产部署 ROI 极高。",
         "Prompt Caching 经济学：Google: Gemini 4 Carbon 缓存折扣 95.0%（折后 $0.100/1M）vs Anthropic: Claude Opus 5.5 缓存折扣 95.0%（折后 $0.200/1M）（缓存单价跨模型直降 50.0%），极大释放高频 Agent 与多轮对话红利。",
         "吞吐与延迟天花板：Google: Gemini 4 Carbon 具备 3.22x 极速输出（145 t/s vs 45 t/s），首字时延仅 0.25s，彻底消灭生成卡顿。",
-        "Chatbot Arena 竞技场：Anthropic: Claude Opus 5.5 ELO 评分达 1401 分（领先 +145 分），人类对齐盲测与指令遵循表现更为拔尖。",
-        "上下文架构容量：Google: Gemini 4 Carbon 提供高达 1,048,576 Tokens 上下文（比 Anthropic: Claude Opus 5.5 多 1 倍），海量文档与代码库检索免分块。"
+        "Chatbot Arena 竞技场：Anthropic: Claude Opus 5.5 ELO 评分达 1402 分（领先 +132 分），人类对齐盲测与指令遵循表现更为拔尖。",
+        "上下文架构容量：Google: Gemini 4 Carbon 提供高达 1,048,576 Tokens 上下文（比 Anthropic: Claude Opus 5.5 多 1 倍），海量文档与代码库检索免分块。",
+        "📈 调价节点提醒：gemini-4-carbon 将于 2026-12-01 调整至 $4.0/$20.0 / 1M。"
       ],
-      "rank": 10
+      "rank": 13
+    },
+    {
+      "id": "deepseek-v4-pro-vs-deepseek-r1-0528",
+      "slug": "deepseek-v4-pro-vs-deepseek-r1-0528",
+      "canonicalSlug": "deepseek-v4-pro-vs-deepseek-r1-0528",
+      "category": "reasoning_battle",
+      "categoryName": "深度推理神仙打架",
+      "categoryNameEn": "Reasoning & Math Benchmark Duels",
+      "badge": "50% Off-Peak UTC",
+      "tags": [
+        "Off-Peak UTC Supported",
+        "V4 Pro Official Policy",
+        "R1-0528 Legacy"
+      ],
+      "heatScore": 97.2,
+      "targetKeyword": "deepseek v4 pro vs deepseek r1 0528 off peak pricing",
+      "title": "DeepSeek-V4-Pro vs DeepSeek-R1-0528: Official Off-Peak UTC & Reasoning ROI",
+      "headline": "DeepSeek V4 Pro vs R1-0528: 现行官方谷期 5 折政策 vs 历史开源推理版本",
+      "editorialFocus": "DeepSeek-V4-Pro（OpenRouter $0.89/$1.5069；官方按需峰期 $1.32/$3.96 / ¥9/¥27，非峰期及周末法定节假日 50% off 至 $0.66/$1.98 / ¥4.5/¥13.5）对比历史版本 DeepSeek-R1-0528（$0.50/$2.18，不在当前官方谷期直连清单内），谷期批处理场景下 V4-Pro 输出单价更具优势。",
+      "modelA": {
+        "modelId": "deepseek-v4-pro",
+        "modelName": "DeepSeek: DeepSeek V4 Pro 0423",
+        "providerOrg": "DeepSeek",
+        "inputPerM": 0.89,
+        "outputPerM": 1.5069,
+        "cachedInputPerM": 0.2,
+        "cacheDiscountPercent": 77.53,
+        "batchDiscountPercent": 0.0,
+        "contextWindow": 1048576,
+        "maxOutputTokens": 393216,
+        "throughputTps": 85.0,
+        "ttftSec": 0.45,
+        "intelligenceIndex": 20.8,
+        "codingIndex": 1000,
+        "arenaElo": 948,
+        "officialDocUrl": "https://api-docs.deepseek.com/quick_start/pricing"
+      },
+      "modelB": {
+        "modelId": "deepseek-r1-0528",
+        "modelName": "DeepSeek: R1 0528",
+        "providerOrg": "DeepSeek",
+        "inputPerM": 0.5,
+        "outputPerM": 2.18,
+        "cachedInputPerM": 0.1275,
+        "cacheDiscountPercent": 74.5,
+        "batchDiscountPercent": 0.0,
+        "contextWindow": 163840,
+        "maxOutputTokens": 147456,
+        "throughputTps": 65.0,
+        "ttftSec": 1.8,
+        "intelligenceIndex": null,
+        "codingIndex": 1180,
+        "arenaElo": 1076,
+        "officialDocUrl": "https://api-docs.deepseek.com/quick_start/pricing"
+      },
+      "metricsDelta": {
+        "cheaperModel": "deepseek-r1-0528",
+        "inputSavingsPercent": 43.8,
+        "outputSavingsPercent": 30.9,
+        "costReductionPercent": 6.6,
+        "cachedSavingsPercent": 36.3,
+        "fasterModel": "deepseek-v4-pro",
+        "throughputMultiplier": 1.31,
+        "throughputDeltaTps": 20.0,
+        "ttftDeltaSec": 1.35,
+        "higherIntelligenceModel": null,
+        "intelligenceDelta": null,
+        "codingDelta": 180,
+        "eloDelta": 128
+      },
+      "highlights": [
+        "费率优势：DeepSeek: R1 0528 综合节省 6.6%（输入 $0.500 vs $0.890 / 1M），适合大规模长期调用流水线。",
+        "Prompt Caching 经济学：DeepSeek: DeepSeek V4 Pro 0423 缓存折扣 77.5%（折后 $0.200/1M）vs DeepSeek: R1 0528 缓存折扣 74.5%（折后 $0.128/1M）（缓存单价跨模型直降 36.3%），极大释放高频 Agent 与多轮对话红利。",
+        "吞吐与延迟天花板：DeepSeek: DeepSeek V4 Pro 0423 具备 1.31x 极速输出（85 t/s vs 65 t/s），首字时延仅 0.45s，彻底消灭生成卡顿。",
+        "Chatbot Arena 竞技场：DeepSeek: R1 0528 ELO 评分达 1076 分（领先 +128 分），人类对齐盲测与指令遵循表现更为拔尖。",
+        "上下文架构容量：DeepSeek: DeepSeek V4 Pro 0423 提供高达 1,048,576 Tokens 上下文（比 DeepSeek: R1 0528 多 6 倍），海量文档与代码库检索免分块。"
+      ],
+      "rank": 14
+    },
+    {
+      "id": "gemini-2.5-flash-vs-gemini-3.5-flash-lite",
+      "slug": "gemini-2.5-flash-vs-gemini-3.5-flash-lite",
+      "canonicalSlug": "gemini-2.5-flash-vs-gemini-3.5-flash-lite",
+      "category": "ultra_lightweight",
+      "categoryName": "极速超轻量降本",
+      "categoryNameEn": "Lightweight & Extreme Throughput Duels",
+      "badge": "Dec 1 Auto-Route",
+      "tags": [
+        "Auto-Route 2026-12-01",
+        "Price Parity $0.30/$2.50",
+        "90% Cache $0.03"
+      ],
+      "heatScore": 96.6,
+      "targetKeyword": "gemini 2.5 flash auto route gemini 3.5 flash lite",
+      "title": "Gemini 2.5 Flash vs Gemini 3.5 Flash-Lite: Dec 1 Auto-Route Equivalence",
+      "headline": "Gemini 2.5 Flash vs 3.5 Flash-Lite: 12/1 自动路由同价平替验证",
+      "editorialFocus": "⚠️ 2026-12-01 起 gemini-2.5-flash 请求将自动路由至 gemini-3.5-flash-lite。两者目前同价（$0.30/$2.50，90% 缓存 $0.03/M，145 t/s 吞吐），建议直接显式切换 endpoint 至 gemini-3.5-flash-lite 以锁定稳定行为与配额。",
+      "modelA": {
+        "modelId": "gemini-2.5-flash",
+        "modelName": "Google: Gemini 2.5 Flash",
+        "providerOrg": "Google",
+        "inputPerM": 0.3,
+        "outputPerM": 2.5,
+        "cachedInputPerM": 0.03,
+        "cacheDiscountPercent": 90.0,
+        "batchDiscountPercent": 50.0,
+        "contextWindow": 1048576,
+        "maxOutputTokens": 65535,
+        "throughputTps": 145.0,
+        "ttftSec": 0.25,
+        "intelligenceIndex": null,
+        "codingIndex": 1145,
+        "arenaElo": 1035,
+        "officialDocUrl": "https://ai.google.dev/pricing",
+        "status": "scheduled_auto_route",
+        "effectiveChangeDate": "2026-12-01"
+      },
+      "modelB": {
+        "modelId": "gemini-3.5-flash-lite",
+        "modelName": "Google: Gemini 3.5 Flash Lite",
+        "providerOrg": "Google",
+        "inputPerM": 0.3,
+        "outputPerM": 2.5,
+        "cachedInputPerM": 0.03,
+        "cacheDiscountPercent": 90.0,
+        "batchDiscountPercent": 50.0,
+        "contextWindow": 1048576,
+        "maxOutputTokens": 65536,
+        "throughputTps": 145.0,
+        "ttftSec": 0.25,
+        "intelligenceIndex": 11.7,
+        "codingIndex": null,
+        "arenaElo": null,
+        "officialDocUrl": "https://ai.google.dev/pricing"
+      },
+      "metricsDelta": {
+        "cheaperModel": "gemini-2.5-flash",
+        "inputSavingsPercent": 0.0,
+        "outputSavingsPercent": 0.0,
+        "costReductionPercent": 0.0,
+        "cachedSavingsPercent": 0.0,
+        "fasterModel": "gemini-2.5-flash",
+        "throughputMultiplier": 1.0,
+        "throughputDeltaTps": 0.0,
+        "ttftDeltaSec": 0.0,
+        "higherIntelligenceModel": null,
+        "intelligenceDelta": null,
+        "codingDelta": null,
+        "eloDelta": null
+      },
+      "highlights": [
+        "费率持平：两者定价高度接近（输入 $0.30 vs $0.30，输出 $2.50 vs $2.50 / 1M），核心胜负在于推理质量与吞吐性能。",
+        "Prompt Caching 经济学：Google: Gemini 2.5 Flash 缓存折扣 90.0%（折后 $0.030/1M）vs Google: Gemini 3.5 Flash Lite 缓存折扣 90.0%（折后 $0.030/1M），极大释放高频 Agent 与多轮对话红利。",
+        "生产级吞吐性能：两者流式生成速度平稳（145 t/s vs 145 t/s），首字延迟均在毫秒级生产线标准。",
+        "🔄 自动路由提醒：gemini-2.5-flash 将于 2026-12-01 起自动路由至 gemini-3.5-flash-lite。"
+      ],
+      "rank": 15
+    },
+    {
+      "id": "glm-5.2-vs-deepseek-v4-pro",
+      "slug": "glm-5.2-vs-deepseek-v4-pro",
+      "canonicalSlug": "glm-5.2-vs-deepseek-v4-pro",
+      "category": "long_context_rag",
+      "categoryName": "2M长文档RAG",
+      "categoryNameEn": "Massive Context & Cache ROI Duels",
+      "badge": "⚠️ 971x Output Skew",
+      "tags": [
+        "⚠️ High Output Weight (971x: $0.007/$6.80)",
+        "Total Cost Alert",
+        "Off-Peak DeepSeek"
+      ],
+      "heatScore": 96.4,
+      "targetKeyword": "glm 5.2 vs deepseek v4 pro output skew pricing warning",
+      "title": "GLM 5.2 vs DeepSeek-V4-Pro: Beware the 971x Output-to-Input Pricing Skew",
+      "headline": "GLM 5.2 vs DeepSeek-V4-Pro: 警惕 $0.007/$6.80 极端输出剪刀差（971x）",
+      "editorialFocus": "⚠️ 输出权重警告（EXTREME_OUTPUT_SKEW）：GLM 5.2（OpenRouter Wafer 节点）输入低至 $0.007/1M 但输出高达 $6.80/1M（输出/输入剪刀差达 971.43x）！若按 70% 输入 + 30% 输出加权，GLM 5.2 综合单价达 $2.045/M，反而高于 DeepSeek-V4-Pro 的 $1.075/M（官方谷期更可降至 $0.66/$1.98），切勿仅凭输入单价误判。",
+      "modelA": {
+        "modelId": "glm-5.2",
+        "modelName": "Z.ai: GLM 5.2",
+        "providerOrg": "Zhipu AI",
+        "inputPerM": 0.007,
+        "outputPerM": 6.8,
+        "cachedInputPerM": 0.006,
+        "cacheDiscountPercent": 14.29,
+        "batchDiscountPercent": 0.0,
+        "contextWindow": 1048576,
+        "maxOutputTokens": 943718,
+        "throughputTps": 85.0,
+        "ttftSec": 0.45,
+        "intelligenceIndex": null,
+        "codingIndex": 1192,
+        "arenaElo": 1156,
+        "officialDocUrl": "https://open.bigmodel.cn/pricing",
+        "pricingWarnings": [
+          {
+            "code": "EXTREME_OUTPUT_SKEW",
+            "severity": "warning",
+            "outputToInputRatio": 971.43,
+            "label": "High Output Weight Warning (971x Output/Input)",
+            "labelZh": "输出权重警告（输出/输入剪刀差 971x）",
+            "detail": "OpenRouter Wafer endpoint input is $0.007/1M while output is $6.80/1M (~971x ratio). Avoid judging total cost by input price alone."
+          }
+        ]
+      },
+      "modelB": {
+        "modelId": "deepseek-v4-pro",
+        "modelName": "DeepSeek: DeepSeek V4 Pro 0423",
+        "providerOrg": "DeepSeek",
+        "inputPerM": 0.89,
+        "outputPerM": 1.5069,
+        "cachedInputPerM": 0.2,
+        "cacheDiscountPercent": 77.53,
+        "batchDiscountPercent": 0.0,
+        "contextWindow": 1048576,
+        "maxOutputTokens": 393216,
+        "throughputTps": 85.0,
+        "ttftSec": 0.45,
+        "intelligenceIndex": 20.8,
+        "codingIndex": 1000,
+        "arenaElo": 948,
+        "officialDocUrl": "https://api-docs.deepseek.com/quick_start/pricing"
+      },
+      "metricsDelta": {
+        "cheaperModel": "deepseek-v4-pro",
+        "inputSavingsPercent": 99.2,
+        "outputSavingsPercent": 77.8,
+        "costReductionPercent": 47.4,
+        "cachedSavingsPercent": 97.0,
+        "fasterModel": "glm-5.2",
+        "throughputMultiplier": 1.0,
+        "throughputDeltaTps": 0.0,
+        "ttftDeltaSec": 0.0,
+        "higherIntelligenceModel": null,
+        "intelligenceDelta": null,
+        "codingDelta": 192,
+        "eloDelta": 208
+      },
+      "highlights": [
+        "费率优势：DeepSeek: DeepSeek V4 Pro 0423 综合节省 47.4%（输入 $0.007 vs $0.890 / 1M），适合大规模长期调用流水线。",
+        "Prompt Caching 经济学：Z.ai: GLM 5.2 缓存折扣 14.3%（折后 $0.006/1M）vs DeepSeek: DeepSeek V4 Pro 0423 缓存折扣 77.5%（折后 $0.200/1M）（缓存单价跨模型直降 97.0%），极大释放高频 Agent 与多轮对话红利。",
+        "生产级吞吐性能：两者流式生成速度平稳（85 t/s vs 85 t/s），首字延迟均在毫秒级生产线标准。",
+        "Chatbot Arena 竞技场：Z.ai: GLM 5.2 ELO 评分达 1156 分（领先 +208 分），人类对齐盲测与指令遵循表现更为拔尖。",
+        "⚠️ 输出权重警告（输出/输入剪刀差 971x）: OpenRouter Wafer endpoint input is $0.007/1M while output is $6.80/1M (~971x ratio). Avoid judging total cost by input price alone."
+      ],
+      "rank": 16
     },
     {
       "id": "deepseek-r1-vs-gpt-6.1-sol-pro",
@@ -894,7 +1389,7 @@
         "生产级吞吐性能：两者流式生成速度平稳（55 t/s vs 65 t/s），首字延迟均在毫秒级生产线标准。",
         "上下文架构容量：OpenAI: GPT-6.1 Sol Pro 提供高达 1,050,000 Tokens 上下文（比 DeepSeek-R1 (deepseek-reasoner) 多 8 倍），海量文档与代码库检索免分块。"
       ],
-      "rank": 11
+      "rank": 17
     },
     {
       "id": "gemini-2.5-flash-vs-gpt-6.1-terra",
@@ -913,7 +1408,7 @@
       "targetKeyword": "gemini 2.5 flash vs gpt 6.1 terra pricing",
       "title": "Google Gemini 2.5 Flash vs OpenAI GPT-6.1 Terra: Economy Workhorse Face-Off",
       "headline": "Gemini 2.5 Flash vs GPT-6.1 Terra: Sub-Second TTFT & Lightweight Dual",
-      "editorialFocus": "Google 与 OpenAI 轻量级 API 全面对决。Gemini 2.5 Flash 输入 $0.30/1M 带 1M 窗口（90% 缓存 $0.03/M），GPT-6.1 Terra ($1.00/$5.00) 凭借 95% 缓存折扣与视觉推理互补。",
+      "editorialFocus": "Google 与 OpenAI 轻量级 API 全面对决。Gemini 2.5 Flash 输入 $0.30/$2.50 带 1M 窗口（90% 缓存 $0.03/M；2026-12-01 起将自动路由至同价的 gemini-3.5-flash-lite），对决 GPT-6.1 Terra ($1.00/$5.00, 95% 缓存)。",
       "modelA": {
         "modelId": "gemini-2.5-flash",
         "modelName": "Google: Gemini 2.5 Flash",
@@ -930,7 +1425,9 @@
         "intelligenceIndex": null,
         "codingIndex": 1145,
         "arenaElo": 1035,
-        "officialDocUrl": "https://ai.google.dev/pricing"
+        "officialDocUrl": "https://ai.google.dev/pricing",
+        "status": "scheduled_auto_route",
+        "effectiveChangeDate": "2026-12-01"
       },
       "modelB": {
         "modelId": "gpt-6.1-terra",
@@ -969,9 +1466,10 @@
         "震撼级成本降幅：Google: Gemini 2.5 Flash 相比 OpenAI: GPT-6.1 Terra 综合调用成本骤降 56.4%（输入节省 70.0%，输出节省 50.0%），高并发生产部署 ROI 极高。",
         "Prompt Caching 经济学：Google: Gemini 2.5 Flash 缓存折扣 90.0%（折后 $0.030/1M）vs OpenAI: GPT-6.1 Terra 缓存折扣 95.0%（折后 $0.050/1M）（缓存单价跨模型直降 40.0%），极大释放高频 Agent 与多轮对话红利。",
         "吞吐与延迟天花板：Google: Gemini 2.5 Flash 具备 1.71x 极速输出（145 t/s vs 85 t/s），首字时延仅 0.25s，彻底消灭生成卡顿。",
-        "上下文架构容量：OpenAI: GPT-6.1 Terra 提供高达 1,050,000 Tokens 上下文（比 Google: Gemini 2.5 Flash 多 1 倍），海量文档与代码库检索免分块。"
+        "上下文架构容量：OpenAI: GPT-6.1 Terra 提供高达 1,050,000 Tokens 上下文（比 Google: Gemini 2.5 Flash 多 1 倍），海量文档与代码库检索免分块。",
+        "🔄 自动路由提醒：gemini-2.5-flash 将于 2026-12-01 起自动路由至 gemini-3.5-flash-lite。"
       ],
-      "rank": 12
+      "rank": 18
     }
   ]
 }

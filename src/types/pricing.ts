@@ -60,6 +60,56 @@ export interface HostedProvider {
   isSponsored?: boolean;
 }
 
+export interface OffPeakRateTier {
+  inputPerM: number;
+  outputPerM: number;
+  cachedInputPerM: number;
+}
+
+export interface OffPeakDiscountInfo {
+  supported: boolean;
+  policyScope?: string;
+  discountPercent?: number;
+  peakWindowsUtc?: string[];
+  peakDaysUtc?: string[];
+  offPeakWindowsUtc?: string[];
+  weekendsAndHolidaysOffPeak?: boolean;
+  timezoneNote?: string;
+  officialModelName?: string;
+  officialPeakRates?: OffPeakRateTier;
+  officialOffPeakRates?: OffPeakRateTier;
+  officialCnyPeakRates?: OffPeakRateTier;
+  officialCnyOffPeakRates?: OffPeakRateTier;
+  thirdPartyRouterNote?: string;
+  routerNote?: string;
+  sourceUrl?: string;
+}
+
+export interface PricingWarning {
+  code: string;
+  severity: string;
+  outputToInputRatio?: number;
+  label: string;
+  labelZh?: string;
+  detail: string;
+}
+
+export interface PriceAfterChange {
+  inputPerM: number;
+  outputPerM: number;
+  cachedInputPerM?: number;
+  batchInputPerM?: number;
+  batchOutputPerM?: number;
+  note?: string;
+}
+
+export interface DeprecationInfo {
+  announcedDate?: string;
+  retirementDate: string;
+  replacementModelId?: string;
+  reason?: string;
+}
+
 export interface ModelPricingRule {
   modelId: string;
   modelName: string;
@@ -84,6 +134,14 @@ export interface ModelPricingRule {
   tierThreshold?: number;     // e.g. Gemini 128000
   tierInputPerM?: number;     // e.g. Gemini >128k input rate
   tierOutputPerM?: number;    // e.g. Gemini >128k output rate
+  status?: string;
+  effectiveChangeDate?: string;
+  autoRouteTarget?: string;
+  priceAfterChange?: PriceAfterChange;
+  deprecationInfo?: DeprecationInfo;
+  pricingWarnings?: PricingWarning[];
+  offPeakDiscount?: OffPeakDiscountInfo;
+  providerOffPeakUtcSupported?: boolean;
 }
 
 export interface NonTokenDisplayRate {
@@ -134,6 +192,8 @@ export function isNonTokenModel(item: DirectoryModelItem): item is NonTokenModel
   return 'billingType' in item && item.billingType === 'non_token';
 }
 
+export type PricingWindowMode = 'peak' | 'off_peak';
+
 export interface SimulationParams {
   monthlyRequests: number;
   inputTokens: number;
@@ -142,6 +202,7 @@ export interface SimulationParams {
   batchRate: number;         // 0.0 - 1.0 (e.g. 0.30 for 30%)
   enableLongContext: boolean;
   cacheLifetimeMultiplier?: number; // Anthropic write amortization (e.g. 5 rounds)
+  pricingWindow?: PricingWindowMode;
 }
 
 export interface ModelCostBreakdown {

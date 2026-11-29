@@ -135,12 +135,14 @@ export default function CompareClient() {
         <div className="pt-2 border-t border-zinc-200/80 dark:border-zinc-800/80 flex flex-wrap items-center justify-center gap-2 text-[11px]">
           <Link
             href={getLocalizedPath('/compare/gpt-6.2-sol-vs-gpt-oss-120b/')}
+            prefetch={false}
             className="px-2.5 py-1 rounded-lg bg-zinc-100/80 dark:bg-zinc-950/70 border border-zinc-200/90 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-indigo-600 dark:hover:text-indigo-300 hover:border-indigo-300 dark:hover:border-indigo-500/40 transition-colors"
           >
             GPT-6.2 Sol vs GPT-OSS 120B
           </Link>
           <Link
             href={getLocalizedPath('/compare/gemini-4-neon-vs-gemma-3-27b-it/')}
+            prefetch={false}
             className="px-2.5 py-1 rounded-lg bg-zinc-100/80 dark:bg-zinc-950/70 border border-zinc-200/90 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-indigo-600 dark:hover:text-indigo-300 hover:border-indigo-300 dark:hover:border-indigo-500/40 transition-colors"
           >
             Gemini 4 Neon vs Gemma 3 27B
@@ -202,6 +204,7 @@ export default function CompareClient() {
               <Link
                 key={pair.slug}
                 href={getLocalizedPath(`/compare/${pair.slug}/`)}
+                prefetch={false}
                 className="group rounded-2xl border border-zinc-200/90 dark:border-zinc-800/80 bg-white/90 dark:bg-zinc-900/50 p-5 hover:border-indigo-400/70 dark:hover:border-indigo-500/40 hover:bg-white dark:hover:bg-zinc-900/80 shadow-sm hover:shadow-md dark:shadow-none transition-all flex flex-col justify-between space-y-4"
               >
                 <div className="space-y-3">

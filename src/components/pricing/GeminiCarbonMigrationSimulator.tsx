@@ -618,6 +618,7 @@ export default function GeminiCarbonMigrationSimulator({
                   </span>
                   <Link
                     href={getLocalizedPath(cand.targetPath)}
+                    prefetch={false}
                     onClick={() =>
                       trackEvent('pricing_migration_compare_click', {
                         source_model: 'gemini-4-carbon',
@@ -646,6 +647,7 @@ export default function GeminiCarbonMigrationSimulator({
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <Link
             href={getLocalizedPath('/compare/deepseek-r1-vs-o3-mini/')}
+            prefetch={false}
             onClick={() =>
               trackEvent('pricing_migration_compare_click', {
                 source_model: 'o3-mini',
@@ -674,6 +676,7 @@ export default function GeminiCarbonMigrationSimulator({
 
           <Link
             href={getLocalizedPath('/calculator/claude-sonnet-5.5/')}
+            prefetch={false}
             onClick={() =>
               trackEvent('pricing_migration_compare_click', {
                 source_model: 'gemini-4-carbon',

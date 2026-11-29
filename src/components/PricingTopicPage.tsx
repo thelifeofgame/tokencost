@@ -203,6 +203,7 @@ export default function PricingTopicPage({
                               ? `/models/${m.modelId}/`
                               : `/${locale}/models/${m.modelId}/`
                           }
+                          prefetch={false}
                           className="hover:text-indigo-600 dark:hover:text-indigo-400"
                         >
                           {m.modelName}

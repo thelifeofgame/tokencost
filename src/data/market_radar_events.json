@@ -2,10 +2,44 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Market Radar Events Feed",
   "description": "Industry hot news, price cuts, new releases, and policy deals for LLM APIs.",
-  "version": "1.0.11",
-  "lastUpdated": "2026-11-27T09:06:55+08:00",
+  "version": "1.0.12",
+  "lastUpdated": "2026-11-29T09:04:47.337561+08:00",
   "totalEvents": 10,
   "events": [
+    {
+      "id": "radar-2026-018",
+      "type": "price_cut",
+      "badgeText": "GLM $0.007 · R1-0528 -12% · T-1",
+      "badgeColor": "emerald",
+      "provider": "Zhipu AI / DeepSeek / OpenAI",
+      "title": "GLM 5.2 ($0.007 In) & DeepSeek R1-0528 (-12%) Drop; T-1 Cutoff Alert",
+      "highlight": "R1-0528 $0.50/$2.18 · Carbon T-1",
+      "prevValue": "$0.571",
+      "newValue": "$0.500",
+      "discountPercent": 12,
+      "description": "Nov 29 sync (363 models, 9 rate shifts): z-ai/glm-5.2 shifts Wafer endpoint to $0.007/$6.80 per 1M ($0.006 cached), deepseek-r1-0528 cuts 12.4% input to $0.50/$2.18 ($0.1275 cached), deepseek-v4-flash-0731 trims output to $0.27, deepseek-v4-pro adjusts to $0.89/$1.5069 (77.5% cache), and gpt-oss-20b adds 50% cache & 68% batch; 1 day left (T-1) until Nov 30 Gemini 4 Carbon & ChatGPT Business cutoffs.",
+      "ctaText": "Calculate DeepSeek R1 0528",
+      "ctaLink": "/calculator/deepseek-r1-0528/",
+      "timestamp": "Today",
+      "isFeatured": true
+    },
+    {
+      "id": "radar-2026-017",
+      "type": "price_cut",
+      "badgeText": "-44% V4 Pro · Ling 3.2",
+      "badgeColor": "emerald",
+      "provider": "DeepSeek / inclusionAI / Google",
+      "title": "DeepSeek V4 Pro (-44%) & Gemma 3 (-64%) Cut; Ling 3.2 Flash Paid + T-2 Nov 30 Cutoff",
+      "highlight": "V4 Pro $0.493 · Ling 3.2 $0.30/$0.90",
+      "prevValue": "$0.888",
+      "newValue": "$0.493",
+      "discountPercent": 44,
+      "description": "Nov 28 sync (363 models): OpenRouter lists inclusionai/ling-3.2-flash ($0.30/$0.90, 1M ctx, 80% cache) while retiring :free & qwen3-235b-a22b-thinking-2507; deepseek-v4-pro cuts input 44.4% ($0.8882 to $0.4934), gemma-3-27b-it cuts output 64.4% ($0.45 to $0.16), inkling-2-small halves to $0.15/$0.50; 2 days left until Nov 30 Gemini 4 Carbon & ChatGPT Business cutoffs.",
+      "ctaText": "Calculate DeepSeek V4 Pro",
+      "ctaLink": "/calculator/deepseek-v4-pro/",
+      "timestamp": "Yesterday",
+      "isFeatured": true
+    },
     {
       "id": "radar-2026-016",
       "type": "policy_deal",
@@ -17,8 +51,8 @@
       "description": "Black Friday T-3 audit: OpenAI ChatGPT Business adds 2x usage + fast mode through Dec 31 (signup by Nov 30), Google AI Plus/Pro Phase 2 BF opens, Grok Premium offers Pay-1-Get-1-Free, and OpenRouter re-lists Kimi K2 / Kimi K2 0905 + LingSante 3.1 Air VL (364 total models).",
       "ctaText": "Compare Kimi K2 & DeepSeek",
       "ctaLink": "/calculator/kimi-k2-0905/",
-      "timestamp": "Today",
-      "isFeatured": true
+      "timestamp": "2 days ago",
+      "isFeatured": false
     },
     {
       "id": "radar-2026-015",
@@ -34,7 +68,7 @@
       "description": "Adds TNG DeepSeek R1T2 Chimera ($1/$2.625, 98% cache) & trims 3 Pareto SKUs; DeepSeek V4 Pro (-41% out) & Qwen3.5-9B (-41% in) cut.",
       "ctaText": "Calculate DeepSeek V4 Pro",
       "ctaLink": "/calculator/deepseek-v4-pro/",
-      "timestamp": "Yesterday",
+      "timestamp": "3 days ago",
       "isFeatured": false
     },
     {
@@ -48,7 +82,7 @@
       "description": "Adds Solar Mini 4.5 ($0.01/$0.04) & MiMo-V2.6 ($0.15/$0.42); DeepSeek V4.1 (97%) & GLM 5.3 (83%) cut cache read rates.",
       "ctaText": "Calculate Solar Mini 4.5",
       "ctaLink": "/calculator/solar-mini-4-5/",
-      "timestamp": "2 days ago",
+      "timestamp": "4 days ago",
       "isFeatured": false
     },
     {
@@ -65,7 +99,7 @@
       "description": "Nov 24 live API tracker records deepseek-v4.1-flash-1017 dropping 80.0% input / 66.7% output ($0.15/$0.60 to $0.03/$0.20, $0.001 cached), deepseek-v4-pro-0813 input falling 91.6% ($1.32 to $0.111, output $4.44), nemotron-3.5-lightning cutting input 28.6% to $0.05 ($0.01 cached, 80% off), and dots-3-note-preview:free (512K MoE) debuting (+1/-1 as mimo-v2.5-pro delisted), while glm-5.1 rose +17.6% to $1.40/$4.40.",
       "ctaText": "Calculate DeepSeek V4.1",
       "ctaLink": "/calculator/deepseek-v4.1-flash-1017/",
-      "timestamp": "3 days ago",
+      "timestamp": "5 days ago",
       "isFeatured": false
     },
     {
@@ -82,13 +116,13 @@
       "description": "Nov 23 live API tracker records google/gemma-3-27b-it output dropping 64.4% ($0.45 to $0.16, $0.02 cached), openai/gpt-oss-120b falling 44.4% ($0.09/$0.36 to $0.05/$0.25), qwen3.6-35b-a3b -50% ($0.10/$0.90 to $0.05/$0.70), qwen3.8-27b -41.7% ($0.06/$1.96 to $0.035/$1.50), and kimi-k3.1-pro edging down (-5% to $0.2403/$8.4023), while deepseek-v4.1-flash holds $0.0498/$0.1992 ($0.001 cached) and glm-4.7 ($0.60/$2.20) & gpt-oss-20b ($0.03/$0.13) ticked up.",
       "ctaText": "Calculate Gemma 3 27B",
       "ctaLink": "/calculator/gemma-3-27b-it/",
-      "timestamp": "4 days ago",
+      "timestamp": "6 days ago",
       "isFeatured": false
     },
     {
       "id": "radar-2026-003",
       "type": "policy_deal",
-      "badgeText": "3 Days Left: Nov 30 Cutoff",
+      "badgeText": "1 Day Left: Nov 30 Cutoff",
       "badgeColor": "rose",
       "provider": "Google",
       "title": "Gemini 4 Carbon & Argon Intro $2/$10 Pricing Expires Nov 30",
@@ -111,7 +145,7 @@
       "description": "Google makes Genie 4 (models/genie-4) generally available on the Gemini v1beta Interactions API, streaming 720p 24fps worlds with 48kHz audio at $1.50/M input and $17.50/M video output (~$6.05/min).",
       "ctaText": "Compare Gemini 4 Flagships",
       "ctaLink": "/compare/gemini-4-neon-vs-gpt-6.2-sol/",
-      "timestamp": "6 days ago",
+      "timestamp": "8 days ago",
       "isFeatured": true,
       "topicLink": "/pricing/realtime-voice-world-model-api-costs/"
     },
@@ -129,37 +163,9 @@
       "description": "OpenAI releases gpt-live-1.1 on v1/live/sessions alongside a new WebRTC standby billing mode that cuts idle voice session costs by 60% from $0.05/min to $0.02/min.",
       "ctaText": "Explore OpenAI Flagships",
       "ctaLink": "/compare/gpt-6.2-astra-vs-claude-opus-5.5/",
-      "timestamp": "7 days ago",
+      "timestamp": "9 days ago",
       "isFeatured": true,
       "topicLink": "/pricing/realtime-voice-world-model-api-costs/"
-    },
-    {
-      "id": "radar-2026-008",
-      "type": "new_release",
-      "badgeText": "Reasoning & Coding",
-      "badgeColor": "cyan",
-      "provider": "Google",
-      "title": "Google Releases Gemini 4 Neon: 61.4 AI Index & 1M Context at $3/$15",
-      "highlight": "AA 61.4 / 1M Context",
-      "description": "Google debuts Gemini 4 Neon tailored for code and agentic tasks with native 1M context, 145 t/s throughput, and 95% prompt cache read discount ($0.15/1M).",
-      "ctaText": "Compare Neon vs Sol",
-      "ctaLink": "/compare/gemini-4-neon-vs-gpt-6.2-sol/",
-      "timestamp": "7 days ago",
-      "isFeatured": false
-    },
-    {
-      "id": "radar-2026-001",
-      "type": "policy_deal",
-      "badgeText": "Tool Fee Removed",
-      "badgeColor": "amber",
-      "provider": "DeepSeek",
-      "title": "DeepSeek Eliminates Built-In Web Search & Fetch Per-Call Fees",
-      "highlight": "$0.004 / 1M Cached",
-      "description": "DeepSeek drops server-side web search and fetch tool surcharges (billed solely as context tokens) while keeping V4.1-Flash prompt cache hits at $0.003-$0.006/1M.",
-      "ctaText": "Calculate New Cost",
-      "ctaLink": "/calculator/deepseek-v4.1-flash/",
-      "timestamp": "7 days ago",
-      "isFeatured": false
     }
   ]
 }

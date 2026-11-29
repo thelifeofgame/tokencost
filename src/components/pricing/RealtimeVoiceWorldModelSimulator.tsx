@@ -476,6 +476,7 @@ export default function RealtimeVoiceWorldModelSimulator({
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <Link
             href={getLocalizedPath('/compare/gemini-4-neon-vs-gpt-6.2-sol/')}
+            prefetch={false}
             className="group rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white/80 dark:bg-zinc-900/60 p-4 hover:border-indigo-500/50 transition-all flex flex-col justify-between gap-2"
           >
             <div className="space-y-1">
@@ -498,6 +499,7 @@ export default function RealtimeVoiceWorldModelSimulator({
 
           <Link
             href={getLocalizedPath('/compare/gpt-6.2-astra-vs-claude-opus-5.5/')}
+            prefetch={false}
             className="group rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white/80 dark:bg-zinc-900/60 p-4 hover:border-indigo-500/50 transition-all flex flex-col justify-between gap-2"
           >
             <div className="space-y-1">
@@ -520,6 +522,7 @@ export default function RealtimeVoiceWorldModelSimulator({
 
           <Link
             href={getLocalizedPath('/calculator/deepseek-v4.1-flash/')}
+            prefetch={false}
             className="group rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white/80 dark:bg-zinc-900/60 p-4 hover:border-emerald-500/50 transition-all flex flex-col justify-between gap-2"
           >
             <div className="space-y-1">

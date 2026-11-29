@@ -17,6 +17,7 @@ const FILES_TO_SYNC = [
   'compare_verdicts.json',
   'domestic_models.json',
   'ai_subscriptions.json',
+  'non_token_models.json',
 ];
 
 if (!fs.existsSync(ANALYST_DIR)) {

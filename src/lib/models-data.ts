@@ -7,6 +7,10 @@ import {
   ProviderOrg,
   NonTokenModelRule,
   DirectoryModelItem,
+  OffPeakDiscountInfo,
+  PricingWarning,
+  PriceAfterChange,
+  DeprecationInfo,
   isNonTokenModel,
 } from '@/types/pricing';
 import { calculateModelCost } from './calculator-engine';
@@ -54,6 +58,17 @@ function isFrontierId(id: string): boolean {
 // Transform raw schema models into validated ModelPricingRule instances
 function buildModelsData(): ModelPricingRule[] {
   const rawList = rawData.models;
+  const providerOffPeakMap = new Map<string, boolean>();
+  const rawProviders = (rawData as unknown as { providers?: Array<{ name?: string; org?: string; providerOrg?: string; offPeakUtcSupported?: boolean }> }).providers;
+  if (Array.isArray(rawProviders)) {
+    for (const p of rawProviders) {
+      const key = p.providerOrg ?? p.org ?? p.name;
+      if (key && typeof p.offPeakUtcSupported === 'boolean') {
+        providerOffPeakMap.set(key, p.offPeakUtcSupported);
+      }
+    }
+  }
+
   const mappedList: ModelPricingRule[] = rawList.map((raw) => {
     const isAnthropic = raw.providerOrg === 'Anthropic';
     const isGeminiPro = raw.modelId === 'gemini-1.5-pro';
@@ -71,6 +86,13 @@ function buildModelsData(): ModelPricingRule[] {
         throughputTokensPerSec?: number | null;
         timeToFirstTokenSec?: number | null;
       };
+      status?: string;
+      effectiveChangeDate?: string;
+      autoRouteTarget?: string;
+      priceAfterChange?: PriceAfterChange;
+      deprecationInfo?: DeprecationInfo;
+      pricingWarnings?: PricingWarning[];
+      offPeakDiscount?: OffPeakDiscountInfo;
     };
 
     const intelligenceIndex =
@@ -156,6 +178,14 @@ function buildModelsData(): ModelPricingRule[] {
       tierThreshold: isGeminiPro || isGeminiFlash ? 128000 : undefined,
       tierInputPerM: isGeminiPro ? 2.50 : isGeminiFlash ? 0.15 : undefined,
       tierOutputPerM: isGeminiPro ? 10.00 : isGeminiFlash ? 0.60 : undefined,
+      status: rawRecord.status,
+      effectiveChangeDate: rawRecord.effectiveChangeDate,
+      autoRouteTarget: rawRecord.autoRouteTarget,
+      priceAfterChange: rawRecord.priceAfterChange,
+      deprecationInfo: rawRecord.deprecationInfo,
+      pricingWarnings: Array.isArray(rawRecord.pricingWarnings) ? rawRecord.pricingWarnings : undefined,
+      offPeakDiscount: rawRecord.offPeakDiscount,
+      providerOffPeakUtcSupported: providerOffPeakMap.get(raw.providerOrg) ?? Boolean(rawRecord.offPeakDiscount?.supported),
     };
 
     return rule;
@@ -845,8 +875,6 @@ export function getAllCompareStaticSlugs(): string[] {
     }
   }
 
-
-
   // 3. Extra popular pairs
   for (const p of POPULAR_COMPARE_PAIRS) {
     slugs.add(`${p.a}-vs-${p.b}`);
@@ -911,12 +939,9 @@ export const ALL_DIRECTORY_MODELS: DirectoryModelItem[] = [
   ...MODELS_DATA,
 ];
 
-export const OFF_PEAK_MODEL_IDS = new Set<string>([
-  'minimax-m3.1-flash',
-  'deepseek-v3',
-  'deepseek-v4.1-flash',
-  'deepseek-r1',
-]);
+export const OFF_PEAK_MODEL_IDS = new Set<string>(
+  MODELS_DATA.filter((m) => m.offPeakDiscount?.supported === true).map((m) => m.modelId)
+);
 
 export const REALTIME_WORLD_SCHEMA_IDS = new Set<string>([
   'gpt-audio',
@@ -943,9 +968,6 @@ export function matchesDirectoryCapabilityFilter(
     case 'reasoning':
       return Boolean(item.capabilities.reasoning);
     case 'off-peak':
-      return (
-        !isNonTokenModel(item) &&
-        (OFF_PEAK_MODEL_IDS.has(item.modelId) || /off-peak/i.test(item.notes ?? ''))
-      );
+      return !isNonTokenModel(item) && item.offPeakDiscount?.supported === true;
   }
 }

@@ -1034,6 +1034,8 @@ async function handleCollect(request: Request, env: Env, ctx: ExecutionContext):
   const device = normalizeDevice(body.device_type);
   const referrerHost = normalizeReferrer(body.referrer_host);
   const utmSource = sanitizeShortToken(body.utm_source, 48);
+  const utmCampaign = sanitizeShortToken(body.utm_campaign, 48);
+  const utmContent = sanitizeShortToken(body.utm_content, 48);
   const params =
     body.params && typeof body.params === 'object' && !Array.isArray(body.params)
       ? (body.params as Record<string, unknown>)
@@ -1114,7 +1116,12 @@ async function handleCollect(request: Request, env: Env, ctx: ExecutionContext):
   }
 
   if (cls.isPv) {
-    const refKey = utmSource ? `${referrerHost}||${utmSource}` : referrerHost;
+    const refKey =
+      utmCampaign || utmContent
+        ? `${referrerHost}||${utmSource || ''}||${utmCampaign || ''}||${utmContent || ''}`
+        : utmSource
+          ? `${referrerHost}||${utmSource}`
+          : referrerHost;
     stmts.push(
       env.DB.prepare(
         `INSERT INTO analytics_dim_daily (date_key, dim_type, dim_key, count)
@@ -1816,12 +1823,14 @@ async function handleOverview(request: Request, env: Env): Promise<Response> {
   // Breakdowns: Referrers
   const refRows = refRes.results ?? [];
   const totalRef = refRows.reduce((s, r) => s + toSafeInt(r.total), 0);
-  const referrers = refRows.slice(0, 10).map((r) => {
-    const [source, utmSource] = r.dim_key.split('||');
+  const referrers = refRows.slice(0, 20).map((r) => {
+    const [source, utmSource, utmCampaign, utmContent] = r.dim_key.split('||');
     const count = toSafeInt(r.total);
     return {
       source: source || 'Direct / None',
       utmSource: utmSource || null,
+      utmCampaign: utmCampaign || null,
+      utmContent: utmContent || null,
       count,
       sharePct: pct(count, totalRef),
     };

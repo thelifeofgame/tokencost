@@ -97,23 +97,39 @@ export default function Footer() {
           </h4>
           <ul className="space-y-2 text-xs">
             <li>
-              <Link href={getLocalizedPath('/compare/gemini-4-neon-vs-gpt-6.2-sol/')} className="hover:text-zinc-950 dark:hover:text-zinc-200 transition-colors">
-                Gemini 4 Neon vs GPT-6.2 Sol
+              <Link
+                href={getLocalizedPath('/compare/gemini-4-neon-vs-gpt-6.2-sol/')}
+                prefetch={false}
+                className="hover:text-zinc-950 dark:hover:text-zinc-200 transition-colors"
+              >
+                {t.footer.popularComparisonLabels.gemini4NeonVsGpt62Sol}
               </Link>
             </li>
             <li>
-              <Link href={getLocalizedPath('/compare/claude-sonnet-5.5-vs-gpt-6.2-astra/')} className="hover:text-zinc-950 dark:hover:text-zinc-200 transition-colors">
-                GPT-6.2 Astra vs Claude Sonnet 5.5
+              <Link
+                href={getLocalizedPath('/compare/claude-sonnet-5.5-vs-gpt-6.2-astra/')}
+                prefetch={false}
+                className="hover:text-zinc-950 dark:hover:text-zinc-200 transition-colors"
+              >
+                {t.footer.popularComparisonLabels.gpt62AstraVsClaudeSonnet55}
               </Link>
             </li>
             <li>
-              <Link href={getLocalizedPath('/compare/gemini-4-carbon-vs-claude-sonnet-5.5/')} className="hover:text-zinc-950 dark:hover:text-zinc-200 transition-colors">
-                Gemini 4 Carbon vs Claude Sonnet 5.5
+              <Link
+                href={getLocalizedPath('/compare/gemini-4-carbon-vs-claude-sonnet-5.5/')}
+                prefetch={false}
+                className="hover:text-zinc-950 dark:hover:text-zinc-200 transition-colors"
+              >
+                {t.footer.popularComparisonLabels.gemini4CarbonVsClaudeSonnet55}
               </Link>
             </li>
             <li>
-              <Link href={getLocalizedPath('/compare/deepseek-r1-vs-o3-mini/')} className="hover:text-zinc-950 dark:hover:text-zinc-200 transition-colors">
-                DeepSeek-R1 vs Azure o3-mini
+              <Link
+                href={getLocalizedPath('/compare/deepseek-r1-vs-o3-mini/')}
+                prefetch={false}
+                className="hover:text-zinc-950 dark:hover:text-zinc-200 transition-colors"
+              >
+                {t.footer.popularComparisonLabels.deepseekR1VsO3Mini}
               </Link>
             </li>
           </ul>
@@ -142,13 +158,13 @@ export default function Footer() {
                   href="/zh-CN/domestic-models/"
                   className="inline-flex items-center gap-1.5 text-xs text-amber-800 dark:text-amber-300 hover:text-amber-950 dark:hover:text-amber-200 font-medium transition-colors"
                 >
-                  <span>{t.domestic.title}（¥ 人民币计费）</span>
+                  <span>{t.domestic.title}{t.footer.domesticCnySuffix}</span>
                 </Link>
               </li>
             )}
             <li>
               <Link href={getLocalizedPath('/pricing/realtime-voice-world-model-api-costs/')} className="text-purple-700 dark:text-purple-300 hover:text-purple-900 dark:hover:text-purple-200 transition-colors">
-                Genie 4 &amp; Voice Standby API Costs
+                {t.footer.guideRealtimeVoice}
               </Link>
             </li>
             <li>
@@ -161,17 +177,17 @@ export default function Footer() {
             </li>
             <li>
               <Link href={getLocalizedPath('/pricing/cheapest-llm-api-providers/')} className="hover:text-zinc-950 dark:hover:text-zinc-200 transition-colors">
-                Cheapest LLM APIs in 2026
+                {t.footer.guideCheapestApis}
               </Link>
             </li>
             <li>
               <Link href={getLocalizedPath('/pricing/prompt-caching-cost-guide/')} className="hover:text-zinc-950 dark:hover:text-zinc-200 transition-colors">
-                Prompt Caching Surcharge Breakdown
+                {t.footer.guidePromptCaching}
               </Link>
             </li>
             <li>
               <Link href={getLocalizedPath('/pricing/batch-api-discount-comparison/')} className="hover:text-zinc-950 dark:hover:text-zinc-200 transition-colors">
-                Batch API 50% Off Guide
+                {t.footer.guideBatchDiscount}
               </Link>
             </li>
             <li>

@@ -81,6 +81,8 @@ export interface AnalyticsOverviewResponse {
     referrers: Array<{
       source: string;
       utmSource?: string | null;
+      utmCampaign?: string | null;
+      utmContent?: string | null;
       count: number;
       sharePct: number;
     }>;

@@ -2,7 +2,7 @@ import { ModelPricingRule, SimulationParams, ModelCostBreakdown } from '@/types/
 
 /**
  * High-precision calculator engine for LLM API pricing, prompt caching amortization,
- * batch discounts, and multi-tier context windows.
+ * batch discounts, Off-Peak UTC billing windows, and multi-tier context windows.
  */
 export function calculateModelCost(
   model: ModelPricingRule,
@@ -16,20 +16,36 @@ export function calculateModelCost(
     batchRate,
     enableLongContext,
     cacheLifetimeMultiplier = 5,
+    pricingWindow,
   } = params;
+
+  // 0. Apply official Off-Peak / Peak UTC rates ONLY for models explicitly marked supported === true
+  let baseInputRate = model.inputPerM;
+  let baseOutputRate = model.outputPerM;
+  let baseCachedRate = model.cachedInputPerM;
+
+  if (pricingWindow === 'off_peak' && model.offPeakDiscount?.supported === true && model.offPeakDiscount.officialOffPeakRates) {
+    baseInputRate = model.offPeakDiscount.officialOffPeakRates.inputPerM;
+    baseOutputRate = model.offPeakDiscount.officialOffPeakRates.outputPerM;
+    baseCachedRate = model.offPeakDiscount.officialOffPeakRates.cachedInputPerM;
+  } else if (pricingWindow === 'peak' && model.offPeakDiscount?.supported === true && model.offPeakDiscount.officialPeakRates) {
+    baseInputRate = model.offPeakDiscount.officialPeakRates.inputPerM;
+    baseOutputRate = model.offPeakDiscount.officialPeakRates.outputPerM;
+    baseCachedRate = model.offPeakDiscount.officialPeakRates.cachedInputPerM;
+  }
 
   // 1. Determine base pricing rates (handling long context tiers, e.g. Gemini >128k)
   const isTierExceeded =
     (enableLongContext || inputTokens > (model.tierThreshold ?? Infinity)) &&
     Boolean(model.tierThreshold && model.tierInputPerM);
 
-  const effectiveInputPerM = isTierExceeded && model.tierInputPerM ? model.tierInputPerM : model.inputPerM;
-  const effectiveOutputPerM = isTierExceeded && model.tierOutputPerM ? model.tierOutputPerM : model.outputPerM;
+  const effectiveInputPerM = isTierExceeded && model.tierInputPerM ? model.tierInputPerM : baseInputRate;
+  const effectiveOutputPerM = isTierExceeded && model.tierOutputPerM ? model.tierOutputPerM : baseOutputRate;
 
   // Cache read rate
   const effectiveCacheReadPerM = isTierExceeded && model.tierInputPerM
     ? model.tierInputPerM * (1 - model.cacheDiscountPercent / 100)
-    : model.cachedInputPerM;
+    : baseCachedRate;
 
   // 2. Base cost per single request without caching and without batch discount
   const baseInputCostSingle = (inputTokens / 1_000_000) * effectiveInputPerM;

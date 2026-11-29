@@ -112,23 +112,34 @@ function resolveReferrerHost(): string {
   }
 }
 
-function resolveUtmParams(): { utm_source?: string; utm_medium?: string } {
+interface UtmParams {
+  utm_source?: string;
+  utm_medium?: string;
+  utm_campaign?: string;
+  utm_content?: string;
+}
+
+function resolveUtmParams(): UtmParams {
   if (typeof window === 'undefined') return {};
   try {
     const sp = new URLSearchParams(window.location.search);
     const src = sp.get('utm_source')?.trim();
     const med = sp.get('utm_medium')?.trim();
-    if (src || med) {
-      const data = {
+    const camp = sp.get('utm_campaign')?.trim();
+    const cont = sp.get('utm_content')?.trim();
+    if (src || med || camp || cont) {
+      const data: UtmParams = {
         ...(src ? { utm_source: src.slice(0, 48) } : {}),
         ...(med ? { utm_medium: med.slice(0, 48) } : {}),
+        ...(camp ? { utm_campaign: camp.slice(0, 48) } : {}),
+        ...(cont ? { utm_content: cont.slice(0, 48) } : {}),
       };
       window.sessionStorage.setItem(UTM_STORAGE_KEY, JSON.stringify(data));
       return data;
     }
     const cached = window.sessionStorage.getItem(UTM_STORAGE_KEY);
     if (cached) {
-      return JSON.parse(cached) as { utm_source?: string; utm_medium?: string };
+      return JSON.parse(cached) as UtmParams;
     }
   } catch {
     // Ignore storage/URL errors

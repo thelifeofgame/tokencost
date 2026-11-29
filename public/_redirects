@@ -1,12 +1,12 @@
 # Tokencost.io Canonical Redirects (Cloudflare Pages 301)
 /compare/gpt-4o-vs-claude-3-5-sonnet/ /compare/claude-3-5-sonnet-vs-gpt-4o/ 301
 /compare/gpt-4o-vs-claude-3-5-sonnet /compare/claude-3-5-sonnet-vs-gpt-4o/ 301
-/compare/openai-o1-vs-deepseek-r1/ /compare/deepseek-r1-vs-openai-o1/ 301
-/compare/openai-o1-vs-deepseek-r1 /compare/deepseek-r1-vs-openai-o1/ 301
-/compare/deepseek-r1-vs-o1/ /compare/deepseek-r1-vs-openai-o1/ 301
-/compare/deepseek-r1-vs-o1 /compare/deepseek-r1-vs-openai-o1/ 301
-/compare/o1-vs-deepseek-r1/ /compare/deepseek-r1-vs-openai-o1/ 301
-/compare/o1-vs-deepseek-r1 /compare/deepseek-r1-vs-openai-o1/ 301
+/compare/openai-o1-vs-deepseek-r1/ /compare/deepseek-r1-vs-o1/ 301
+/compare/openai-o1-vs-deepseek-r1 /compare/deepseek-r1-vs-o1/ 301
+/compare/deepseek-r1-vs-openai-o1/ /compare/deepseek-r1-vs-o1/ 301
+/compare/deepseek-r1-vs-openai-o1 /compare/deepseek-r1-vs-o1/ 301
+/compare/o1-vs-deepseek-r1/ /compare/deepseek-r1-vs-o1/ 301
+/compare/o1-vs-deepseek-r1 /compare/deepseek-r1-vs-o1/ 301
 /compare/gpt-4o-vs-deepseek-v3/ /compare/deepseek-v3-vs-gpt-4o/ 301
 /compare/gpt-4o-vs-deepseek-v3 /compare/deepseek-v3-vs-gpt-4o/ 301
 /compare/deepseek-v3-vs-claude-3-5-sonnet/ /compare/claude-3-5-sonnet-vs-deepseek-v3/ 301

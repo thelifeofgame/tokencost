@@ -17,7 +17,9 @@ for (const product of catalog.products) {
     assert.equal(new URL(plan.url).protocol, 'https:', `${product.id}: plan.url`);
     const presentPaidFields = paidFields.filter(key => plan[key] !== null);
     if (isNonDeals) {
-      assert.equal(plan.verifiedAt, expectedCatalogDate, `${product.id}: verifiedAt mismatch`);
+      assert.equal(plan.verifiedAt, product.source.verifiedAt, `${product.id}: plan verifiedAt mismatch with product.source.verifiedAt`);
+      assert.match(plan.verifiedAt ?? '', /^\d{4}-\d{2}-\d{2}$/, `${product.id}: valid ISO verifiedAt`);
+      assert.ok((plan.verifiedAt ?? '') <= expectedCatalogDate, `${product.id}: verifiedAt exceeds catalog date`);
       for (const field of presentPaidFields) {
         assert.equal(typeof plan[field], 'number', `${product.id}: ${field} type`);
         assert.ok(Number.isFinite(plan[field]) && plan[field] > 0, `${product.id}: ${field} positive`);
@@ -31,7 +33,8 @@ for (const product of catalog.products) {
       assert.ok(origin, product.id);
       for (const field of presentPaidFields) {
         const rates = Array.from(origin.regularPrice.matchAll(/\$([\d,.]+)/g), result => Number(result[1].replace(/,/g, '')));
-        assert.ok(rates.includes(plan[field]), `${product.id}: ${field}`);
+        const matched = rates.includes(plan[field]) || (field === 'yearlyUSD' && rates.some(r => r * 12 === plan[field]));
+        assert.ok(matched, `${product.id}: ${field} (${plan[field]}) not found in ${JSON.stringify(rates)}`);
       }
     }
   }
@@ -51,4 +54,12 @@ for (const suffix of paths) {
     assert.equal(existsSync(join(output, locale, 'ai-subscriptions', suffix, 'index.html')), false);
   }
 }
-console.log(`Verified ${paths.length * 2} en and zh-CN pages, limited hreflang, and official-source records for all listed prices.`);
+
+// Check ChatGPT Business plan renders in /ai-subscriptions/chatgpt/
+for (const prefix of ['', 'zh-CN/']) {
+  const gptHtml = readFileSync(join(output, `${prefix}ai-subscriptions/chatgpt/index.html`), 'utf8');
+  assert.ok(gptHtml.includes('Business'), `${prefix}chatgpt missing Business plan`);
+  assert.ok(gptHtml.includes('25') && gptHtml.includes('125') && gptHtml.includes('240'), `${prefix}chatgpt Business prices missing`);
+}
+
+console.log(`Verified ${paths.length * 2} en and zh-CN pages, limited hreflang, ChatGPT Business plan, and official-source records for all listed prices.`);

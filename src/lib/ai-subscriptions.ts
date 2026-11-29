@@ -11,6 +11,15 @@ export interface SubscriptionSource {
   verifiedAt: string | null;
 }
 
+export interface SubscriptionPlanPromo {
+  title?: string;
+  signupDeadline?: string;
+  benefitEndsAt?: string;
+  eligibleScope?: string;
+  benefit?: string;
+  summary?: string;
+}
+
 export interface SubscriptionPlan extends SubscriptionSource {
   name: string | null;
   monthlyUSD: number | null;
@@ -21,6 +30,7 @@ export interface SubscriptionPlan extends SubscriptionSource {
   limits: string[] | null;
   models: string[] | null;
   features: string[] | null;
+  promo?: SubscriptionPlanPromo;
 }
 
 export interface SubscriptionProduct {

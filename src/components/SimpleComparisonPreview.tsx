@@ -2,9 +2,10 @@
 
 import React, { useMemo } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Network, Sparkles } from 'lucide-react';
+import { AlertTriangle, ArrowRight, Network, Sparkles } from 'lucide-react';
 import type { ModelCostBreakdown, ModelPricingRule, RouterRecommendation } from '@/types/pricing';
 import { useI18n } from '@/i18n/I18nProvider';
+import { getCarbonMigrationCountdown } from '@/lib/live-copy-helpers';
 import { formatCurrency } from '@/lib/utils';
 
 interface SimpleComparisonPreviewProps {
@@ -26,7 +27,8 @@ export default function SimpleComparisonPreview({
   onExpandAdvanced,
   className,
 }: SimpleComparisonPreviewProps) {
-  const { t, locale } = useI18n();
+  const { t, locale, getLocalizedPath } = useI18n();
+  const isZh = locale === 'zh-CN' || locale === 'zh-TW';
 
   const topThree = useMemo(() => {
     const nonZero = breakdowns.filter((b) => b.monthlyNetCost > 0);
@@ -50,6 +52,10 @@ export default function SimpleComparisonPreview({
       return best;
     }, null);
   }, [routerRecs]);
+
+  const isCarbonOrArgon =
+    baselineModel.modelId === 'gemini-4-carbon' || baselineModel.modelId === 'gemini-4-argon';
+  const { daysLeft, isHikeActive, shortTagEn } = getCarbonMigrationCountdown();
 
   return (
     <section
@@ -130,6 +136,54 @@ export default function SimpleComparisonPreview({
           );
         })}
       </div>
+
+      {/* Dec 1 2x Hike Micro-Alert Strip for Gemini 4 Carbon / Argon */}
+      {isCarbonOrArgon && (
+        <Link
+          href={getLocalizedPath('/pricing/gemini-4-carbon-dec-1-migration-guide/')}
+          className="group relative overflow-hidden flex flex-col gap-2 rounded-xl border border-rose-300/85 dark:border-rose-500/35 bg-rose-50/75 dark:bg-rose-950/25 px-3 py-2.5 transition-colors hover:border-rose-400 dark:hover:border-rose-400/55"
+        >
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-rose-500/60 to-transparent"
+          />
+
+          <div className="flex items-center justify-between gap-2 min-w-0">
+            <div className="flex items-center gap-1.5 min-w-0">
+              <AlertTriangle className="h-3.5 w-3.5 text-rose-600 dark:text-rose-400 shrink-0" aria-hidden="true" />
+              <span className="text-[11px] font-bold text-rose-950 dark:text-rose-100 truncate">
+                {isZh
+                  ? `${baselineModel.modelName.replace(/^Google:\s*/, '')} 12/1 翻倍涨价`
+                  : `${baselineModel.modelName.replace(/^Google:\s*/, '')} Dec 1 2x Hike`}
+              </span>
+            </div>
+            <span className="shrink-0 rounded-full border border-rose-300 dark:border-rose-500/40 bg-rose-500/15 px-2 py-0.5 text-[10px] font-mono tabular-nums font-bold text-rose-800 dark:text-rose-200 whitespace-nowrap">
+              {isZh
+                ? isHikeActive
+                  ? '已涨价 2x'
+                  : daysLeft > 0
+                    ? `T-${daysLeft} · 剩 ${daysLeft} 天`
+                    : '最后 1 天'
+                : shortTagEn}
+            </span>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-1.5 text-[11px]">
+            <div className="flex flex-wrap items-center gap-1.5 font-mono tabular-nums min-w-0">
+              <span className="rounded-md border border-rose-200 dark:border-rose-500/30 bg-white/80 dark:bg-rose-950/50 px-1.5 py-0.5 text-rose-700 dark:text-rose-300 font-semibold whitespace-nowrap">
+                Pre $2/$10 → Post $4/$20
+              </span>
+              <span className="rounded-md border border-emerald-300/80 dark:border-emerald-500/35 bg-emerald-50/90 dark:bg-emerald-500/15 px-1.5 py-0.5 text-emerald-800 dark:text-emerald-300 font-semibold whitespace-nowrap">
+                {isZh ? '平替 Sonnet 5.5 $2/$10' : 'Parity: Sonnet 5.5 $2/$10'}
+              </span>
+            </div>
+            <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-rose-800 dark:text-rose-300 group-hover:underline whitespace-nowrap shrink-0">
+              <span>{isZh ? '迁移测算' : 'Migration Guide'}</span>
+              <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+            </span>
+          </div>
+        </Link>
+      )}
 
       {/* zh-CN Domestic Models Context Banner */}
       {locale === 'zh-CN' && hasDomesticMatch && (

@@ -3,7 +3,7 @@
   "title": "Global LLM Official Pricing, Benchmarks and Performance Schema",
   "description": "Standardized schema tracking official API token rates, prompt caching, batch discounts, context windows, Artificial Analysis benchmarks, and throughput/latency metrics for leading foundational LLM providers.",
   "version": "2.1.0",
-  "lastUpdated": "2026-11-27T09:02:55.698297+08:00",
+  "lastUpdated": "2026-11-29T10:17:42.168598+08:00",
   "currency": "USD",
   "unit": "per_1m_tokens",
   "referenceSources": [
@@ -27,7 +27,9 @@
       "officialPricingUrl": "https://openai.com/api/pricing/",
       "cacheMechanism": "automatic",
       "batchEndpoint": "/v1/batches",
-      "defaultBatchDiscount": 50.0
+      "defaultBatchDiscount": 50.0,
+      "offPeakUtcSupported": false,
+      "offPeakUtcRule": "No official time-of-day off-peak UTC discount on standard PAYG API."
     },
     {
       "providerOrg": "Anthropic",
@@ -35,7 +37,9 @@
       "officialPricingUrl": "https://www.anthropic.com/pricing",
       "cacheMechanism": "explicit_control",
       "batchEndpoint": "/v1/messages/batches",
-      "defaultBatchDiscount": 50.0
+      "defaultBatchDiscount": 50.0,
+      "offPeakUtcSupported": false,
+      "offPeakUtcRule": "No official time-of-day off-peak UTC discount on standard PAYG API."
     },
     {
       "providerOrg": "Google",
@@ -43,7 +47,9 @@
       "officialPricingUrl": "https://ai.google.dev/pricing",
       "cacheMechanism": "context_caching",
       "batchEndpoint": "gemini-batch-api",
-      "defaultBatchDiscount": 50.0
+      "defaultBatchDiscount": 50.0,
+      "offPeakUtcSupported": false,
+      "offPeakUtcRule": "No official time-of-day off-peak UTC discount on standard PAYG API."
     },
     {
       "providerOrg": "DeepSeek",
@@ -51,7 +57,9 @@
       "officialPricingUrl": "https://api-docs.deepseek.com/quick_start/pricing",
       "cacheMechanism": "automatic",
       "batchEndpoint": null,
-      "defaultBatchDiscount": 0.0
+      "defaultBatchDiscount": 0.0,
+      "offPeakUtcSupported": true,
+      "offPeakUtcRule": "50% off peak rates outside 01:00-04:00 & 06:00-10:00 UTC Mon-Fri (excl. CN public holidays); applies to official API models deepseek-flash (DeepSeek-V4.1-Flash-1017) & deepseek-v4-pro."
     },
     {
       "providerOrg": "Groq",
@@ -59,7 +67,9 @@
       "officialPricingUrl": "https://groq.com/pricing/",
       "cacheMechanism": "automatic",
       "batchEndpoint": "/v1/batches",
-      "defaultBatchDiscount": 50.0
+      "defaultBatchDiscount": 50.0,
+      "offPeakUtcSupported": false,
+      "offPeakUtcRule": "No official time-of-day off-peak UTC discount on standard PAYG API."
     },
     {
       "providerOrg": "xAI",
@@ -67,7 +77,9 @@
       "officialPricingUrl": "https://docs.x.ai/docs/overview",
       "cacheMechanism": "automatic",
       "batchEndpoint": "/v1/batches",
-      "defaultBatchDiscount": 20.0
+      "defaultBatchDiscount": 20.0,
+      "offPeakUtcSupported": false,
+      "offPeakUtcRule": "No official time-of-day off-peak UTC discount on standard PAYG API."
     },
     {
       "providerOrg": "Meta",
@@ -75,7 +87,9 @@
       "officialPricingUrl": "https://www.llama.com/",
       "cacheMechanism": "none",
       "batchEndpoint": null,
-      "defaultBatchDiscount": 0.0
+      "defaultBatchDiscount": 0.0,
+      "offPeakUtcSupported": false,
+      "offPeakUtcRule": "No official time-of-day off-peak UTC discount on standard PAYG API."
     },
     {
       "providerOrg": "Mistral",
@@ -83,7 +97,9 @@
       "officialPricingUrl": "https://mistral.ai/technology/#pricing",
       "cacheMechanism": "automatic",
       "batchEndpoint": "/v1/batch/jobs",
-      "defaultBatchDiscount": 50.0
+      "defaultBatchDiscount": 50.0,
+      "offPeakUtcSupported": false,
+      "offPeakUtcRule": "No official time-of-day off-peak UTC discount on standard PAYG API."
     },
     {
       "providerOrg": "Alibaba Qwen",
@@ -91,7 +107,9 @@
       "officialPricingUrl": "https://www.alibabacloud.com/help/en/model-studio",
       "cacheMechanism": "automatic",
       "batchEndpoint": "/v1/batches",
-      "defaultBatchDiscount": 40.0
+      "defaultBatchDiscount": 40.0,
+      "offPeakUtcSupported": false,
+      "offPeakUtcRule": "Standard PAYG API bills flat 24/7 (50% Batch discount available). Night Plan (22:00-08:00 UTC+8, 14:00-00:00 UTC) applies only to Bailian Token Plan subscribers."
     },
     {
       "providerOrg": "Moonshot AI",
@@ -99,7 +117,9 @@
       "officialPricingUrl": "https://platform.moonshot.cn/docs/pricing",
       "cacheMechanism": "automatic",
       "batchEndpoint": "/v1/batches",
-      "defaultBatchDiscount": 50.0
+      "defaultBatchDiscount": 50.0,
+      "offPeakUtcSupported": false,
+      "offPeakUtcRule": "No official time-of-day off-peak UTC discount on standard PAYG API."
     },
     {
       "providerOrg": "Baidu",
@@ -107,7 +127,9 @@
       "officialPricingUrl": "https://cloud.baidu.com/doc/WENXINWORKSHOP/index.html",
       "cacheMechanism": "automatic",
       "batchEndpoint": null,
-      "defaultBatchDiscount": 0.0
+      "defaultBatchDiscount": 0.0,
+      "offPeakUtcSupported": false,
+      "offPeakUtcRule": "No official time-of-day off-peak UTC discount on standard PAYG API."
     },
     {
       "providerOrg": "Cohere",
@@ -115,7 +137,9 @@
       "officialPricingUrl": "https://cohere.com/pricing",
       "cacheMechanism": "none",
       "batchEndpoint": null,
-      "defaultBatchDiscount": 0.0
+      "defaultBatchDiscount": 0.0,
+      "offPeakUtcSupported": false,
+      "offPeakUtcRule": "No official time-of-day off-peak UTC discount on standard PAYG API."
     },
     {
       "providerOrg": "Perplexity",
@@ -123,7 +147,9 @@
       "officialPricingUrl": "https://docs.perplexity.ai/",
       "cacheMechanism": "none",
       "batchEndpoint": null,
-      "defaultBatchDiscount": 0.0
+      "defaultBatchDiscount": 0.0,
+      "offPeakUtcSupported": false,
+      "offPeakUtcRule": "No official time-of-day off-peak UTC discount on standard PAYG API."
     },
     {
       "providerOrg": "Tencent",
@@ -131,7 +157,9 @@
       "officialPricingUrl": "https://cloud.tencent.com/document/product/1729",
       "cacheMechanism": "automatic",
       "batchEndpoint": null,
-      "defaultBatchDiscount": 0.0
+      "defaultBatchDiscount": 0.0,
+      "offPeakUtcSupported": false,
+      "offPeakUtcRule": "Tencent Cloud official Hy3/Hy4 API bills flat 24/7 (off-peak applies only to Tencent-hosted DeepSeek models; OpenRouter 3rd-party route has 16:00-00:00 UTC overrides on hy3 & hy4-preview)."
     },
     {
       "providerOrg": "ByteDance",
@@ -139,7 +167,9 @@
       "officialPricingUrl": "https://www.volcengine.com/docs/82379",
       "cacheMechanism": "automatic",
       "batchEndpoint": null,
-      "defaultBatchDiscount": 0.0
+      "defaultBatchDiscount": 0.0,
+      "offPeakUtcSupported": false,
+      "offPeakUtcRule": "No official time-of-day off-peak UTC discount on standard PAYG API."
     },
     {
       "providerOrg": "NVIDIA",
@@ -147,7 +177,9 @@
       "officialPricingUrl": "https://build.nvidia.com/",
       "cacheMechanism": "none",
       "batchEndpoint": null,
-      "defaultBatchDiscount": 0.0
+      "defaultBatchDiscount": 0.0,
+      "offPeakUtcSupported": false,
+      "offPeakUtcRule": "No official time-of-day off-peak UTC discount on standard PAYG API."
     },
     {
       "providerOrg": "Amazon",
@@ -155,7 +187,9 @@
       "officialPricingUrl": "https://aws.amazon.com/bedrock/pricing/",
       "cacheMechanism": "context_caching",
       "batchEndpoint": "bedrock-batch",
-      "defaultBatchDiscount": 50.0
+      "defaultBatchDiscount": 50.0,
+      "offPeakUtcSupported": false,
+      "offPeakUtcRule": "No official time-of-day off-peak UTC discount on standard PAYG API."
     },
     {
       "providerOrg": "Microsoft",
@@ -163,7 +197,9 @@
       "officialPricingUrl": "https://azure.microsoft.com/en-us/pricing/",
       "cacheMechanism": "automatic",
       "batchEndpoint": "azure-batch",
-      "defaultBatchDiscount": 50.0
+      "defaultBatchDiscount": 50.0,
+      "offPeakUtcSupported": false,
+      "offPeakUtcRule": "No official time-of-day off-peak UTC discount on standard PAYG API."
     },
     {
       "providerOrg": "MiniMax",
@@ -171,7 +207,9 @@
       "officialPricingUrl": "https://www.minimaxi.com/",
       "cacheMechanism": "automatic",
       "batchEndpoint": null,
-      "defaultBatchDiscount": 0.0
+      "defaultBatchDiscount": 0.0,
+      "offPeakUtcSupported": false,
+      "offPeakUtcRule": "No official time-of-day off-peak discount (flat 24/7 on minimax.io / minimaxi.com; OpenRouter 3rd-party route has a 15:00-01:00 UTC override on minimax-m3.1-flash only)."
     },
     {
       "providerOrg": "StepFun",
@@ -179,7 +217,9 @@
       "officialPricingUrl": "https://platform.stepfun.com/",
       "cacheMechanism": "automatic",
       "batchEndpoint": null,
-      "defaultBatchDiscount": 0.0
+      "defaultBatchDiscount": 0.0,
+      "offPeakUtcSupported": false,
+      "offPeakUtcRule": "No official time-of-day off-peak UTC discount on standard PAYG API."
     },
     {
       "providerOrg": "Xiaomi",
@@ -187,7 +227,9 @@
       "officialPricingUrl": "https://miai.xiaomi.com/",
       "cacheMechanism": "none",
       "batchEndpoint": null,
-      "defaultBatchDiscount": 0.0
+      "defaultBatchDiscount": 0.0,
+      "offPeakUtcSupported": false,
+      "offPeakUtcRule": "No official time-of-day off-peak UTC discount on standard PAYG API."
     },
     {
       "providerOrg": "Zhipu AI",
@@ -195,7 +237,9 @@
       "officialPricingUrl": "https://open.bigmodel.cn/pricing",
       "cacheMechanism": "automatic",
       "batchEndpoint": "batch-api",
-      "defaultBatchDiscount": 50.0
+      "defaultBatchDiscount": 50.0,
+      "offPeakUtcSupported": false,
+      "offPeakUtcRule": "Standard PAYG API bills flat 24/7 (50% Batch discount available). Off-peak 0.5x applies only to Coding Plan credit subscriptions."
     }
   ],
   "models": [
@@ -452,6 +496,13 @@
       "performance": {
         "throughputTokensPerSec": 55.0,
         "timeToFirstTokenSec": 1.8
+      },
+      "offPeakDiscount": {
+        "supported": false,
+        "policyScope": "not_in_current_official_table",
+        "discountPercent": 0,
+        "note": "Not listed on DeepSeek current 2026-11-29 first-party pricing table (only deepseek-flash / V4.1-Flash-1017 and deepseek-v4-pro carry active official off-peak pricing).",
+        "sourceUrl": "https://api-docs.deepseek.com/quick_start/pricing"
       }
     },
     {
@@ -488,6 +539,13 @@
       "performance": {
         "throughputTokensPerSec": 70.0,
         "timeToFirstTokenSec": 0.65
+      },
+      "offPeakDiscount": {
+        "supported": false,
+        "policyScope": "not_in_current_official_table",
+        "discountPercent": 0,
+        "note": "Not listed on DeepSeek current 2026-11-29 first-party pricing table (only deepseek-flash / V4.1-Flash-1017 and deepseek-v4-pro carry active official off-peak pricing).",
+        "sourceUrl": "https://api-docs.deepseek.com/quick_start/pricing"
       }
     },
     {
@@ -656,7 +714,7 @@
       },
       "benchmarks": {
         "intelligenceIndex": 44.2,
-        "codingIndex": 1236,
+        "codingIndex": 1235,
         "agenticIndex": null,
         "arenaElo": 1203,
         "evalSources": [
@@ -692,9 +750,9 @@
       },
       "benchmarks": {
         "intelligenceIndex": 59.1,
-        "codingIndex": 1308,
+        "codingIndex": 1309,
         "agenticIndex": null,
-        "arenaElo": 1401,
+        "arenaElo": 1402,
         "evalSources": [
           "Artificial Analysis",
           "Design Arena"
@@ -728,7 +786,7 @@
       },
       "benchmarks": {
         "intelligenceIndex": null,
-        "codingIndex": 1211,
+        "codingIndex": 1210,
         "agenticIndex": null,
         "arenaElo": 1170,
         "evalSources": [
@@ -763,9 +821,9 @@
       },
       "benchmarks": {
         "intelligenceIndex": 54.7,
-        "codingIndex": 1291,
+        "codingIndex": 1292,
         "agenticIndex": null,
-        "arenaElo": 1262,
+        "arenaElo": 1259,
         "evalSources": [
           "Artificial Analysis",
           "Design Arena"
@@ -811,16 +869,54 @@
         "throughputTokensPerSec": 145.0,
         "timeToFirstTokenSec": 0.25
       },
-      "notes": "DeepSeek V4 Flash is an efficiency-optimized Mixture-of-Experts model from DeepSeek with 284B total parameters and 13B activated parameters, supporting a 1M-token context window. It is designed for..."
+      "notes": "DeepSeek V4 Flash is an efficiency-optimized Mixture-of-Experts model from DeepSeek with 284B total parameters and 13B activated parameters, supporting a 1M-token context window. It is designed for...",
+      "status": "deprecated",
+      "autoRouteTarget": "deepseek-v4.1-flash-1017",
+      "offPeakDiscount": {
+        "supported": true,
+        "discountPercent": 50,
+        "peakWindowsUtc": [
+          "01:00-04:00",
+          "06:00-10:00"
+        ],
+        "peakDaysUtc": [
+          "monday",
+          "tuesday",
+          "wednesday",
+          "thursday",
+          "friday"
+        ],
+        "offPeakWindowsUtc": [
+          "00:00-01:00",
+          "04:00-06:00",
+          "10:00-24:00"
+        ],
+        "weekendsAndHolidaysOffPeak": true,
+        "timezoneNote": "Peak: 09:00-12:00 & 14:00-18:00 Asia/Shanghai Mon-Fri (excl. CN public holidays). Off-peak (50% off): all other hours incl. weekends & CN public holidays.",
+        "sourceUrl": "https://api-docs.deepseek.com/quick_start/pricing",
+        "policyScope": "official_routed_legacy",
+        "officialModelName": "deepseek-flash",
+        "officialPeakRates": {
+          "inputPerM": 0.3,
+          "outputPerM": 1.2,
+          "cachedInputPerM": 0.006
+        },
+        "officialOffPeakRates": {
+          "inputPerM": 0.15,
+          "outputPerM": 0.6,
+          "cachedInputPerM": 0.003
+        },
+        "routerNote": "Legacy model name deepseek-v4-flash is retired on DeepSeek direct API; requests route to DeepSeek-V4.1-Flash-1017 at deepseek-flash peak/off-peak rates."
+      }
     },
     {
       "modelId": "deepseek-v4-flash-0731",
       "modelName": "DeepSeek: DeepSeek V4 Flash 0731",
       "providerOrg": "DeepSeek",
-      "inputPerM": 0.047,
-      "outputPerM": 0.3,
+      "inputPerM": 0.0456,
+      "outputPerM": 0.27,
       "cachedInputPerM": 0.035,
-      "cacheDiscountPercent": 25.53,
+      "cacheDiscountPercent": 23.25,
       "batchDiscountPercent": 0.0,
       "contextWindow": 1048576,
       "maxOutputTokens": 943718,
@@ -835,7 +931,7 @@
       },
       "benchmarks": {
         "intelligenceIndex": null,
-        "codingIndex": 1270,
+        "codingIndex": 1271,
         "agenticIndex": null,
         "arenaElo": 1172,
         "evalSources": [
@@ -847,19 +943,26 @@
         "throughputTokensPerSec": 145.0,
         "timeToFirstTokenSec": 0.25
       },
-      "notes": "DeepSeek V4 Flash 0731 is a sparse mixture-of-experts model from DeepSeek, with 13B active parameters out of 284B total. This re-post-trained revision is suited for coding, reasoning, and agent wor..."
+      "notes": "DeepSeek V4 Flash 0731 is a sparse mixture-of-experts model from DeepSeek, with 13B active parameters out of 284B total. This re-post-trained revision is suited for coding, reasoning, and agent wor...",
+      "offPeakDiscount": {
+        "supported": false,
+        "policyScope": "not_in_current_official_table",
+        "discountPercent": 0,
+        "note": "Not listed on DeepSeek current 2026-11-29 first-party pricing table (only deepseek-flash / V4.1-Flash-1017 and deepseek-v4-pro carry active official off-peak pricing).",
+        "sourceUrl": "https://api-docs.deepseek.com/quick_start/pricing"
+      }
     },
     {
       "modelId": "deepseek-v4-flash-vision-exp",
       "modelName": "DeepSeek: DeepSeek V4 Flash Vision Exp",
       "providerOrg": "DeepSeek",
-      "inputPerM": 0.44,
-      "outputPerM": 1.32,
-      "cachedInputPerM": 0.028,
-      "cacheDiscountPercent": 93.64,
+      "inputPerM": 0.2156,
+      "outputPerM": 0.6468,
+      "cachedInputPerM": 0.0069,
+      "cacheDiscountPercent": 96.8,
       "batchDiscountPercent": 0.0,
       "contextWindow": 1048576,
-      "maxOutputTokens": 393216,
+      "maxOutputTokens": 262144,
       "latencyTier": "fast",
       "officialDocUrl": "https://api-docs.deepseek.com/quick_start/pricing",
       "affiliateTag": null,
@@ -882,16 +985,54 @@
         "throughputTokensPerSec": 145.0,
         "timeToFirstTokenSec": 0.25
       },
-      "notes": "DeepSeek V4 Flash Vision Exp is an experimental vision-enabled version of [DeepSeek V4 Flash 0731](https://openrouter.ai/deepseek/deepseek-v4-flash-0731) from DeepSeek, adding image understanding w..."
+      "notes": "DeepSeek V4 Flash Vision Exp is an experimental vision-enabled version of [DeepSeek V4 Flash 0731](https://openrouter.ai/deepseek/deepseek-v4-flash-0731) from DeepSeek, adding image understanding w...",
+      "status": "deprecated",
+      "autoRouteTarget": "deepseek-v4.1-flash-1017",
+      "offPeakDiscount": {
+        "supported": true,
+        "discountPercent": 50,
+        "peakWindowsUtc": [
+          "01:00-04:00",
+          "06:00-10:00"
+        ],
+        "peakDaysUtc": [
+          "monday",
+          "tuesday",
+          "wednesday",
+          "thursday",
+          "friday"
+        ],
+        "offPeakWindowsUtc": [
+          "00:00-01:00",
+          "04:00-06:00",
+          "10:00-24:00"
+        ],
+        "weekendsAndHolidaysOffPeak": true,
+        "timezoneNote": "Peak: 09:00-12:00 & 14:00-18:00 Asia/Shanghai Mon-Fri (excl. CN public holidays). Off-peak (50% off): all other hours incl. weekends & CN public holidays.",
+        "sourceUrl": "https://api-docs.deepseek.com/quick_start/pricing",
+        "policyScope": "official_routed_legacy",
+        "officialModelName": "deepseek-flash",
+        "officialPeakRates": {
+          "inputPerM": 0.3,
+          "outputPerM": 1.2,
+          "cachedInputPerM": 0.006
+        },
+        "officialOffPeakRates": {
+          "inputPerM": 0.15,
+          "outputPerM": 0.6,
+          "cachedInputPerM": 0.003
+        },
+        "routerNote": "Legacy model name deepseek-v4-flash-vision-exp is retired on DeepSeek direct API; requests route to DeepSeek-V4.1-Flash-1017 at deepseek-flash peak/off-peak rates."
+      }
     },
     {
       "modelId": "deepseek-v4-pro",
       "modelName": "DeepSeek: DeepSeek V4 Pro 0423",
       "providerOrg": "DeepSeek",
-      "inputPerM": 0.8882,
-      "outputPerM": 1.5887,
+      "inputPerM": 0.89,
+      "outputPerM": 1.5069,
       "cachedInputPerM": 0.2,
-      "cacheDiscountPercent": 77.48,
+      "cacheDiscountPercent": 77.53,
       "batchDiscountPercent": 0.0,
       "contextWindow": 1048576,
       "maxOutputTokens": 393216,
@@ -918,16 +1059,61 @@
         "throughputTokensPerSec": 85.0,
         "timeToFirstTokenSec": 0.45
       },
-      "notes": "DeepSeek V4 Pro is a large-scale Mixture-of-Experts model from DeepSeek with 1.6T total parameters and 49B activated parameters, supporting a 1M-token context window. It is designed for advanced re..."
+      "notes": "DeepSeek V4 Pro is a large-scale Mixture-of-Experts model from DeepSeek with 1.6T total parameters and 49B activated parameters, supporting a 1M-token context window. It is designed for advanced re...",
+      "offPeakDiscount": {
+        "supported": true,
+        "discountPercent": 50,
+        "peakWindowsUtc": [
+          "01:00-04:00",
+          "06:00-10:00"
+        ],
+        "peakDaysUtc": [
+          "monday",
+          "tuesday",
+          "wednesday",
+          "thursday",
+          "friday"
+        ],
+        "offPeakWindowsUtc": [
+          "00:00-01:00",
+          "04:00-06:00",
+          "10:00-24:00"
+        ],
+        "weekendsAndHolidaysOffPeak": true,
+        "timezoneNote": "Peak: 09:00-12:00 & 14:00-18:00 Asia/Shanghai Mon-Fri (excl. CN public holidays). Off-peak (50% off): all other hours incl. weekends & CN public holidays.",
+        "sourceUrl": "https://api-docs.deepseek.com/quick_start/pricing",
+        "policyScope": "official_direct",
+        "officialModelName": "deepseek-v4-pro",
+        "officialPeakRates": {
+          "inputPerM": 1.32,
+          "outputPerM": 3.96,
+          "cachedInputPerM": 0.044
+        },
+        "officialOffPeakRates": {
+          "inputPerM": 0.66,
+          "outputPerM": 1.98,
+          "cachedInputPerM": 0.022
+        },
+        "officialCnyPeakRates": {
+          "inputPerM": 9.0,
+          "outputPerM": 27.0,
+          "cachedInputPerM": 0.3
+        },
+        "officialCnyOffPeakRates": {
+          "inputPerM": 4.5,
+          "outputPerM": 13.5,
+          "cachedInputPerM": 0.15
+        }
+      }
     },
     {
       "modelId": "deepseek-v4-pro-0813",
       "modelName": "DeepSeek: DeepSeek V4 Pro 0813",
       "providerOrg": "DeepSeek",
-      "inputPerM": 0.25,
+      "inputPerM": 0.0999,
       "outputPerM": 5.0,
-      "cachedInputPerM": 0.125,
-      "cacheDiscountPercent": 50.0,
+      "cachedInputPerM": 0.0999,
+      "cacheDiscountPercent": 0.0,
       "batchDiscountPercent": 0.0,
       "contextWindow": 1048576,
       "maxOutputTokens": 393216,
@@ -953,19 +1139,64 @@
         "throughputTokensPerSec": 85.0,
         "timeToFirstTokenSec": 0.45
       },
-      "notes": "DeepSeek V4 Pro 0813 is a large-scale mixture-of-experts model from DeepSeek. This is the GA release of DeepSeek V4 Pro."
+      "notes": "DeepSeek V4 Pro 0813 is a large-scale mixture-of-experts model from DeepSeek. This is the GA release of DeepSeek V4 Pro.",
+      "offPeakDiscount": {
+        "supported": true,
+        "discountPercent": 50,
+        "peakWindowsUtc": [
+          "01:00-04:00",
+          "06:00-10:00"
+        ],
+        "peakDaysUtc": [
+          "monday",
+          "tuesday",
+          "wednesday",
+          "thursday",
+          "friday"
+        ],
+        "offPeakWindowsUtc": [
+          "00:00-01:00",
+          "04:00-06:00",
+          "10:00-24:00"
+        ],
+        "weekendsAndHolidaysOffPeak": true,
+        "timezoneNote": "Peak: 09:00-12:00 & 14:00-18:00 Asia/Shanghai Mon-Fri (excl. CN public holidays). Off-peak (50% off): all other hours incl. weekends & CN public holidays.",
+        "sourceUrl": "https://api-docs.deepseek.com/quick_start/pricing",
+        "policyScope": "official_direct",
+        "officialModelName": "deepseek-v4-pro",
+        "officialPeakRates": {
+          "inputPerM": 1.32,
+          "outputPerM": 3.96,
+          "cachedInputPerM": 0.044
+        },
+        "officialOffPeakRates": {
+          "inputPerM": 0.66,
+          "outputPerM": 1.98,
+          "cachedInputPerM": 0.022
+        },
+        "officialCnyPeakRates": {
+          "inputPerM": 9.0,
+          "outputPerM": 27.0,
+          "cachedInputPerM": 0.3
+        },
+        "officialCnyOffPeakRates": {
+          "inputPerM": 4.5,
+          "outputPerM": 13.5,
+          "cachedInputPerM": 0.15
+        }
+      }
     },
     {
       "modelId": "deepseek-v4.1-flash",
       "modelName": "DeepSeek: DeepSeek V4.1 Flash",
       "providerOrg": "DeepSeek",
-      "inputPerM": 0.14,
-      "outputPerM": 0.42,
-      "cachedInputPerM": 0.0042,
-      "cacheDiscountPercent": 97.0,
-      "batchDiscountPercent": 64.29,
+      "inputPerM": 0.051,
+      "outputPerM": 0.567,
+      "cachedInputPerM": 0.018,
+      "cacheDiscountPercent": 64.71,
+      "batchDiscountPercent": 1.96,
       "contextWindow": 1048576,
-      "maxOutputTokens": 393216,
+      "maxOutputTokens": 943718,
       "latencyTier": "fast",
       "officialDocUrl": "https://api-docs.deepseek.com/quick_start/pricing",
       "affiliateTag": null,
@@ -988,7 +1219,53 @@
         "throughputTokensPerSec": 145.0,
         "timeToFirstTokenSec": 0.25
       },
-      "notes": "DeepSeek V4.1 Flash is a sparse mixture-of-experts model from DeepSeek, and the first built on the company's Causal Encoder-Decoder (CED) architecture. It activates 8B parameters on input and 16B o..."
+      "notes": "DeepSeek V4.1 Flash is a sparse mixture-of-experts model from DeepSeek, and the first built on the company's Causal Encoder-Decoder (CED) architecture. It activates 8B parameters on input and 16B o...",
+      "offPeakDiscount": {
+        "supported": true,
+        "discountPercent": 50,
+        "peakWindowsUtc": [
+          "01:00-04:00",
+          "06:00-10:00"
+        ],
+        "peakDaysUtc": [
+          "monday",
+          "tuesday",
+          "wednesday",
+          "thursday",
+          "friday"
+        ],
+        "offPeakWindowsUtc": [
+          "00:00-01:00",
+          "04:00-06:00",
+          "10:00-24:00"
+        ],
+        "weekendsAndHolidaysOffPeak": true,
+        "timezoneNote": "Peak: 09:00-12:00 & 14:00-18:00 Asia/Shanghai Mon-Fri (excl. CN public holidays). Off-peak (50% off): all other hours incl. weekends & CN public holidays.",
+        "sourceUrl": "https://api-docs.deepseek.com/quick_start/pricing",
+        "policyScope": "official_direct_via_deepseek_flash",
+        "officialModelName": "deepseek-flash",
+        "officialPeakRates": {
+          "inputPerM": 0.3,
+          "outputPerM": 1.2,
+          "cachedInputPerM": 0.006
+        },
+        "officialOffPeakRates": {
+          "inputPerM": 0.15,
+          "outputPerM": 0.6,
+          "cachedInputPerM": 0.003
+        },
+        "officialCnyPeakRates": {
+          "inputPerM": 2.0,
+          "outputPerM": 8.0,
+          "cachedInputPerM": 0.04
+        },
+        "officialCnyOffPeakRates": {
+          "inputPerM": 1.0,
+          "outputPerM": 4.0,
+          "cachedInputPerM": 0.02
+        },
+        "routerNote": "Schema inputPerM/outputPerM ($0.051/$0.567, $0.018 cached) reflects OpenRouter 3rd-party flat routing; DeepSeek direct API (deepseek-flash -> DeepSeek-V4.1-Flash-1017) bills $0.30/$1.20 peak and $0.15/$0.60 off-peak."
+      }
     },
     {
       "modelId": "deepseek-v4.1-flash-1017",
@@ -1012,9 +1289,9 @@
       },
       "benchmarks": {
         "intelligenceIndex": 32.4,
-        "codingIndex": 1341,
+        "codingIndex": 1342,
         "agenticIndex": null,
-        "arenaElo": 1268,
+        "arenaElo": 1267,
         "evalSources": [
           "Artificial Analysis",
           "Design Arena"
@@ -1024,7 +1301,52 @@
         "throughputTokensPerSec": 145.0,
         "timeToFirstTokenSec": 0.25
       },
-      "notes": "DeepSeek V4.1 Flash 1017 is the October 17, 2026 snapshot of DeepSeek V4.1 Flash, served by DeepSeek under the `deepseek-flash` API model name. V4.1 Flash is a sparse mixture-of-experts model..."
+      "notes": "DeepSeek V4.1 Flash 1017 is the October 17, 2026 snapshot of DeepSeek V4.1 Flash, served by DeepSeek under the `deepseek-flash` API model name. V4.1 Flash is a sparse mixture-of-experts model...",
+      "offPeakDiscount": {
+        "supported": true,
+        "discountPercent": 50,
+        "peakWindowsUtc": [
+          "01:00-04:00",
+          "06:00-10:00"
+        ],
+        "peakDaysUtc": [
+          "monday",
+          "tuesday",
+          "wednesday",
+          "thursday",
+          "friday"
+        ],
+        "offPeakWindowsUtc": [
+          "00:00-01:00",
+          "04:00-06:00",
+          "10:00-24:00"
+        ],
+        "weekendsAndHolidaysOffPeak": true,
+        "timezoneNote": "Peak: 09:00-12:00 & 14:00-18:00 Asia/Shanghai Mon-Fri (excl. CN public holidays). Off-peak (50% off): all other hours incl. weekends & CN public holidays.",
+        "sourceUrl": "https://api-docs.deepseek.com/quick_start/pricing",
+        "policyScope": "official_direct",
+        "officialModelName": "deepseek-flash",
+        "officialPeakRates": {
+          "inputPerM": 0.3,
+          "outputPerM": 1.2,
+          "cachedInputPerM": 0.006
+        },
+        "officialOffPeakRates": {
+          "inputPerM": 0.15,
+          "outputPerM": 0.6,
+          "cachedInputPerM": 0.003
+        },
+        "officialCnyPeakRates": {
+          "inputPerM": 2.0,
+          "outputPerM": 8.0,
+          "cachedInputPerM": 0.04
+        },
+        "officialCnyOffPeakRates": {
+          "inputPerM": 1.0,
+          "outputPerM": 4.0,
+          "cachedInputPerM": 0.02
+        }
+      }
     },
     {
       "modelId": "gemini-4-argon",
@@ -1048,7 +1370,7 @@
       },
       "benchmarks": {
         "intelligenceIndex": 50.5,
-        "codingIndex": 1276,
+        "codingIndex": 1277,
         "agenticIndex": null,
         "arenaElo": 1266,
         "evalSources": [
@@ -1060,7 +1382,17 @@
         "throughputTokensPerSec": 145.0,
         "timeToFirstTokenSec": 0.25
       },
-      "notes": "Gemini 4 Argon is Google's flagship reasoning model, built for complex software engineering, deep mathematical and scientific problem solving, and autonomous multi-step agents. Google trained it to..."
+      "notes": "Gemini 4 Argon is Google's flagship reasoning model, built for complex software engineering, deep mathematical and scientific problem solving, and autonomous multi-step agents. Google trained it to...",
+      "status": "scheduled_price_change",
+      "effectiveChangeDate": "2026-12-01",
+      "priceAfterChange": {
+        "inputPerM": 4.0,
+        "outputPerM": 20.0,
+        "cachedInputPerM": 0.2,
+        "batchInputPerM": 2.0,
+        "batchOutputPerM": 10.0,
+        "note": "Introductory 50% rate ($2/$10, $0.10 cached; Batch/Flex $1/$5) ends 2026-11-30; doubles to $4/$20 ($0.20 cached; Batch/Flex $2/$10) on 2026-12-01."
+      }
     },
     {
       "modelId": "gemini-4-carbon",
@@ -1086,7 +1418,7 @@
         "intelligenceIndex": 60.1,
         "codingIndex": 1433,
         "agenticIndex": null,
-        "arenaElo": 1256,
+        "arenaElo": 1270,
         "evalSources": [
           "Artificial Analysis",
           "Design Arena"
@@ -1096,7 +1428,17 @@
         "throughputTokensPerSec": 145.0,
         "timeToFirstTokenSec": 0.25
       },
-      "notes": "Gemini 4 Carbon is a frontier Gemini 4 model from Google for coding, agentic and complex reasoning work. It takes text, image, audio, video and file input, supports long decode..."
+      "notes": "Gemini 4 Carbon is a frontier Gemini 4 model from Google for coding, agentic and complex reasoning work. It takes text, image, audio, video and file input, supports long decode...",
+      "status": "scheduled_price_change",
+      "effectiveChangeDate": "2026-12-01",
+      "priceAfterChange": {
+        "inputPerM": 4.0,
+        "outputPerM": 20.0,
+        "cachedInputPerM": 0.2,
+        "batchInputPerM": 2.0,
+        "batchOutputPerM": 10.0,
+        "note": "Introductory 50% rate ($2/$10, $0.10 cached; Batch/Flex $1/$5) ends 2026-11-30; doubles to $4/$20 ($0.20 cached; Batch/Flex $2/$10) on 2026-12-01."
+      }
     },
     {
       "modelId": "gemini-4-hydrogen",
@@ -1120,9 +1462,9 @@
       },
       "benchmarks": {
         "intelligenceIndex": 54.1,
-        "codingIndex": 1388,
+        "codingIndex": 1387,
         "agenticIndex": null,
-        "arenaElo": 1309,
+        "arenaElo": 1314,
         "evalSources": [
           "Artificial Analysis",
           "Design Arena"
@@ -1156,9 +1498,9 @@
       },
       "benchmarks": {
         "intelligenceIndex": 61.5,
-        "codingIndex": 1434,
+        "codingIndex": 1299,
         "agenticIndex": null,
-        "arenaElo": 1486,
+        "arenaElo": 1384,
         "evalSources": [
           "Artificial Analysis",
           "Design Arena"
@@ -1203,7 +1545,14 @@
         "throughputTokensPerSec": 85.0,
         "timeToFirstTokenSec": 0.45
       },
-      "notes": "GPT-5.6 Sol is the flagship model in OpenAI's GPT-5.6 series. It is suited for complex reasoning, coding, and agentic workflows, and is particularly strong at command-line and multi-step coding tas..."
+      "notes": "GPT-5.6 Sol is the flagship model in OpenAI's GPT-5.6 series. It is suited for complex reasoning, coding, and agentic workflows, and is particularly strong at command-line and multi-step coding tas...",
+      "status": "deprecated",
+      "effectiveChangeDate": "2026-11-30",
+      "deprecationInfo": {
+        "retirementDate": "2026-11-30",
+        "replacementModelId": "gpt-6.2-sol",
+        "reason": "OpenAI GPT-5.6 Sol promo and legacy endpoint retire on 2026-11-30; migrate to gpt-6.2-sol ($2.00/$10.00)."
+      }
     },
     {
       "modelId": "gpt-5.6-sol-pro",
@@ -1544,7 +1893,7 @@
         "intelligenceIndex": 54.7,
         "codingIndex": 1270,
         "agenticIndex": null,
-        "arenaElo": 1190,
+        "arenaElo": 1187,
         "evalSources": [
           "Artificial Analysis",
           "Design Arena"
@@ -1823,9 +2172,9 @@
       },
       "benchmarks": {
         "intelligenceIndex": null,
-        "codingIndex": 1116,
+        "codingIndex": 1233,
         "agenticIndex": null,
-        "arenaElo": 1116,
+        "arenaElo": 1233,
         "evalSources": [
           "Design Arena"
         ]
@@ -1834,7 +2183,15 @@
         "throughputTokensPerSec": 145.0,
         "timeToFirstTokenSec": 0.25
       },
-      "notes": "Solar Mini 4.5 is Upstage's compact language model, built on a proprietary mixture-of-experts architecture with 35B total and 3B active parameters and a 524K context window. It is a step..."
+      "notes": "Solar Mini 4.5 is Upstage's compact language model, built on a proprietary mixture-of-experts architecture with 35B total and 3B active parameters and a 524K context window. It is a step...",
+      "status": "promo_ending",
+      "effectiveChangeDate": "2026-11-30",
+      "priceAfterChange": {
+        "inputPerM": 0.1,
+        "outputPerM": 0.4,
+        "cachedInputPerM": 0.01,
+        "note": "90% preview discount ($0.01/$0.04, $0.001 cached) expires after 2026-11-30; restores standard $0.10/$0.40 ($0.01 cached)."
+      }
     },
     {
       "modelId": "solar-mini4",
@@ -1858,9 +2215,9 @@
       },
       "benchmarks": {
         "intelligenceIndex": null,
-        "codingIndex": 1169,
+        "codingIndex": 1170,
         "agenticIndex": null,
-        "arenaElo": 1063,
+        "arenaElo": 1064,
         "evalSources": [
           "Artificial Analysis",
           "Design Arena"
@@ -1967,7 +2324,7 @@
         "intelligenceIndex": null,
         "codingIndex": 1113,
         "agenticIndex": null,
-        "arenaElo": 1035,
+        "arenaElo": 1036,
         "evalSources": [
           "Artificial Analysis",
           "Design Arena"
@@ -2036,7 +2393,7 @@
       },
       "benchmarks": {
         "intelligenceIndex": null,
-        "codingIndex": 1094,
+        "codingIndex": 1093,
         "agenticIndex": null,
         "arenaElo": 954,
         "evalSources": [
@@ -2071,7 +2428,7 @@
       },
       "benchmarks": {
         "intelligenceIndex": null,
-        "codingIndex": 1186,
+        "codingIndex": 1185,
         "agenticIndex": null,
         "arenaElo": 1182,
         "evalSources": [
@@ -2576,42 +2933,6 @@
         "timeToFirstTokenSec": 0.45
       },
       "notes": "Qwen3-235B-A22B-Instruct-2507 is a multilingual, instruction-tuned mixture-of-experts language model based on the Qwen3-235B architecture, with 22B active parameters per forward pass. It is optimiz..."
-    },
-    {
-      "modelId": "qwen3-235b-a22b-thinking-2507",
-      "modelName": "Qwen: Qwen3 235B A22B Thinking 2507",
-      "providerOrg": "Alibaba Qwen",
-      "inputPerM": 0.45,
-      "outputPerM": 3.5,
-      "cachedInputPerM": 0.09,
-      "cacheDiscountPercent": 80.0,
-      "batchDiscountPercent": 40.0,
-      "contextWindow": 128000,
-      "maxOutputTokens": 16384,
-      "latencyTier": "reasoning-heavy",
-      "officialDocUrl": "https://www.alibabacloud.com/help/en/model-studio",
-      "affiliateTag": null,
-      "capabilities": {
-        "reasoning": true,
-        "vision": false,
-        "functionCalling": true,
-        "structuredOutputs": false
-      },
-      "benchmarks": {
-        "intelligenceIndex": null,
-        "codingIndex": 1074,
-        "agenticIndex": null,
-        "arenaElo": 962,
-        "evalSources": [
-          "Artificial Analysis",
-          "Design Arena"
-        ]
-      },
-      "performance": {
-        "throughputTokensPerSec": 65.0,
-        "timeToFirstTokenSec": 1.8
-      },
-      "notes": "Qwen3-235B-A22B-Thinking-2507 is a high-performance, open-weight Mixture-of-Experts (MoE) language model optimized for complex reasoning tasks. It activates 22B of its 235B parameters per forward p..."
     },
     {
       "modelId": "qwen3-30b-a3b",
@@ -3145,13 +3466,13 @@
       "modelId": "qwen3.5-9b",
       "modelName": "Qwen: Qwen3.5-9B",
       "providerOrg": "Alibaba Qwen",
-      "inputPerM": 0.1,
-      "outputPerM": 0.25,
-      "cachedInputPerM": 0.02,
-      "cacheDiscountPercent": 80.0,
+      "inputPerM": 0.085,
+      "outputPerM": 0.125,
+      "cachedInputPerM": 0.0765,
+      "cacheDiscountPercent": 10.0,
       "batchDiscountPercent": 40.0,
       "contextWindow": 262144,
-      "maxOutputTokens": 235929,
+      "maxOutputTokens": 40960,
       "latencyTier": "reasoning-heavy",
       "officialDocUrl": "https://www.alibabacloud.com/help/en/model-studio",
       "affiliateTag": null,
@@ -3515,7 +3836,7 @@
         "intelligenceIndex": null,
         "codingIndex": 1310,
         "agenticIndex": null,
-        "arenaElo": 1203,
+        "arenaElo": 1204,
         "evalSources": [
           "Design Arena"
         ]
@@ -3535,8 +3856,8 @@
       "cachedInputPerM": 0.25,
       "cacheDiscountPercent": 87.5,
       "batchDiscountPercent": 40.0,
-      "contextWindow": 1048576,
-      "maxOutputTokens": 65536,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 900000,
       "latencyTier": "standard",
       "officialDocUrl": "https://www.alibabacloud.com/help/en/model-studio",
       "affiliateTag": null,
@@ -4003,7 +4324,7 @@
       },
       "benchmarks": {
         "intelligenceIndex": null,
-        "codingIndex": 1231,
+        "codingIndex": 1230,
         "agenticIndex": null,
         "arenaElo": 1231,
         "evalSources": [
@@ -4074,9 +4395,9 @@
       },
       "benchmarks": {
         "intelligenceIndex": 64.8,
-        "codingIndex": 1341,
+        "codingIndex": 1337,
         "agenticIndex": null,
-        "arenaElo": 1439,
+        "arenaElo": 1357,
         "evalSources": [
           "Artificial Analysis",
           "Design Arena"
@@ -4146,7 +4467,7 @@
       },
       "benchmarks": {
         "intelligenceIndex": 36.5,
-        "codingIndex": 1335,
+        "codingIndex": 1336,
         "agenticIndex": null,
         "arenaElo": 1304,
         "evalSources": [
@@ -4229,7 +4550,15 @@
         "throughputTokensPerSec": 45.0,
         "timeToFirstTokenSec": 0.85
       },
-      "notes": "Claude Opus 4.5 is Anthropic’s frontier reasoning model optimized for complex software engineering, agentic workflows, and long-horizon computer use. It offers strong multimodal capabilities, compe..."
+      "notes": "Claude Opus 4.5 is Anthropic’s frontier reasoning model optimized for complex software engineering, agentic workflows, and long-horizon computer use. It offers strong multimodal capabilities, compe...",
+      "status": "deprecated",
+      "effectiveChangeDate": "2026-11-23",
+      "deprecationInfo": {
+        "announcedDate": "2026-11-23",
+        "retirementDate": "2027-01-22",
+        "replacementModelId": "claude-opus-5.5",
+        "reason": "Deprecated 2026-11-23 ahead of 2027-01-22 retirement; migrate to claude-opus-5.5 ($4.00/$20.00)."
+      }
     },
     {
       "modelId": "claude-opus-4.6",
@@ -4253,7 +4582,7 @@
       },
       "benchmarks": {
         "intelligenceIndex": null,
-        "codingIndex": 1174,
+        "codingIndex": 1173,
         "agenticIndex": null,
         "arenaElo": 1144,
         "evalSources": [
@@ -4326,7 +4655,7 @@
         "intelligenceIndex": null,
         "codingIndex": 1201,
         "agenticIndex": null,
-        "arenaElo": 1182,
+        "arenaElo": 1183,
         "evalSources": [
           "Design Arena"
         ]
@@ -4371,7 +4700,14 @@
         "throughputTokensPerSec": 85.0,
         "timeToFirstTokenSec": 0.45
       },
-      "notes": "Claude Sonnet 4.5 is Anthropic’s most advanced Sonnet model to date, optimized for real-world agents and coding workflows. It delivers state-of-the-art performance on coding benchmarks such as SWE-..."
+      "notes": "Claude Sonnet 4.5 is Anthropic’s most advanced Sonnet model to date, optimized for real-world agents and coding workflows. It delivers state-of-the-art performance on coding benchmarks such as SWE-...",
+      "status": "deprecated",
+      "effectiveChangeDate": "2026-11-30",
+      "deprecationInfo": {
+        "retirementDate": "2026-11-30",
+        "replacementModelId": "claude-sonnet-5.5",
+        "reason": "Anthropic retires Claude Sonnet 4.5 on 2026-11-30; migrate to claude-sonnet-5.5 ($2.00/$10.00)."
+      }
     },
     {
       "modelId": "claude-sonnet-4.6",
@@ -4397,7 +4733,7 @@
         "intelligenceIndex": null,
         "codingIndex": 1158,
         "agenticIndex": null,
-        "arenaElo": 1117,
+        "arenaElo": 1118,
         "evalSources": [
           "Artificial Analysis",
           "Design Arena"
@@ -4862,7 +5198,14 @@
         "throughputTokensPerSec": 85.0,
         "timeToFirstTokenSec": 0.45
       },
-      "notes": "DeepSeek-V3 is the latest model from the DeepSeek team, building upon the instruction following and coding abilities of the previous versions. Pre-trained on nearly 15 trillion tokens, the reported..."
+      "notes": "DeepSeek-V3 is the latest model from the DeepSeek team, building upon the instruction following and coding abilities of the previous versions. Pre-trained on nearly 15 trillion tokens, the reported...",
+      "offPeakDiscount": {
+        "supported": false,
+        "policyScope": "not_in_current_official_table",
+        "discountPercent": 0,
+        "note": "Not listed on DeepSeek current 2026-11-29 first-party pricing table (only deepseek-flash / V4.1-Flash-1017 and deepseek-v4-pro carry active official off-peak pricing).",
+        "sourceUrl": "https://api-docs.deepseek.com/quick_start/pricing"
+      }
     },
     {
       "modelId": "deepseek-chat-v3-0324",
@@ -4897,7 +5240,14 @@
         "throughputTokensPerSec": 85.0,
         "timeToFirstTokenSec": 0.45
       },
-      "notes": "DeepSeek V3, a 685B-parameter, mixture-of-experts model, is the latest iteration of the flagship chat model family from the DeepSeek team. It succeeds the [DeepSeek V3](/deepseek/deepseek-chat-v3) ..."
+      "notes": "DeepSeek V3, a 685B-parameter, mixture-of-experts model, is the latest iteration of the flagship chat model family from the DeepSeek team. It succeeds the [DeepSeek V3](/deepseek/deepseek-chat-v3) ...",
+      "offPeakDiscount": {
+        "supported": false,
+        "policyScope": "not_in_current_official_table",
+        "discountPercent": 0,
+        "note": "Not listed on DeepSeek current 2026-11-29 first-party pricing table (only deepseek-flash / V4.1-Flash-1017 and deepseek-v4-pro carry active official off-peak pricing).",
+        "sourceUrl": "https://api-docs.deepseek.com/quick_start/pricing"
+      }
     },
     {
       "modelId": "deepseek-chat-v3.1",
@@ -4932,19 +5282,26 @@
         "throughputTokensPerSec": 85.0,
         "timeToFirstTokenSec": 0.45
       },
-      "notes": "DeepSeek-V3.1 is a large hybrid reasoning model (671B parameters, 37B active) that supports both thinking and non-thinking modes via prompt templates. It extends the DeepSeek-V3 base with a two-pha..."
+      "notes": "DeepSeek-V3.1 is a large hybrid reasoning model (671B parameters, 37B active) that supports both thinking and non-thinking modes via prompt templates. It extends the DeepSeek-V3 base with a two-pha...",
+      "offPeakDiscount": {
+        "supported": false,
+        "policyScope": "not_in_current_official_table",
+        "discountPercent": 0,
+        "note": "Not listed on DeepSeek current 2026-11-29 first-party pricing table (only deepseek-flash / V4.1-Flash-1017 and deepseek-v4-pro carry active official off-peak pricing).",
+        "sourceUrl": "https://api-docs.deepseek.com/quick_start/pricing"
+      }
     },
     {
       "modelId": "deepseek-r1-0528",
       "modelName": "DeepSeek: R1 0528",
       "providerOrg": "DeepSeek",
-      "inputPerM": 0.571,
-      "outputPerM": 2.286,
-      "cachedInputPerM": 0.1456,
+      "inputPerM": 0.5,
+      "outputPerM": 2.18,
+      "cachedInputPerM": 0.1275,
       "cacheDiscountPercent": 74.5,
       "batchDiscountPercent": 0.0,
       "contextWindow": 163840,
-      "maxOutputTokens": 32000,
+      "maxOutputTokens": 147456,
       "latencyTier": "reasoning-heavy",
       "officialDocUrl": "https://api-docs.deepseek.com/quick_start/pricing",
       "affiliateTag": null,
@@ -4956,7 +5313,7 @@
       },
       "benchmarks": {
         "intelligenceIndex": null,
-        "codingIndex": 1179,
+        "codingIndex": 1180,
         "agenticIndex": null,
         "arenaElo": 1076,
         "evalSources": [
@@ -4968,7 +5325,14 @@
         "throughputTokensPerSec": 65.0,
         "timeToFirstTokenSec": 1.8
       },
-      "notes": "May 28th update to the [original DeepSeek R1](/deepseek/deepseek-r1) Performance on par with [OpenAI o1](/openai/o1), but open-sourced and with fully open reasoning tokens. It's 671B parameters in ..."
+      "notes": "May 28th update to the [original DeepSeek R1](/deepseek/deepseek-r1) Performance on par with [OpenAI o1](/openai/o1), but open-sourced and with fully open reasoning tokens. It's 671B parameters in ...",
+      "offPeakDiscount": {
+        "supported": false,
+        "policyScope": "not_in_current_official_table",
+        "discountPercent": 0,
+        "note": "Not listed on DeepSeek current 2026-11-29 first-party pricing table (only deepseek-flash / V4.1-Flash-1017 and deepseek-v4-pro carry active official off-peak pricing).",
+        "sourceUrl": "https://api-docs.deepseek.com/quick_start/pricing"
+      }
     },
     {
       "modelId": "deepseek-v3.1-terminus",
@@ -5004,7 +5368,14 @@
         "throughputTokensPerSec": 85.0,
         "timeToFirstTokenSec": 0.45
       },
-      "notes": "DeepSeek-V3.1 Terminus is an update to [DeepSeek V3.1](/deepseek/deepseek-chat-v3.1) that maintains the model's original capabilities while addressing issues reported by users, including language c..."
+      "notes": "DeepSeek-V3.1 Terminus is an update to [DeepSeek V3.1](/deepseek/deepseek-chat-v3.1) that maintains the model's original capabilities while addressing issues reported by users, including language c...",
+      "offPeakDiscount": {
+        "supported": false,
+        "policyScope": "not_in_current_official_table",
+        "discountPercent": 0,
+        "note": "Not listed on DeepSeek current 2026-11-29 first-party pricing table (only deepseek-flash / V4.1-Flash-1017 and deepseek-v4-pro carry active official off-peak pricing).",
+        "sourceUrl": "https://api-docs.deepseek.com/quick_start/pricing"
+      }
     },
     {
       "modelId": "deepseek-v3.2",
@@ -5040,7 +5411,14 @@
         "throughputTokensPerSec": 85.0,
         "timeToFirstTokenSec": 0.45
       },
-      "notes": "DeepSeek-V3.2 is a large language model designed to harmonize high computational efficiency with strong reasoning and agentic tool-use performance. It introduces DeepSeek Sparse Attention (DSA), a ..."
+      "notes": "DeepSeek-V3.2 is a large language model designed to harmonize high computational efficiency with strong reasoning and agentic tool-use performance. It introduces DeepSeek Sparse Attention (DSA), a ...",
+      "offPeakDiscount": {
+        "supported": false,
+        "policyScope": "not_in_current_official_table",
+        "discountPercent": 0,
+        "note": "Not listed on DeepSeek current 2026-11-29 first-party pricing table (only deepseek-flash / V4.1-Flash-1017 and deepseek-v4-pro carry active official off-peak pricing).",
+        "sourceUrl": "https://api-docs.deepseek.com/quick_start/pricing"
+      }
     },
     {
       "modelId": "deepseek-v3.2-exp",
@@ -5076,7 +5454,14 @@
         "throughputTokensPerSec": 85.0,
         "timeToFirstTokenSec": 0.45
       },
-      "notes": "DeepSeek-V3.2-Exp is an experimental large language model released by DeepSeek as an intermediate step between V3.1 and future architectures. It introduces DeepSeek Sparse Attention (DSA), a fine-g..."
+      "notes": "DeepSeek-V3.2-Exp is an experimental large language model released by DeepSeek as an intermediate step between V3.1 and future architectures. It introduces DeepSeek Sparse Attention (DSA), a fine-g...",
+      "offPeakDiscount": {
+        "supported": false,
+        "policyScope": "not_in_current_official_table",
+        "discountPercent": 0,
+        "note": "Not listed on DeepSeek current 2026-11-29 first-party pricing table (only deepseek-flash / V4.1-Flash-1017 and deepseek-v4-pro carry active official off-peak pricing).",
+        "sourceUrl": "https://api-docs.deepseek.com/quick_start/pricing"
+      }
     },
     {
       "modelId": "glimpse",
@@ -5182,7 +5567,16 @@
         "throughputTokensPerSec": 145.0,
         "timeToFirstTokenSec": 0.25
       },
-      "notes": "Gemini 2.5 Flash is Google's state-of-the-art workhorse model, specifically designed for advanced reasoning, coding, mathematics, and scientific tasks. It includes built-in \"thinking\" capabilities,..."
+      "notes": "Gemini 2.5 Flash is Google's state-of-the-art workhorse model, specifically designed for advanced reasoning, coding, mathematics, and scientific tasks. It includes built-in \"thinking\" capabilities,...",
+      "status": "scheduled_auto_route",
+      "effectiveChangeDate": "2026-12-01",
+      "autoRouteTarget": "gemini-3.5-flash-lite",
+      "priceAfterChange": {
+        "inputPerM": 0.3,
+        "outputPerM": 2.5,
+        "cachedInputPerM": 0.03,
+        "note": "Deprecated; effective 2026-12-01 all API requests auto-route to gemini-3.5-flash-lite and bill at $0.30/$2.50 ($0.03 cached)."
+      }
     },
     {
       "modelId": "gemini-2.5-flash-image",
@@ -5288,7 +5682,16 @@
         "throughputTokensPerSec": 145.0,
         "timeToFirstTokenSec": 0.25
       },
-      "notes": "Gemini 2.5 Pro is Google’s state-of-the-art AI model designed for advanced reasoning, coding, mathematics, and scientific tasks. It employs “thinking” capabilities, enabling it to reason through re..."
+      "notes": "Gemini 2.5 Pro is Google’s state-of-the-art AI model designed for advanced reasoning, coding, mathematics, and scientific tasks. It employs “thinking” capabilities, enabling it to reason through re...",
+      "status": "scheduled_auto_route",
+      "effectiveChangeDate": "2026-12-01",
+      "autoRouteTarget": "gemini-3.8-flash",
+      "priceAfterChange": {
+        "inputPerM": 0.825,
+        "outputPerM": 4.125,
+        "cachedInputPerM": 0.0825,
+        "note": "Deprecated; effective 2026-12-01 all API requests auto-route to gemini-3.8-flash and bill at $0.825/$4.125 ($0.0825 cached)."
+      }
     },
     {
       "modelId": "gemini-2.5-pro-preview",
@@ -5631,7 +6034,7 @@
         "intelligenceIndex": null,
         "codingIndex": 1094,
         "agenticIndex": null,
-        "arenaElo": 1060,
+        "arenaElo": 1061,
         "evalSources": [
           "Artificial Analysis",
           "Design Arena"
@@ -5700,7 +6103,7 @@
       },
       "benchmarks": {
         "intelligenceIndex": null,
-        "codingIndex": 1170,
+        "codingIndex": 1169,
         "agenticIndex": null,
         "arenaElo": 1127,
         "evalSources": [
@@ -5805,9 +6208,9 @@
       },
       "benchmarks": {
         "intelligenceIndex": null,
-        "codingIndex": 1197,
+        "codingIndex": 1196,
         "agenticIndex": null,
-        "arenaElo": 1181,
+        "arenaElo": 1180,
         "evalSources": [
           "Design Arena"
         ]
@@ -5842,7 +6245,7 @@
         "intelligenceIndex": 30.7,
         "codingIndex": 1206,
         "agenticIndex": null,
-        "arenaElo": 1089,
+        "arenaElo": 1088,
         "evalSources": [
           "Artificial Analysis",
           "Design Arena"
@@ -6034,12 +6437,12 @@
       "modelName": "Google: Gemma 3 27B",
       "providerOrg": "Google",
       "inputPerM": 0.08,
-      "outputPerM": 0.45,
-      "cachedInputPerM": 0.04,
-      "cacheDiscountPercent": 50.0,
+      "outputPerM": 0.16,
+      "cachedInputPerM": 0.02,
+      "cacheDiscountPercent": 75.0,
       "batchDiscountPercent": 50.0,
       "contextWindow": 131072,
-      "maxOutputTokens": 117964,
+      "maxOutputTokens": 16384,
       "latencyTier": "reasoning-heavy",
       "officialDocUrl": "https://ai.google.dev/pricing",
       "affiliateTag": null,
@@ -6068,13 +6471,13 @@
       "modelId": "gemma-3-4b-it",
       "modelName": "Google: Gemma 3 4B",
       "providerOrg": "Google",
-      "inputPerM": 0.05,
-      "outputPerM": 0.1,
-      "cachedInputPerM": 0.0125,
-      "cacheDiscountPercent": 75.0,
+      "inputPerM": 0.04,
+      "outputPerM": 0.05,
+      "cachedInputPerM": 0.02,
+      "cacheDiscountPercent": 50.0,
       "batchDiscountPercent": 50.0,
       "contextWindow": 131072,
-      "maxOutputTokens": 16384,
+      "maxOutputTokens": 117964,
       "latencyTier": "reasoning-heavy",
       "officialDocUrl": "https://ai.google.dev/pricing",
       "affiliateTag": null,
@@ -6103,9 +6506,9 @@
       "modelId": "gemma-4-26b-a4b-it",
       "modelName": "Google: Gemma 4 26B A4B ",
       "providerOrg": "Google",
-      "inputPerM": 0.0765,
-      "outputPerM": 0.255,
-      "cachedInputPerM": 0.0425,
+      "inputPerM": 0.0675,
+      "outputPerM": 0.225,
+      "cachedInputPerM": 0.0375,
       "cacheDiscountPercent": 44.44,
       "batchDiscountPercent": 50.0,
       "contextWindow": 262144,
@@ -6520,18 +6923,18 @@
       "notes": "Ling 3.1 Flash is a hybrid reasoning mixture-of-experts model from inclusionAI, with 25B active parameters out of 560B total."
     },
     {
-      "modelId": "ling-3.2-flash:free",
-      "modelName": "inclusionAI: Ling 3.2 Flash (free)",
+      "modelId": "ling-3.2-flash",
+      "modelName": "inclusionAI: Ling 3.2 Flash",
       "providerOrg": "Inclusionai",
-      "inputPerM": 0.0,
-      "outputPerM": 0.0,
-      "cachedInputPerM": 0.0,
-      "cacheDiscountPercent": 0.0,
+      "inputPerM": 0.3,
+      "outputPerM": 0.9,
+      "cachedInputPerM": 0.06,
+      "cacheDiscountPercent": 80.0,
       "batchDiscountPercent": 0.0,
       "contextWindow": 1048576,
       "maxOutputTokens": 262144,
       "latencyTier": "reasoning-medium",
-      "officialDocUrl": "https://openrouter.ai/models/inclusionai/ling-3.2-flash:free",
+      "officialDocUrl": "https://openrouter.ai/models/inclusionai/ling-3.2-flash",
       "affiliateTag": null,
       "capabilities": {
         "reasoning": true,
@@ -7139,9 +7542,9 @@
       },
       "benchmarks": {
         "intelligenceIndex": 6.3,
-        "codingIndex": 1204,
+        "codingIndex": 1202,
         "agenticIndex": null,
-        "arenaElo": 1043,
+        "arenaElo": 1035,
         "evalSources": [
           "Artificial Analysis",
           "Design Arena"
@@ -7175,9 +7578,9 @@
       },
       "benchmarks": {
         "intelligenceIndex": null,
-        "codingIndex": 1175,
+        "codingIndex": 1174,
         "agenticIndex": null,
-        "arenaElo": 1130,
+        "arenaElo": 1131,
         "evalSources": [
           "Design Arena"
         ]
@@ -7282,7 +7685,7 @@
         "intelligenceIndex": 36.6,
         "codingIndex": 1276,
         "agenticIndex": null,
-        "arenaElo": 1282,
+        "arenaElo": 1280,
         "evalSources": [
           "Artificial Analysis",
           "Design Arena"
@@ -7353,7 +7756,7 @@
         "intelligenceIndex": 24.9,
         "codingIndex": 1346,
         "agenticIndex": null,
-        "arenaElo": 1217,
+        "arenaElo": 1216,
         "evalSources": [
           "Artificial Analysis",
           "Design Arena"
@@ -7389,7 +7792,7 @@
         "intelligenceIndex": 43.7,
         "codingIndex": 1445,
         "agenticIndex": null,
-        "arenaElo": 1121,
+        "arenaElo": 1113,
         "evalSources": [
           "Artificial Analysis",
           "Design Arena"
@@ -7470,7 +7873,13 @@
         "throughputTokensPerSec": 145.0,
         "timeToFirstTokenSec": 0.25
       },
-      "notes": "MiniMax-M2.5 is a SOTA large language model designed for real-world productivity. Trained in a diverse range of complex real-world digital working environments, M2.5 builds upon the coding expertis..."
+      "notes": "MiniMax-M2.5 is a SOTA large language model designed for real-world productivity. Trained in a diverse range of complex real-world digital working environments, M2.5 builds upon the coding expertis...",
+      "offPeakDiscount": {
+        "supported": false,
+        "policyScope": "none_official",
+        "discountPercent": 0,
+        "sourceUrl": "https://platform.minimax.io/docs/guides/pricing-paygo"
+      }
     },
     {
       "modelId": "minimax-m2.7",
@@ -7506,7 +7915,13 @@
         "throughputTokensPerSec": 145.0,
         "timeToFirstTokenSec": 0.25
       },
-      "notes": "MiniMax-M2.7 is a next-generation large language model designed for autonomous, real-world productivity and continuous improvement. Built to actively participate in its own evolution, M2.7 integrat..."
+      "notes": "MiniMax-M2.7 is a next-generation large language model designed for autonomous, real-world productivity and continuous improvement. Built to actively participate in its own evolution, M2.7 integrat...",
+      "offPeakDiscount": {
+        "supported": false,
+        "policyScope": "none_official",
+        "discountPercent": 0,
+        "sourceUrl": "https://platform.minimax.io/docs/guides/pricing-paygo"
+      }
     },
     {
       "modelId": "minimax-m3",
@@ -7542,7 +7957,13 @@
         "throughputTokensPerSec": 145.0,
         "timeToFirstTokenSec": 0.25
       },
-      "notes": "MiniMax-M3 is a multimodal foundation model from MiniMax. It supports text, image, and video inputs with text output, a 1M-token context window, and is suited for long-horizon agentic work, coding,..."
+      "notes": "MiniMax-M3 is a multimodal foundation model from MiniMax. It supports text, image, and video inputs with text output, a 1M-token context window, and is suited for long-horizon agentic work, coding,...",
+      "offPeakDiscount": {
+        "supported": false,
+        "policyScope": "none_official",
+        "discountPercent": 0,
+        "sourceUrl": "https://platform.minimax.io/docs/guides/pricing-paygo"
+      }
     },
     {
       "modelId": "minimax-m3.1-flash",
@@ -7577,7 +7998,14 @@
         "throughputTokensPerSec": 145.0,
         "timeToFirstTokenSec": 0.25
       },
-      "notes": "MiniMax-M3.1-Flash is a multimodal model from MiniMax for complex agentic, coding, and cybersecurity tasks. Pricing uses Peak/Off-Peak windows: Peak (01:00-15:00 UTC) is $0.15/$0.60 per 1M ($0.015 cached); Off-Peak (15:00-01:00 UTC) offers 50% off at $0.075/$0.30 per 1M ($0.0075 cached)."
+      "notes": "MiniMax-M3.1-Flash is a multimodal model from MiniMax for complex agentic, coding, and cybersecurity tasks. MiniMax official API charges a flat $0.15/$0.60 per 1M ($0.015 cached) 24/7 with no official off-peak window (OpenRouter 3rd-party route has a 15:00-01:00 UTC 50% override at $0.075/$0.30).",
+      "offPeakDiscount": {
+        "supported": false,
+        "policyScope": "none_official",
+        "discountPercent": 0,
+        "thirdPartyRouterNote": "OpenRouter 3rd-party route applies 50% off during 15:00-01:00 UTC ($0.075/$0.30, $0.0075 cached), but MiniMax official API charges flat $0.15/$0.60 (¥1.00/¥4.00) 24/7.",
+        "sourceUrl": "https://platform.minimax.io/docs/guides/pricing-paygo"
+      }
     },
     {
       "modelId": "codestral-2508",
@@ -8415,7 +8843,7 @@
         "intelligenceIndex": null,
         "codingIndex": 1104,
         "agenticIndex": null,
-        "arenaElo": 1104,
+        "arenaElo": 1107,
         "evalSources": [
           "Artificial Analysis",
           "Design Arena"
@@ -8485,9 +8913,9 @@
       },
       "benchmarks": {
         "intelligenceIndex": null,
-        "codingIndex": 1145,
+        "codingIndex": 1144,
         "agenticIndex": null,
-        "arenaElo": 1076,
+        "arenaElo": 1077,
         "evalSources": [
           "Artificial Analysis",
           "Design Arena"
@@ -8539,10 +8967,10 @@
       "modelId": "kimi-k3.1-pro",
       "modelName": "MoonshotAI: Kimi K3.1 Pro",
       "providerOrg": "Moonshot AI",
-      "inputPerM": 0.2403,
-      "outputPerM": 8.4023,
-      "cachedInputPerM": 0.2,
-      "cacheDiscountPercent": 16.77,
+      "inputPerM": 0.253,
+      "outputPerM": 8.8,
+      "cachedInputPerM": 0.18,
+      "cacheDiscountPercent": 28.85,
       "batchDiscountPercent": 0.0,
       "contextWindow": 1048576,
       "maxOutputTokens": 943718,
@@ -8557,7 +8985,7 @@
       },
       "benchmarks": {
         "intelligenceIndex": 46.6,
-        "codingIndex": 1295,
+        "codingIndex": 1294,
         "agenticIndex": null,
         "arenaElo": 1164,
         "evalSources": [
@@ -8786,12 +9214,12 @@
       "modelName": "NVIDIA: Nemotron 3 Ultra",
       "providerOrg": "NVIDIA",
       "inputPerM": 0.5,
-      "outputPerM": 2.2,
+      "outputPerM": 2.15,
       "cachedInputPerM": 0.1,
       "cacheDiscountPercent": 80.0,
       "batchDiscountPercent": 0.0,
       "contextWindow": 262144,
-      "maxOutputTokens": 16384,
+      "maxOutputTokens": 235929,
       "latencyTier": "reasoning-heavy",
       "officialDocUrl": "https://build.nvidia.com/",
       "affiliateTag": null,
@@ -8805,7 +9233,7 @@
         "intelligenceIndex": 11.8,
         "codingIndex": 1184,
         "agenticIndex": null,
-        "arenaElo": 1094,
+        "arenaElo": 1093,
         "evalSources": [
           "Artificial Analysis",
           "Design Arena"
@@ -8841,7 +9269,7 @@
         "intelligenceIndex": 11.8,
         "codingIndex": 1184,
         "agenticIndex": null,
-        "arenaElo": 1094,
+        "arenaElo": 1093,
         "evalSources": [
           "Artificial Analysis",
           "Design Arena"
@@ -8963,12 +9391,12 @@
       "modelName": "NVIDIA: Nemotron 3.5 Super VL",
       "providerOrg": "NVIDIA",
       "inputPerM": 0.15,
-      "outputPerM": 0.47,
+      "outputPerM": 0.45,
       "cachedInputPerM": 0.02,
       "cacheDiscountPercent": 86.67,
       "batchDiscountPercent": 0.0,
       "contextWindow": 1048576,
-      "maxOutputTokens": 943718,
+      "maxOutputTokens": 131072,
       "latencyTier": "standard",
       "officialDocUrl": "https://build.nvidia.com/",
       "affiliateTag": null,
@@ -8980,9 +9408,9 @@
       },
       "benchmarks": {
         "intelligenceIndex": 13.6,
-        "codingIndex": 1190,
+        "codingIndex": 1189,
         "agenticIndex": null,
-        "arenaElo": 1094,
+        "arenaElo": 1091,
         "evalSources": [
           "Artificial Analysis",
           "Design Arena"
@@ -9016,9 +9444,9 @@
       },
       "benchmarks": {
         "intelligenceIndex": 13.6,
-        "codingIndex": 1190,
+        "codingIndex": 1189,
         "agenticIndex": null,
-        "arenaElo": 1094,
+        "arenaElo": 1091,
         "evalSources": [
           "Artificial Analysis",
           "Design Arena"
@@ -9297,7 +9725,7 @@
       },
       "benchmarks": {
         "intelligenceIndex": null,
-        "codingIndex": 1066,
+        "codingIndex": 1067,
         "agenticIndex": null,
         "arenaElo": 814,
         "evalSources": [
@@ -9332,7 +9760,7 @@
       },
       "benchmarks": {
         "intelligenceIndex": null,
-        "codingIndex": 1034,
+        "codingIndex": 1035,
         "agenticIndex": null,
         "arenaElo": 801,
         "evalSources": [
@@ -10512,13 +10940,13 @@
       "modelId": "gpt-oss-20b",
       "modelName": "OpenAI: gpt-oss-20b",
       "providerOrg": "OpenAI",
-      "inputPerM": 0.03,
-      "outputPerM": 0.13,
-      "cachedInputPerM": 0.03,
-      "cacheDiscountPercent": 0.0,
-      "batchDiscountPercent": 20.0,
+      "inputPerM": 0.075,
+      "outputPerM": 0.3,
+      "cachedInputPerM": 0.0375,
+      "cacheDiscountPercent": 50.0,
+      "batchDiscountPercent": 68.0,
       "contextWindow": 131072,
-      "maxOutputTokens": 117964,
+      "maxOutputTokens": 65536,
       "latencyTier": "standard",
       "officialDocUrl": "https://openai.com/api/pricing/",
       "affiliateTag": null,
@@ -11164,7 +11592,7 @@
         "intelligenceIndex": 17.7,
         "codingIndex": 1272,
         "agenticIndex": null,
-        "arenaElo": 1108,
+        "arenaElo": 1097,
         "evalSources": [
           "Artificial Analysis",
           "Design Arena"
@@ -11840,7 +12268,14 @@
         "throughputTokensPerSec": 85.0,
         "timeToFirstTokenSec": 0.45
       },
-      "notes": "Hy3 is a 295B-parameter Mixture-of-Experts model from Tencent (21B active, 192 experts with top-8 routing) built for reasoning, agentic workflows, and real-world production use. It supports a confi..."
+      "notes": "Hy3 is a 295B-parameter Mixture-of-Experts model from Tencent (21B active, 192 experts with top-8 routing) built for reasoning, agentic workflows, and real-world production use. It supports a confi...",
+      "offPeakDiscount": {
+        "supported": false,
+        "policyScope": "none_official",
+        "discountPercent": 0,
+        "thirdPartyRouterNote": "OpenRouter 3rd-party route applies 16:00-00:00 UTC discount (37.5% off to $0.0825/$0.33); Tencent Cloud official Hy3/Hy4 API bills flat 24/7.",
+        "sourceUrl": "https://cloud.tencent.com/document/product/1729"
+      }
     },
     {
       "modelId": "hy4",
@@ -11866,7 +12301,7 @@
         "intelligenceIndex": 34.6,
         "codingIndex": 1308,
         "agenticIndex": null,
-        "arenaElo": 1243,
+        "arenaElo": 1244,
         "evalSources": [
           "Artificial Analysis",
           "Design Arena"
@@ -11900,9 +12335,9 @@
       },
       "benchmarks": {
         "intelligenceIndex": null,
-        "codingIndex": 1279,
+        "codingIndex": 1277,
         "agenticIndex": null,
-        "arenaElo": 1206,
+        "arenaElo": 1203,
         "evalSources": [
           "Design Arena"
         ]
@@ -11946,7 +12381,14 @@
         "throughputTokensPerSec": 85.0,
         "timeToFirstTokenSec": 0.45
       },
-      "notes": "Tencent: Hy4 preview is a mixture-of-experts model from Tencent, with 49B active parameters out of 770B total. It is designed for coding agents, complex tool-use workflows, and productivity tasks t..."
+      "notes": "Tencent: Hy4 preview is a mixture-of-experts model from Tencent, with 49B active parameters out of 770B total. It is designed for coding agents, complex tool-use workflows, and productivity tasks t...",
+      "offPeakDiscount": {
+        "supported": false,
+        "policyScope": "none_official",
+        "discountPercent": 0,
+        "thirdPartyRouterNote": "OpenRouter 3rd-party route applies 16:00-00:00 UTC discount (10% off to $0.7506/$2.2509); Tencent Cloud official Hy3/Hy4 API bills flat 24/7.",
+        "sourceUrl": "https://cloud.tencent.com/document/product/1729"
+      }
     },
     {
       "modelId": "cydonia-24b-v4.1",
@@ -12093,9 +12535,9 @@
       "modelId": "inkling-2-mini",
       "modelName": "Thinking Machines: Inkling 2 Mini",
       "providerOrg": "Thinkingmachines",
-      "inputPerM": 0.075,
-      "outputPerM": 0.3,
-      "cachedInputPerM": 0.015,
+      "inputPerM": 0.06,
+      "outputPerM": 0.24,
+      "cachedInputPerM": 0.012,
       "cacheDiscountPercent": 80.0,
       "batchDiscountPercent": 0.0,
       "contextWindow": 1048576,
@@ -12128,10 +12570,10 @@
       "modelId": "inkling-2-small",
       "modelName": "Thinking Machines: Inkling 2 Small",
       "providerOrg": "Thinkingmachines",
-      "inputPerM": 0.3,
-      "outputPerM": 1.0,
+      "inputPerM": 0.15,
+      "outputPerM": 0.5,
       "cachedInputPerM": 0.03,
-      "cacheDiscountPercent": 90.0,
+      "cacheDiscountPercent": 80.0,
       "batchDiscountPercent": 0.0,
       "contextWindow": 1048576,
       "maxOutputTokens": 943718,
@@ -12391,9 +12833,9 @@
       },
       "benchmarks": {
         "intelligenceIndex": 29.9,
-        "codingIndex": 1261,
+        "codingIndex": 1260,
         "agenticIndex": null,
-        "arenaElo": 1261,
+        "arenaElo": 1260,
         "evalSources": [
           "Artificial Analysis",
           "Design Arena"
@@ -12571,7 +13013,7 @@
         "intelligenceIndex": null,
         "codingIndex": 1207,
         "agenticIndex": null,
-        "arenaElo": 1072,
+        "arenaElo": 1074,
         "evalSources": [
           "Artificial Analysis",
           "Design Arena"
@@ -12642,7 +13084,7 @@
         "intelligenceIndex": null,
         "codingIndex": 1258,
         "agenticIndex": null,
-        "arenaElo": 1098,
+        "arenaElo": 1101,
         "evalSources": [
           "Artificial Analysis",
           "Design Arena"
@@ -12712,9 +13154,9 @@
       },
       "benchmarks": {
         "intelligenceIndex": null,
-        "codingIndex": 1287,
+        "codingIndex": 1288,
         "agenticIndex": null,
-        "arenaElo": 1134,
+        "arenaElo": 1137,
         "evalSources": [
           "Artificial Analysis",
           "Design Arena"
@@ -12801,11 +13243,11 @@
       "modelId": "glm-5.2",
       "modelName": "Z.ai: GLM 5.2",
       "providerOrg": "Zhipu AI",
-      "inputPerM": 0.62,
-      "outputPerM": 2.42,
-      "cachedInputPerM": 0.14,
-      "cacheDiscountPercent": 77.42,
-      "batchDiscountPercent": 48.06,
+      "inputPerM": 0.007,
+      "outputPerM": 6.8,
+      "cachedInputPerM": 0.006,
+      "cacheDiscountPercent": 14.29,
+      "batchDiscountPercent": 0.0,
       "contextWindow": 1048576,
       "maxOutputTokens": 943718,
       "latencyTier": "reasoning-heavy",
@@ -12831,7 +13273,17 @@
         "throughputTokensPerSec": 85.0,
         "timeToFirstTokenSec": 0.45
       },
-      "notes": "GLM 5.2 is a large-scale reasoning model from Z.ai. It supports text input and output with a 1M-token context window, and is suited for long-horizon agent workflows, project-level software engineer..."
+      "notes": "GLM 5.2 is a large-scale reasoning model from Z.ai. It supports text input and output with a 1M-token context window, and is suited for long-horizon agent workflows, project-level software engineer...",
+      "pricingWarnings": [
+        {
+          "code": "EXTREME_OUTPUT_SKEW",
+          "severity": "warning",
+          "outputToInputRatio": 971.43,
+          "label": "High Output Weight Warning (971x Output/Input)",
+          "labelZh": "输出权重警告（输出/输入剪刀差 971x）",
+          "detail": "OpenRouter Wafer endpoint input is $0.007/1M while output is $6.80/1M (~971x ratio). Avoid judging total cost by input price alone."
+        }
+      ]
     },
     {
       "modelId": "glm-5.3",
@@ -12855,7 +13307,7 @@
       },
       "benchmarks": {
         "intelligenceIndex": 31.6,
-        "codingIndex": 1334,
+        "codingIndex": 1335,
         "agenticIndex": null,
         "arenaElo": 1277,
         "evalSources": [

@@ -54,7 +54,24 @@ function PlanCard({ product, plan, locale }: { product: SubscriptionProduct; pla
   ];
   return (
     <article className="space-y-3 rounded-xl border border-zinc-200/90 bg-white/90 p-4 dark:border-zinc-800/80 dark:bg-zinc-900/60 shadow-sm dark:shadow-none">
-      <h3 className="font-semibold text-zinc-900 dark:text-zinc-100">{plan.name ?? t.missing}</h3>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h3 className="font-semibold text-zinc-900 dark:text-zinc-100">{plan.name ?? t.missing}</h3>
+        {plan.promo?.signupDeadline && (
+          <span className="inline-flex items-center rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-mono font-medium text-emerald-700 dark:text-emerald-300 tabular-nums">
+            {locale === 'zh-CN' ? `截止 ${plan.promo.signupDeadline}` : `Cutoff ${plan.promo.signupDeadline}`}
+          </span>
+        )}
+      </div>
+      {(plan.promo?.benefit || plan.promo?.summary) && (
+        <p className="rounded-lg border border-emerald-500/20 bg-emerald-500/[0.06] px-3 py-2 text-xs text-emerald-800 dark:text-emerald-200">
+          {plan.promo.benefit || plan.promo.summary}
+          {plan.promo.benefitEndsAt ? (
+            <span className="ml-1.5 font-mono text-[11px] opacity-85">
+              ({locale === 'zh-CN' ? `权益至 ${plan.promo.benefitEndsAt}` : `through ${plan.promo.benefitEndsAt}`})
+            </span>
+          ) : null}
+        </p>
+      )}
       <dl className="grid grid-cols-2 gap-3 text-sm">
         {fields.map(([label, value]) => <div key={label}>
           <dt className="text-xs text-zinc-600 dark:text-zinc-400">{label}</dt><dd className="font-medium tabular-nums">{value}</dd>

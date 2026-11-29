@@ -34,6 +34,8 @@ export function encodeScenario({ params, providers, baseline, strategy, advanced
     advanced: advanced ? '1' : '0',
   });
   if (params.cacheLifetimeMultiplier !== undefined) query.set('reuse', String(params.cacheLifetimeMultiplier));
+  if (params.pricingWindow === 'off_peak') query.set('window', 'offpeak');
+  else if (params.pricingWindow === 'peak') query.set('window', 'peak');
   return query.toString();
 }
 
@@ -51,6 +53,13 @@ export function decodeScenario(query: URLSearchParams): Scenario {
     return value && /^[a-zA-Z0-9._:-]{1,128}$/.test(value) ? value : fallback;
   }
   const providers = (query.get('providers') ?? '').split(',').filter(provider => SCENARIO_PROVIDERS.includes(provider));
+  const rawWindow = query.get('window');
+  const pricingWindow =
+    rawWindow === 'offpeak' || rawWindow === 'off_peak'
+      ? ('off_peak' as const)
+      : rawWindow === 'peak'
+        ? ('peak' as const)
+        : undefined;
   return {
     params: {
       monthlyRequests: number('reqs', params.monthlyRequests, 1, 2_000_000),
@@ -60,6 +69,7 @@ export function decodeScenario(query: URLSearchParams): Scenario {
       batchRate: number('batch', params.batchRate * 100, 0, 100, false) / 100,
       enableLongContext: query.get('long') === '1',
       ...(query.has('reuse') ? { cacheLifetimeMultiplier: number('reuse', 5, 1, 100) } : {}),
+      ...(pricingWindow ? { pricingWindow } : {}),
     },
     providers: providers.length && !providers.includes('All') ? Array.from(new Set(providers)) : ['All'],
     baseline: token('model', baseline),

@@ -25,6 +25,7 @@ const LOCALE_LABELS: Record<string, { pill: string; name: string }> = {
 
 export default function AdminBreakdownGrid({ breakdowns }: AdminBreakdownGridProps) {
   const [refTab, setRefTab] = useState<'all' | 'utm'>('all');
+  const [selectedCampaign, setSelectedCampaign] = useState<string>('all');
 
   const tier1Pct = useMemo(() => {
     return breakdowns.countries
@@ -37,12 +38,24 @@ export default function AdminBreakdownGrid({ breakdowns }: AdminBreakdownGridPro
     [breakdowns.countries]
   );
 
-  const filteredReferrers = useMemo(() => {
-    if (refTab === 'utm') {
-      return breakdowns.referrers.filter((r) => Boolean(r.utmSource));
+  const availableCampaigns = useMemo(() => {
+    const set = new Set<string>();
+    for (const r of breakdowns.referrers) {
+      if (r.utmCampaign) set.add(r.utmCampaign);
     }
-    return breakdowns.referrers;
-  }, [breakdowns.referrers, refTab]);
+    return Array.from(set);
+  }, [breakdowns.referrers]);
+
+  const filteredReferrers = useMemo(() => {
+    let list = breakdowns.referrers;
+    if (refTab === 'utm') {
+      list = list.filter((r) => Boolean(r.utmSource || r.utmCampaign || r.utmContent));
+    }
+    if (selectedCampaign !== 'all') {
+      list = list.filter((r) => r.utmCampaign === selectedCampaign);
+    }
+    return list;
+  }, [breakdowns.referrers, refTab, selectedCampaign]);
 
   const maxRefCount = useMemo(
     () => Math.max(1, ...filteredReferrers.map((r) => r.count)),
@@ -155,7 +168,10 @@ export default function AdminBreakdownGrid({ breakdowns }: AdminBreakdownGridPro
           <div className="inline-flex p-0.5 rounded-lg bg-zinc-100 dark:bg-zinc-950/70 border border-zinc-200/80 dark:border-zinc-800">
             <button
               type="button"
-              onClick={() => setRefTab('all')}
+              onClick={() => {
+                setRefTab('all');
+                setSelectedCampaign('all');
+              }}
               className={`min-h-[30px] px-2.5 rounded-md text-[11px] font-medium transition-colors ${
                 refTab === 'all'
                   ? 'bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 shadow-sm'
@@ -178,6 +194,36 @@ export default function AdminBreakdownGrid({ breakdowns }: AdminBreakdownGridPro
           </div>
         </div>
 
+        {availableCampaigns.length > 0 && (
+          <div className="flex flex-wrap items-center gap-1.5 text-[10px] font-mono">
+            <button
+              type="button"
+              onClick={() => setSelectedCampaign('all')}
+              className={`rounded-md px-2 py-0.5 border transition-colors ${
+                selectedCampaign === 'all'
+                  ? 'border-cyan-500/40 bg-cyan-500/10 text-cyan-800 dark:text-cyan-200'
+                  : 'border-zinc-200/80 dark:border-zinc-800 text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200'
+              }`}
+            >
+              campaign:all
+            </button>
+            {availableCampaigns.map((camp) => (
+              <button
+                key={camp}
+                type="button"
+                onClick={() => setSelectedCampaign((prev) => (prev === camp ? 'all' : camp))}
+                className={`rounded-md px-2 py-0.5 border transition-colors ${
+                  selectedCampaign === camp
+                    ? 'border-cyan-500/40 bg-cyan-500/10 text-cyan-800 dark:text-cyan-200'
+                    : 'border-zinc-200/80 dark:border-zinc-800 text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200'
+                }`}
+              >
+                camp:{camp}
+              </button>
+            ))}
+          </div>
+        )}
+
         {filteredReferrers.length === 0 ? (
           <p className="py-10 text-center text-xs text-zinc-400">
             {refTab === 'utm' ? '暂无带 UTM 标记的访问记录' : '暂无来源渠道数据'}
@@ -188,20 +234,30 @@ export default function AdminBreakdownGrid({ breakdowns }: AdminBreakdownGridPro
               const barPct = Math.max(2, (r.count / maxRefCount) * 100);
               return (
                 <div
-                  key={`${r.source}-${r.utmSource ?? ''}-${idx}`}
+                  key={`${r.source}-${r.utmSource ?? ''}-${r.utmCampaign ?? ''}-${r.utmContent ?? ''}-${idx}`}
                   className="relative min-h-[34px] overflow-hidden rounded-lg px-2.5 py-1.5 flex items-center justify-between gap-3 text-xs"
                 >
                   <div
                     className="absolute inset-y-0 left-0 rounded-lg bg-cyan-500/10 dark:bg-cyan-500/15 transition-all duration-300"
                     style={{ width: `${barPct}%` }}
                   />
-                  <div className="relative flex items-center gap-2 min-w-0">
+                  <div className="relative flex flex-wrap items-center gap-1.5 min-w-0">
                     <span className="font-mono text-zinc-800 dark:text-zinc-200 truncate">
                       {r.source}
                     </span>
                     {r.utmSource && (
                       <span className="shrink-0 rounded px-1.5 py-0.5 text-[10px] font-mono bg-zinc-200/80 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">
                         utm:{r.utmSource}
+                      </span>
+                    )}
+                    {r.utmCampaign && (
+                      <span className="shrink-0 rounded px-1.5 py-0.5 text-[10px] font-mono bg-indigo-500/10 border border-indigo-500/20 text-indigo-700 dark:text-indigo-300">
+                        camp:{r.utmCampaign}
+                      </span>
+                    )}
+                    {r.utmContent && (
+                      <span className="shrink-0 rounded px-1.5 py-0.5 text-[10px] font-mono bg-cyan-500/10 border border-cyan-500/20 text-cyan-700 dark:text-cyan-300">
+                        content:{r.utmContent}
                       </span>
                     )}
                   </div>

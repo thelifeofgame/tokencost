@@ -863,6 +863,7 @@ export default function ModelsClient() {
               <div className="pt-3 border-t border-zinc-200/80 dark:border-zinc-800/80 flex items-center justify-between text-xs">
                 <Link
                   href={getLocalizedPath(`/models/${m.modelId}/`)}
+                  prefetch={false}
                   className="font-medium text-indigo-600 dark:text-indigo-400 hover:text-indigo-500 dark:hover:text-indigo-300 flex items-center gap-1"
                 >
                   <span>{t.simulator.leaderboard.viewDetails}</span>
@@ -872,6 +873,7 @@ export default function ModelsClient() {
                 <div className="flex items-center gap-2">
                   <Link
                     href={getLocalizedPath(`/calculator/${m.modelId}/`)}
+                    prefetch={false}
                     className="px-2 py-1 text-[11px] font-medium text-zinc-700 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-zinc-100 bg-zinc-100 dark:bg-zinc-800/80 hover:bg-zinc-200/80 dark:hover:bg-zinc-800 rounded-md transition-colors"
                   >
                     {t.nav.calculators}

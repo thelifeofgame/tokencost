@@ -273,6 +273,7 @@ export default function HarnessDetailClient({
 
               <Link
                 href={getLocalizedPath(`/calculator/${primaryModelId}/?reqs=500&in=25000&out=1500&cache=80`)}
+                prefetch={false}
                 className="min-h-[40px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white shadow-sm transition-colors"
               >
                 <Calculator className="h-3.5 w-3.5" />
@@ -489,6 +490,7 @@ export default function HarnessDetailClient({
                     <td className="py-3.5 px-3 sticky left-0 bg-white/95 dark:bg-zinc-900/95 backdrop-blur-sm z-10 min-w-[160px]">
                       <Link
                         href={getLocalizedPath(`/models/${row.modelId}/`)}
+                        prefetch={false}
                         className="font-semibold text-zinc-900 dark:text-zinc-100 hover:text-indigo-600 dark:hover:text-indigo-300 transition-colors block"
                       >
                         {fullModel?.modelName || rec?.modelName || row.modelId}
@@ -539,6 +541,7 @@ export default function HarnessDetailClient({
                       {est ? (
                         <Link
                           href={getLocalizedPath(`/calculator/${row.modelId}/`)}
+                          prefetch={false}
                           className="font-bold text-emerald-700 dark:text-emerald-400 hover:text-emerald-600 dark:hover:text-emerald-300 transition-colors"
                         >
                           ${est.totalCost.toFixed(3)}

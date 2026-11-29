@@ -71,6 +71,7 @@ export default function CalculatorClient() {
           <Link
             key={model.modelId}
             href={getLocalizedPath(`/calculator/${model.modelId}`)}
+            prefetch={false}
             className="group rounded-2xl border border-zinc-200/90 dark:border-zinc-800/80 bg-white/90 dark:bg-zinc-900/50 p-5 hover:border-indigo-300 dark:hover:border-zinc-700/80 hover:bg-white dark:hover:bg-zinc-900/80 transition-all flex flex-col justify-between shadow-sm hover:shadow-md dark:shadow-lg"
           >
             <div>

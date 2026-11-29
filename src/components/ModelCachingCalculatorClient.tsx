@@ -768,6 +768,7 @@ export default function ModelCachingCalculatorClient({
 
             <Link
               href={secondaryCompareHref}
+              prefetch={false}
               onClick={() =>
                 trackEvent('calculator_savings_cta', {
                   model_id: model.modelId,

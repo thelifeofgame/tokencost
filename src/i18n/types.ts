@@ -222,6 +222,16 @@ export interface TranslationDictionary {
     topThreeBadge: string;
     modeSimple: string;
     modeAdvanced: string;
+    windowTitle: string;
+    peakTitle: string;
+    offPeakTitle: string;
+    offPeakBadgeActive: string;
+    offPeakBadgeNa: string;
+    offPeakReadoutActive: string;
+    offPeakReadoutNa: string;
+    offPeakNoteSupported: string;
+    offPeakNoteUnsupported: string;
+    offPeakNoteIdle: string;
   };
   alerts: {
     title: string;
@@ -326,11 +336,13 @@ export interface TranslationDictionary {
     seoTitle: string;
     seoDesc: string;
     homeBannerBadge: string;
+    homeBannerVerifiedBadge: string;
     homeBannerText: string;
     homeBannerCta: string;
     radarLinkLabel: string;
     drawerBfBadge: string;
     heroBadge: string;
+    heroActiveTotalBadge: string;
     countdownPreBf: string;
     countdownBfDay: string;
     countdownCyberWeekend: string;
@@ -614,5 +626,17 @@ export interface TranslationDictionary {
     copyright: string;
     craftedWith: string;
     noFluff: string;
+    guideRealtimeVoice: string;
+    guideCheapestApis: string;
+    guidePromptCaching: string;
+    guideBatchDiscount: string;
+    domesticCnySuffix: string;
+    vsConnector: string;
+    popularComparisonLabels: {
+      gemini4NeonVsGpt62Sol: string;
+      gpt62AstraVsClaudeSonnet55: string;
+      gemini4CarbonVsClaudeSonnet55: string;
+      deepseekR1VsO3Mini: string;
+    };
   };
 }

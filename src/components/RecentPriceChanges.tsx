@@ -53,6 +53,7 @@ export default function RecentPriceChanges({ className = 'lg:col-span-7' }: { cl
                   <Link
                     className="font-semibold text-zinc-900 dark:text-zinc-100 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors truncate"
                     href={getLocalizedPath(`/models/${change.modelId}/`)}
+                    prefetch={false}
                   >
                     {change.modelName}
                   </Link>
