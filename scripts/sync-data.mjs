@@ -13,7 +13,8 @@ const FILES_TO_SYNC = [
   'trending_comparisons.json',
   'harness_tools.json',
   'official_deals.json',
-  'compare_index_allowlist.json',
+  // SEO index allowlists are curated in src/data/model_index_allowlist.json &
+  // src/data/compare_index_allowlist.json (P0-3) and must not be overwritten by external sync.
   'compare_verdicts.json',
   'domestic_models.json',
   'ai_subscriptions.json',

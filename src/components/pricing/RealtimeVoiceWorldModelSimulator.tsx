@@ -498,7 +498,7 @@ export default function RealtimeVoiceWorldModelSimulator({
           </Link>
 
           <Link
-            href={getLocalizedPath('/compare/gpt-6.2-astra-vs-claude-opus-5.5/')}
+            href={getLocalizedPath('/compare/claude-opus-5.5-vs-gpt-6.2-astra/')}
             prefetch={false}
             className="group rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white/80 dark:bg-zinc-900/60 p-4 hover:border-indigo-500/50 transition-all flex flex-col justify-between gap-2"
           >

@@ -7,6 +7,7 @@ import marketRadarData from '@/data/market_radar.json';
 import marketRadarEventsData from '@/data/market_radar_events.json';
 import { useI18n } from '@/i18n/I18nProvider';
 import { trackEvent } from '@/lib/analytics';
+import { canonicalCompareSlug } from '@/lib/models-data';
 
 interface MarketRadarItem {
   id: string;
@@ -77,6 +78,15 @@ const HIGHLIGHT_ACCENT_BORDER: Record<BadgeColor, string> = {
   indigo: 'border-l-2 border-l-indigo-500',
 };
 
+function normalizeRadarHref(href: string): string {
+  if (href.startsWith('/compare/') && !href.startsWith('/compare/view/')) {
+    const slug = href.replace(/^\/compare\/|\/+$/g, '');
+    const canonical = canonicalCompareSlug(slug);
+    return canonical ? `/compare/${canonical}/` : '/compare/';
+  }
+  return href;
+}
+
 function getPrimaryAndSecondaryCta(ev: MarketRadarEvent): {
   primaryHref: string;
   primaryLabel: string;
@@ -85,9 +95,9 @@ function getPrimaryAndSecondaryCta(ev: MarketRadarEvent): {
 } {
   if (ev.id === 'radar-2026-009') {
     return {
-      primaryHref: ev.topicLink || '/pricing/realtime-voice-world-model-api-costs/',
+      primaryHref: normalizeRadarHref(ev.topicLink || '/pricing/realtime-voice-world-model-api-costs/'),
       primaryLabel: 'Cost Breakdown',
-      secondaryHref: ev.ctaLink,
+      secondaryHref: normalizeRadarHref(ev.ctaLink),
       secondaryLabel: 'Compare',
     };
   }
@@ -95,20 +105,20 @@ function getPrimaryAndSecondaryCta(ev: MarketRadarEvent): {
     return {
       primaryHref: ev.topicLink || '/pricing/realtime-voice-world-model-api-costs/',
       primaryLabel: 'Voice Calculator',
-      secondaryHref: ev.ctaLink,
+      secondaryHref: normalizeRadarHref(ev.ctaLink),
       secondaryLabel: 'Compare',
     };
   }
   if (ev.topicLink) {
     return {
-      primaryHref: ev.topicLink,
+      primaryHref: normalizeRadarHref(ev.topicLink),
       primaryLabel: 'Deep Dive',
-      secondaryHref: ev.ctaLink,
+      secondaryHref: normalizeRadarHref(ev.ctaLink),
       secondaryLabel: ev.ctaText,
     };
   }
   return {
-    primaryHref: ev.ctaLink,
+    primaryHref: normalizeRadarHref(ev.ctaLink),
     primaryLabel: ev.ctaText,
   };
 }
@@ -274,7 +284,7 @@ export default function MarketPulseRadar() {
               <ArrowRight className="h-3 w-3" />
             </Link>
             <Link
-              href={getLocalizedPath(carbonAlertEvent.ctaLink || '/compare/gemini-4-carbon-vs-claude-sonnet-5.5/')}
+              href={getLocalizedPath(normalizeRadarHref(carbonAlertEvent.ctaLink || '/compare/claude-sonnet-5.5-vs-gemini-4-carbon/'))}
               prefetch={false}
               onClick={() =>
                 trackEvent('radar_featured_click', {

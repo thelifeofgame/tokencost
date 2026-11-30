@@ -3,8 +3,8 @@
   "title": "Daily Trending LLM API Model Comparisons (2026)",
   "description": "Daily automated algorithmic selection of top head-to-head model matchups across 2026 frontier flagship, reasoning ROI, ultra-low cost scaling, Groq throughput, and prompt caching economics.",
   "version": "1.0.0",
-  "lastUpdated": "2026-11-29T10:21:37.905400+08:00",
-  "date": "2026-11-29",
+  "lastUpdated": "2026-11-30T09:02:24.754839+08:00",
+  "date": "2026-11-30",
   "totalComparisons": 18,
   "sources": [
     "Artificial Analysis Benchmarks & Trending (https://artificialanalysis.ai/models)",
@@ -75,8 +75,8 @@
         "throughputTps": 145.0,
         "ttftSec": 0.25,
         "intelligenceIndex": 61.5,
-        "codingIndex": 1299,
-        "arenaElo": 1384,
+        "codingIndex": 1298,
+        "arenaElo": 1392,
         "officialDocUrl": "https://ai.google.dev/pricing"
       },
       "modelB": {
@@ -138,7 +138,7 @@
       "targetKeyword": "gemini 4 neon vs claude sonnet 5.5 coding cost",
       "title": "Google Gemini 4 Neon vs Anthropic Claude Sonnet 5.5: Coding Agent Cost & Speed",
       "headline": "Gemini 4 Neon vs Claude Sonnet 5.5: 145 t/s 极速智能 vs 编程生态霸主",
-      "editorialFocus": "2026 Coding Agent 首选双雄！Gemini 4 Neon ($3.00/$15.00, AA 61.4, 145 t/s) 对阵 Claude Sonnet 5.5 ($2.00/$10.00, AA 54.5, Coding 1292, ELO 1259)。双方均提供 1M 原生上下文与 95% 缓存读取折扣（折后 $0.15 vs $0.10/M）。",
+      "editorialFocus": "2026 Coding Agent 首选双雄！Gemini 4 Neon ($3.00/$15.00, AA 61.4, 145 t/s) 对阵 Claude Sonnet 5.5 ($2.00/$10.00, AA 54.5, Coding 1291, ELO 1261)。双方均提供 1M 原生上下文与 95% 缓存读取折扣（折后 $0.15 vs $0.10/M）。",
       "modelA": {
         "modelId": "gemini-4-neon",
         "modelName": "Google: Gemini 4 Neon",
@@ -153,8 +153,8 @@
         "throughputTps": 145.0,
         "ttftSec": 0.25,
         "intelligenceIndex": 61.5,
-        "codingIndex": 1299,
-        "arenaElo": 1384,
+        "codingIndex": 1298,
+        "arenaElo": 1392,
         "officialDocUrl": "https://ai.google.dev/pricing"
       },
       "modelB": {
@@ -171,8 +171,8 @@
         "throughputTps": 85.0,
         "ttftSec": 0.45,
         "intelligenceIndex": 54.7,
-        "codingIndex": 1292,
-        "arenaElo": 1259,
+        "codingIndex": 1291,
+        "arenaElo": 1261,
         "officialDocUrl": "https://www.anthropic.com/pricing"
       },
       "metricsDelta": {
@@ -188,13 +188,13 @@
         "higherIntelligenceModel": "gemini-4-neon",
         "intelligenceDelta": 6.8,
         "codingDelta": 7,
-        "eloDelta": 125
+        "eloDelta": 131
       },
       "highlights": [
         "费率优势：Anthropic: Claude Sonnet 5.5 综合节省 33.3%（输入 $2.000 vs $3.000 / 1M），适合大规模长期调用流水线。",
         "Prompt Caching 经济学：Google: Gemini 4 Neon 缓存折扣 95.0%（折后 $0.150/1M）vs Anthropic: Claude Sonnet 5.5 缓存折扣 95.0%（折后 $0.100/1M）（缓存单价跨模型直降 33.3%），极大释放高频 Agent 与多轮对话红利。",
         "吞吐与延迟天花板：Google: Gemini 4 Neon 具备 1.71x 极速输出（145 t/s vs 85 t/s），首字时延仅 0.25s，彻底消灭生成卡顿。",
-        "Chatbot Arena 竞技场：Google: Gemini 4 Neon ELO 评分达 1384 分（领先 +125 分），人类对齐盲测与指令遵循表现更为拔尖。",
+        "Chatbot Arena 竞技场：Google: Gemini 4 Neon ELO 评分达 1392 分（领先 +131 分），人类对齐盲测与指令遵循表现更为拔尖。",
         "上下文架构容量：Google: Gemini 4 Neon 提供高达 1,048,576 Tokens 上下文（比 Anthropic: Claude Sonnet 5.5 多 1 倍），海量文档与代码库检索免分块。"
       ],
       "rank": 2
@@ -209,14 +209,14 @@
       "badge": "Peak Intelligence",
       "tags": [
         "AA 62.1 Peak",
-        "ELO 1402 King",
+        "ELO 1403 King",
         "50% Cost Delta"
       ],
       "heatScore": 101.0,
       "targetKeyword": "gpt 6.2 astra vs claude opus 5.5 pricing comparison",
       "title": "OpenAI GPT-6.2 Astra vs Anthropic Claude Opus 5.5: Peak Frontier Cost & ROI",
-      "headline": "GPT-6.2 Astra vs Claude Opus 5.5: AA 62.1 算力巅峰对决 ELO 1402 编程王者",
-      "editorialFocus": "2026 最强旗舰终极碰撞！OpenAI GPT-6.2 Astra ($8.00/$40.00, AA 智能指数 62.1 登顶) 对决 Anthropic Claude Opus 5.5 ($4.00/$20.00, AA 59.1, ELO 1402)——Opus 5.5 价格仅为 Astra 的一半且支持 95% 缓存 ($0.20/M)。",
+      "headline": "GPT-6.2 Astra vs Claude Opus 5.5: AA 62.1 算力巅峰对决 ELO 1403 编程王者",
+      "editorialFocus": "2026 最强旗舰终极碰撞！OpenAI GPT-6.2 Astra ($8.00/$40.00, AA 智能指数 62.1 登顶) 对决 Anthropic Claude Opus 5.5 ($4.00/$20.00, AA 59.1, ELO 1403)——Opus 5.5 价格仅为 Astra 的一半且支持 95% 缓存 ($0.20/M)。",
       "modelA": {
         "modelId": "gpt-6.2-astra",
         "modelName": "OpenAI: GPT-6.2 Astra",
@@ -249,8 +249,8 @@
         "throughputTps": 45.0,
         "ttftSec": 0.85,
         "intelligenceIndex": 59.1,
-        "codingIndex": 1309,
-        "arenaElo": 1402,
+        "codingIndex": 1308,
+        "arenaElo": 1403,
         "officialDocUrl": "https://www.anthropic.com/pricing"
       },
       "metricsDelta": {
@@ -463,7 +463,7 @@
         "throughputTps": 145.0,
         "ttftSec": 0.25,
         "intelligenceIndex": 50.5,
-        "codingIndex": 1277,
+        "codingIndex": 1279,
         "arenaElo": 1266,
         "officialDocUrl": "https://ai.google.dev/pricing",
         "status": "scheduled_price_change",
@@ -484,7 +484,7 @@
         "ttftSec": 0.25,
         "intelligenceIndex": 54.1,
         "codingIndex": 1387,
-        "arenaElo": 1314,
+        "arenaElo": 1302,
         "officialDocUrl": "https://ai.google.dev/pricing"
       },
       "metricsDelta": {
@@ -499,14 +499,14 @@
         "ttftDeltaSec": 0.0,
         "higherIntelligenceModel": "gemini-4-hydrogen",
         "intelligenceDelta": 3.6,
-        "codingDelta": 110,
-        "eloDelta": 48
+        "codingDelta": 108,
+        "eloDelta": 36
       },
       "highlights": [
         "费率优势：Google: Gemini 4 Hydrogen 综合节省 25.0%（输入 $1.500 vs $2.000 / 1M），适合大规模长期调用流水线。",
         "Prompt Caching 经济学：Google: Gemini 4 Argon 缓存折扣 95.0%（折后 $0.100/1M）vs Google: Gemini 4 Hydrogen 缓存折扣 95.0%（折后 $0.075/1M）（缓存单价跨模型直降 25.0%），极大释放高频 Agent 与多轮对话红利。",
         "生产级吞吐性能：两者流式生成速度平稳（145 t/s vs 145 t/s），首字延迟均在毫秒级生产线标准。",
-        "Chatbot Arena 竞技场：Google: Gemini 4 Hydrogen ELO 评分达 1314 分（领先 +48 分），人类对齐盲测与指令遵循表现更为拔尖。",
+        "Chatbot Arena 竞技场：Google: Gemini 4 Hydrogen ELO 评分达 1302 分（领先 +36 分），人类对齐盲测与指令遵循表现更为拔尖。",
         "📈 调价节点提醒：gemini-4-argon 将于 2026-12-01 调整至 $4.0/$20.0 / 1M。"
       ],
       "rank": 6
@@ -621,8 +621,8 @@
         "throughputTps": 145.0,
         "ttftSec": 0.25,
         "intelligenceIndex": 60.1,
-        "codingIndex": 1433,
-        "arenaElo": 1270,
+        "codingIndex": 1434,
+        "arenaElo": 1276,
         "officialDocUrl": "https://ai.google.dev/pricing",
         "status": "scheduled_price_change",
         "effectiveChangeDate": "2026-12-01"
@@ -641,8 +641,8 @@
         "throughputTps": 85.0,
         "ttftSec": 0.45,
         "intelligenceIndex": 54.7,
-        "codingIndex": 1292,
-        "arenaElo": 1259,
+        "codingIndex": 1291,
+        "arenaElo": 1261,
         "officialDocUrl": "https://www.anthropic.com/pricing"
       },
       "metricsDelta": {
@@ -657,14 +657,14 @@
         "ttftDeltaSec": 0.2,
         "higherIntelligenceModel": "gemini-4-carbon",
         "intelligenceDelta": 5.4,
-        "codingDelta": 141,
-        "eloDelta": 11
+        "codingDelta": 143,
+        "eloDelta": 15
       },
       "highlights": [
         "费率持平：两者定价高度接近（输入 $2.00 vs $2.00，输出 $10.00 vs $10.00 / 1M），核心胜负在于推理质量与吞吐性能。",
         "Prompt Caching 经济学：Google: Gemini 4 Carbon 缓存折扣 95.0%（折后 $0.100/1M）vs Anthropic: Claude Sonnet 5.5 缓存折扣 95.0%（折后 $0.100/1M），极大释放高频 Agent 与多轮对话红利。",
         "吞吐与延迟天花板：Google: Gemini 4 Carbon 具备 1.71x 极速输出（145 t/s vs 85 t/s），首字时延仅 0.25s，彻底消灭生成卡顿。",
-        "Chatbot Arena 竞技场：Google: Gemini 4 Carbon ELO 评分达 1270 分（领先 +11 分），人类对齐盲测与指令遵循表现更为拔尖。",
+        "Chatbot Arena 竞技场：Google: Gemini 4 Carbon ELO 评分达 1276 分（领先 +15 分），人类对齐盲测与指令遵循表现更为拔尖。",
         "上下文架构容量：Google: Gemini 4 Carbon 提供高达 1,048,576 Tokens 上下文（比 Anthropic: Claude Sonnet 5.5 多 1 倍），海量文档与代码库检索免分块。",
         "📈 调价节点提醒：gemini-4-carbon 将于 2026-12-01 调整至 $4.0/$20.0 / 1M。"
       ],
@@ -782,7 +782,7 @@
         "ttftSec": 0.25,
         "intelligenceIndex": null,
         "codingIndex": 1193,
-        "arenaElo": 1045,
+        "arenaElo": 1044,
         "officialDocUrl": "https://ai.google.dev/pricing",
         "status": "scheduled_auto_route",
         "effectiveChangeDate": "2026-12-01"
@@ -802,7 +802,7 @@
         "ttftSec": 0.25,
         "intelligenceIndex": 30.7,
         "codingIndex": 1206,
-        "arenaElo": 1088,
+        "arenaElo": 1087,
         "officialDocUrl": "https://ai.google.dev/pricing"
       },
       "metricsDelta": {
@@ -824,7 +824,7 @@
         "震撼级成本降幅：Google: Gemini 3.8 Flash 相比 Google: Gemini 2.5 Pro 综合调用成本骤降 53.2%（输入节省 34.0%，输出节省 58.8%），高并发生产部署 ROI 极高。",
         "Prompt Caching 经济学：Google: Gemini 2.5 Pro 缓存折扣 90.0%（折后 $0.125/1M）vs Google: Gemini 3.8 Flash 缓存折扣 90.0%（折后 $0.083/1M）（缓存单价跨模型直降 34.0%），极大释放高频 Agent 与多轮对话红利。",
         "生产级吞吐性能：两者流式生成速度平稳（145 t/s vs 145 t/s），首字延迟均在毫秒级生产线标准。",
-        "Chatbot Arena 竞技场：Google: Gemini 3.8 Flash ELO 评分达 1088 分（领先 +43 分），人类对齐盲测与指令遵循表现更为拔尖。",
+        "Chatbot Arena 竞技场：Google: Gemini 3.8 Flash ELO 评分达 1087 分（领先 +43 分），人类对齐盲测与指令遵循表现更为拔尖。",
         "🔄 自动路由提醒：gemini-2.5-pro 将于 2026-12-01 起自动路由至 gemini-3.8-flash。"
       ],
       "rank": 10
@@ -939,7 +939,7 @@
         "throughputTps": 145.0,
         "ttftSec": 0.25,
         "intelligenceIndex": 50.5,
-        "codingIndex": 1277,
+        "codingIndex": 1279,
         "arenaElo": 1266,
         "officialDocUrl": "https://ai.google.dev/pricing",
         "status": "scheduled_price_change",
@@ -995,17 +995,17 @@
       "category": "long_context_rag",
       "categoryName": "2M长文档RAG",
       "categoryNameEn": "Massive Context & Cache ROI Duels",
-      "badge": "145 t/s vs ELO 1402",
+      "badge": "145 t/s vs ELO 1403",
       "tags": [
         "Dec 1 Doubles ($4/$20)",
         "AA 60.1 vs 59.1",
-        "ELO 1402"
+        "ELO 1403"
       ],
       "heatScore": 97.3,
       "targetKeyword": "gemini 4 carbon vs claude opus 5.5 benchmarks",
       "title": "Gemini 4 Carbon vs Claude Opus 5.5: High-Speed Context vs Peak Reasoning ELO",
       "headline": "Gemini 4 Carbon vs Claude Opus 5.5: 145 t/s Throughput vs Coding ELO",
-      "editorialFocus": "⚠️ 入门价 2026-11-30 到期（2026-12-01 起 Carbon 翻倍至 $4/$20 与 Opus 5.5 持平）：Gemini 4 Carbon（当前 $2/$10, AA 60.1, 145 t/s）对战 Anthropic 顶级旗舰 Opus 5.5（$4/$20, AA 59.1, ELO 1402）；12/1 后同预算下也可评估同厂 gemini-4-hydrogen（$1.50/$7.50）。",
+      "editorialFocus": "⚠️ 入门价 2026-11-30 到期（2026-12-01 起 Carbon 翻倍至 $4/$20 与 Opus 5.5 持平）：Gemini 4 Carbon（当前 $2/$10, AA 60.1, 145 t/s）对战 Anthropic 顶级旗舰 Opus 5.5（$4/$20, AA 59.1, ELO 1403）；12/1 后同预算下也可评估同厂 gemini-4-hydrogen（$1.50/$7.50）。",
       "modelA": {
         "modelId": "gemini-4-carbon",
         "modelName": "Google: Gemini 4 Carbon",
@@ -1020,8 +1020,8 @@
         "throughputTps": 145.0,
         "ttftSec": 0.25,
         "intelligenceIndex": 60.1,
-        "codingIndex": 1433,
-        "arenaElo": 1270,
+        "codingIndex": 1434,
+        "arenaElo": 1276,
         "officialDocUrl": "https://ai.google.dev/pricing",
         "status": "scheduled_price_change",
         "effectiveChangeDate": "2026-12-01"
@@ -1040,8 +1040,8 @@
         "throughputTps": 45.0,
         "ttftSec": 0.85,
         "intelligenceIndex": 59.1,
-        "codingIndex": 1309,
-        "arenaElo": 1402,
+        "codingIndex": 1308,
+        "arenaElo": 1403,
         "officialDocUrl": "https://www.anthropic.com/pricing"
       },
       "metricsDelta": {
@@ -1056,14 +1056,14 @@
         "ttftDeltaSec": 0.6,
         "higherIntelligenceModel": "gemini-4-carbon",
         "intelligenceDelta": 1.0,
-        "codingDelta": 124,
-        "eloDelta": 132
+        "codingDelta": 126,
+        "eloDelta": 127
       },
       "highlights": [
         "震撼级成本降幅：Google: Gemini 4 Carbon 相比 Anthropic: Claude Opus 5.5 综合调用成本骤降 50.0%（输入节省 50.0%，输出节省 50.0%），高并发生产部署 ROI 极高。",
         "Prompt Caching 经济学：Google: Gemini 4 Carbon 缓存折扣 95.0%（折后 $0.100/1M）vs Anthropic: Claude Opus 5.5 缓存折扣 95.0%（折后 $0.200/1M）（缓存单价跨模型直降 50.0%），极大释放高频 Agent 与多轮对话红利。",
         "吞吐与延迟天花板：Google: Gemini 4 Carbon 具备 3.22x 极速输出（145 t/s vs 45 t/s），首字时延仅 0.25s，彻底消灭生成卡顿。",
-        "Chatbot Arena 竞技场：Anthropic: Claude Opus 5.5 ELO 评分达 1402 分（领先 +132 分），人类对齐盲测与指令遵循表现更为拔尖。",
+        "Chatbot Arena 竞技场：Anthropic: Claude Opus 5.5 ELO 评分达 1403 分（领先 +127 分），人类对齐盲测与指令遵循表现更为拔尖。",
         "上下文架构容量：Google: Gemini 4 Carbon 提供高达 1,048,576 Tokens 上下文（比 Anthropic: Claude Opus 5.5 多 1 倍），海量文档与代码库检索免分块。",
         "📈 调价节点提醒：gemini-4-carbon 将于 2026-12-01 调整至 $4.0/$20.0 / 1M。"
       ],
@@ -1091,10 +1091,10 @@
         "modelId": "deepseek-v4-pro",
         "modelName": "DeepSeek: DeepSeek V4 Pro 0423",
         "providerOrg": "DeepSeek",
-        "inputPerM": 0.89,
+        "inputPerM": 0.8812,
         "outputPerM": 1.5069,
         "cachedInputPerM": 0.2,
-        "cacheDiscountPercent": 77.53,
+        "cacheDiscountPercent": 77.3,
         "batchDiscountPercent": 0.0,
         "contextWindow": 1048576,
         "maxOutputTokens": 393216,
@@ -1119,15 +1119,15 @@
         "throughputTps": 65.0,
         "ttftSec": 1.8,
         "intelligenceIndex": null,
-        "codingIndex": 1180,
-        "arenaElo": 1076,
+        "codingIndex": 1179,
+        "arenaElo": 1075,
         "officialDocUrl": "https://api-docs.deepseek.com/quick_start/pricing"
       },
       "metricsDelta": {
         "cheaperModel": "deepseek-r1-0528",
-        "inputSavingsPercent": 43.8,
+        "inputSavingsPercent": 43.3,
         "outputSavingsPercent": 30.9,
-        "costReductionPercent": 6.6,
+        "costReductionPercent": 6.1,
         "cachedSavingsPercent": 36.3,
         "fasterModel": "deepseek-v4-pro",
         "throughputMultiplier": 1.31,
@@ -1135,14 +1135,14 @@
         "ttftDeltaSec": 1.35,
         "higherIntelligenceModel": null,
         "intelligenceDelta": null,
-        "codingDelta": 180,
-        "eloDelta": 128
+        "codingDelta": 179,
+        "eloDelta": 127
       },
       "highlights": [
-        "费率优势：DeepSeek: R1 0528 综合节省 6.6%（输入 $0.500 vs $0.890 / 1M），适合大规模长期调用流水线。",
-        "Prompt Caching 经济学：DeepSeek: DeepSeek V4 Pro 0423 缓存折扣 77.5%（折后 $0.200/1M）vs DeepSeek: R1 0528 缓存折扣 74.5%（折后 $0.128/1M）（缓存单价跨模型直降 36.3%），极大释放高频 Agent 与多轮对话红利。",
+        "费率优势：DeepSeek: R1 0528 综合节省 6.1%（输入 $0.500 vs $0.881 / 1M），适合大规模长期调用流水线。",
+        "Prompt Caching 经济学：DeepSeek: DeepSeek V4 Pro 0423 缓存折扣 77.3%（折后 $0.200/1M）vs DeepSeek: R1 0528 缓存折扣 74.5%（折后 $0.128/1M）（缓存单价跨模型直降 36.3%），极大释放高频 Agent 与多轮对话红利。",
         "吞吐与延迟天花板：DeepSeek: DeepSeek V4 Pro 0423 具备 1.31x 极速输出（85 t/s vs 65 t/s），首字时延仅 0.45s，彻底消灭生成卡顿。",
-        "Chatbot Arena 竞技场：DeepSeek: R1 0528 ELO 评分达 1076 分（领先 +128 分），人类对齐盲测与指令遵循表现更为拔尖。",
+        "Chatbot Arena 竞技场：DeepSeek: R1 0528 ELO 评分达 1075 分（领先 +127 分），人类对齐盲测与指令遵循表现更为拔尖。",
         "上下文架构容量：DeepSeek: DeepSeek V4 Pro 0423 提供高达 1,048,576 Tokens 上下文（比 DeepSeek: R1 0528 多 6 倍），海量文档与代码库检索免分块。"
       ],
       "rank": 14
@@ -1258,7 +1258,7 @@
         "throughputTps": 85.0,
         "ttftSec": 0.45,
         "intelligenceIndex": null,
-        "codingIndex": 1192,
+        "codingIndex": 1191,
         "arenaElo": 1156,
         "officialDocUrl": "https://open.bigmodel.cn/pricing",
         "pricingWarnings": [
@@ -1276,10 +1276,10 @@
         "modelId": "deepseek-v4-pro",
         "modelName": "DeepSeek: DeepSeek V4 Pro 0423",
         "providerOrg": "DeepSeek",
-        "inputPerM": 0.89,
+        "inputPerM": 0.8812,
         "outputPerM": 1.5069,
         "cachedInputPerM": 0.2,
-        "cacheDiscountPercent": 77.53,
+        "cacheDiscountPercent": 77.3,
         "batchDiscountPercent": 0.0,
         "contextWindow": 1048576,
         "maxOutputTokens": 393216,
@@ -1294,7 +1294,7 @@
         "cheaperModel": "deepseek-v4-pro",
         "inputSavingsPercent": 99.2,
         "outputSavingsPercent": 77.8,
-        "costReductionPercent": 47.4,
+        "costReductionPercent": 47.7,
         "cachedSavingsPercent": 97.0,
         "fasterModel": "glm-5.2",
         "throughputMultiplier": 1.0,
@@ -1302,12 +1302,12 @@
         "ttftDeltaSec": 0.0,
         "higherIntelligenceModel": null,
         "intelligenceDelta": null,
-        "codingDelta": 192,
+        "codingDelta": 191,
         "eloDelta": 208
       },
       "highlights": [
-        "费率优势：DeepSeek: DeepSeek V4 Pro 0423 综合节省 47.4%（输入 $0.007 vs $0.890 / 1M），适合大规模长期调用流水线。",
-        "Prompt Caching 经济学：Z.ai: GLM 5.2 缓存折扣 14.3%（折后 $0.006/1M）vs DeepSeek: DeepSeek V4 Pro 0423 缓存折扣 77.5%（折后 $0.200/1M）（缓存单价跨模型直降 97.0%），极大释放高频 Agent 与多轮对话红利。",
+        "费率优势：DeepSeek: DeepSeek V4 Pro 0423 综合节省 47.7%（输入 $0.007 vs $0.881 / 1M），适合大规模长期调用流水线。",
+        "Prompt Caching 经济学：Z.ai: GLM 5.2 缓存折扣 14.3%（折后 $0.006/1M）vs DeepSeek: DeepSeek V4 Pro 0423 缓存折扣 77.3%（折后 $0.200/1M）（缓存单价跨模型直降 97.0%），极大释放高频 Agent 与多轮对话红利。",
         "生产级吞吐性能：两者流式生成速度平稳（85 t/s vs 85 t/s），首字延迟均在毫秒级生产线标准。",
         "Chatbot Arena 竞技场：Z.ai: GLM 5.2 ELO 评分达 1156 分（领先 +208 分），人类对齐盲测与指令遵循表现更为拔尖。",
         "⚠️ 输出权重警告（输出/输入剪刀差 971x）: OpenRouter Wafer endpoint input is $0.007/1M while output is $6.80/1M (~971x ratio). Avoid judging total cost by input price alone."

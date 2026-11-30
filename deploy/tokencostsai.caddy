@@ -1,0 +1,132 @@
+# TokenCostsAI — 纯静态站点，由 Caddy 直接托管
+# P0-2 & P2 SEO 收敛：www 单跳 301、历史 /en/* 301 收敛、确定性别名 301、废弃路径保持 404
+
+http://www.tokencostsai.com, www.tokencostsai.com {
+	redir https://tokencostsai.com{uri} permanent
+}
+
+tokencostsai.com {
+	root * /srv/tokencostsai
+	encode zstd gzip
+
+	map {query} {q_suffix} {
+		"" ""
+		default "?{query}"
+	}
+
+	# 1. 历史 /en 与 /en/* 前缀单跳 301 收敛至无前缀规范路径（同时确保尾斜杠）
+	@en_root path /en /en/
+	redir @en_root https://tokencostsai.com/{q_suffix} permanent
+
+	@en_sub_has_slash path_regexp en_sub_slash ^/en/(.+/)$
+	redir @en_sub_has_slash https://tokencostsai.com/{re.en_sub_slash.1}{q_suffix} permanent
+
+	@en_sub_asset path_regexp en_sub_asset ^/en/(.+\.(?:svg|png|jpe?g|webp|gif|ico|js|css|json|xml|txt|woff2?|pdf))$
+	redir @en_sub_asset https://tokencostsai.com/{re.en_sub_asset.1}{q_suffix} permanent
+
+	@en_sub_no_slash path_regexp en_sub_noslash ^/en/(.+?)$
+	redir @en_sub_no_slash https://tokencostsai.com/{re.en_sub_noslash.1}/{q_suffix} permanent
+
+	# 2. 原 public/_redirects & middleware.ts 确定性别名迁移（单跳 301，仅限明确替代映射）
+	@redir_cmp_gpt4o_sonnet35 path /compare/gpt-4o-vs-claude-3-5-sonnet /compare/gpt-4o-vs-claude-3-5-sonnet/
+	redir @redir_cmp_gpt4o_sonnet35 https://tokencostsai.com/compare/claude-3-5-sonnet-vs-gpt-4o/ permanent
+
+	@redir_cmp_r1_o1 path /compare/openai-o1-vs-deepseek-r1 /compare/openai-o1-vs-deepseek-r1/ /compare/deepseek-r1-vs-openai-o1 /compare/deepseek-r1-vs-openai-o1/ /compare/o1-vs-deepseek-r1 /compare/o1-vs-deepseek-r1/
+	redir @redir_cmp_r1_o1 https://tokencostsai.com/compare/deepseek-r1-vs-o1/ permanent
+
+	@redir_cmp_gpt4o_dsv3 path /compare/gpt-4o-vs-deepseek-v3 /compare/gpt-4o-vs-deepseek-v3/
+	redir @redir_cmp_gpt4o_dsv3 https://tokencostsai.com/compare/deepseek-v3-vs-gpt-4o/ permanent
+
+	@redir_cmp_dsv3_sonnet35 path /compare/deepseek-v3-vs-claude-3-5-sonnet /compare/deepseek-v3-vs-claude-3-5-sonnet/
+	redir @redir_cmp_dsv3_sonnet35 https://tokencostsai.com/compare/claude-3-5-sonnet-vs-deepseek-v3/ permanent
+
+	@redir_cmp_gpt4o_r1 path /compare/gpt-4o-vs-deepseek-r1 /compare/gpt-4o-vs-deepseek-r1/
+	redir @redir_cmp_gpt4o_r1 https://tokencostsai.com/compare/deepseek-r1-vs-gpt-4o/ permanent
+
+	@redir_cmp_mini_haiku35 path /compare/gpt-4o-mini-vs-claude-3-5-haiku /compare/gpt-4o-mini-vs-claude-3-5-haiku/
+	redir @redir_cmp_mini_haiku35 https://tokencostsai.com/compare/claude-3-5-haiku-vs-gpt-4o-mini/ permanent
+
+	@redir_cmp_gem15f_mini path /compare/gemini-1-5-flash-vs-gpt-4o-mini /compare/gemini-1-5-flash-vs-gpt-4o-mini/ /compare/gpt-4o-mini-vs-gemini-1-5-flash /compare/gpt-4o-mini-vs-gemini-1-5-flash/
+	redir @redir_cmp_gem15f_mini https://tokencostsai.com/compare/gemini-1.5-flash-vs-gpt-4o-mini/ permanent
+
+	@redir_cmp_mini_dsv3 path /compare/gpt-4o-mini-vs-deepseek-v3 /compare/gpt-4o-mini-vs-deepseek-v3/
+	redir @redir_cmp_mini_dsv3 https://tokencostsai.com/compare/deepseek-v3-vs-gpt-4o-mini/ permanent
+
+	@redir_cmp_gem15p_gpt4o path /compare/gemini-1-5-pro-vs-gpt-4o /compare/gemini-1-5-pro-vs-gpt-4o/ /compare/gpt-4o-vs-gemini-1-5-pro /compare/gpt-4o-vs-gemini-1-5-pro/
+	redir @redir_cmp_gem15p_gpt4o https://tokencostsai.com/compare/gemini-1.5-pro-vs-gpt-4o/ permanent
+
+	@redir_cmp_sonnet35_gem15p path /compare/claude-3-5-sonnet-vs-gemini-1-5-pro /compare/claude-3-5-sonnet-vs-gemini-1-5-pro/ /compare/gemini-1-5-pro-vs-claude-3-5-sonnet /compare/gemini-1-5-pro-vs-claude-3-5-sonnet/
+	redir @redir_cmp_sonnet35_gem15p https://tokencostsai.com/compare/claude-3-5-sonnet-vs-gemini-1.5-pro/ permanent
+
+	@redir_cmp_anth_cache path /compare/standard-vs-anthropic-prompt-caching /compare/standard-vs-anthropic-prompt-caching/
+	redir @redir_cmp_anth_cache https://tokencostsai.com/compare/anthropic-prompt-caching-vs-standard/ permanent
+
+	@redir_cmp_oai_batch path /compare/standard-api-vs-openai-batch-api /compare/standard-api-vs-openai-batch-api/
+	redir @redir_cmp_oai_batch https://tokencostsai.com/compare/openai-batch-api-vs-standard-api/ permanent
+
+	# 非字母规范序热词对比别名收敛
+	@redir_cmp_neon_sonnet55 path /compare/gemini-4-neon-vs-claude-sonnet-5.5 /compare/gemini-4-neon-vs-claude-sonnet-5.5/
+	redir @redir_cmp_neon_sonnet55 https://tokencostsai.com/compare/claude-sonnet-5.5-vs-gemini-4-neon/ permanent
+
+	@redir_cmp_astra_opus55 path /compare/gpt-6.2-astra-vs-claude-opus-5.5 /compare/gpt-6.2-astra-vs-claude-opus-5.5/
+	redir @redir_cmp_astra_opus55 https://tokencostsai.com/compare/claude-opus-5.5-vs-gpt-6.2-astra/ permanent
+
+	@redir_cmp_carbon_sonnet55 path /compare/gemini-4-carbon-vs-claude-sonnet-5.5 /compare/gemini-4-carbon-vs-claude-sonnet-5.5/
+	redir @redir_cmp_carbon_sonnet55 https://tokencostsai.com/compare/claude-sonnet-5.5-vs-gemini-4-carbon/ permanent
+
+	@redir_cmp_carbon_opus55 path /compare/gemini-4-carbon-vs-claude-opus-5.5 /compare/gemini-4-carbon-vs-claude-opus-5.5/
+	redir @redir_cmp_carbon_opus55 https://tokencostsai.com/compare/claude-opus-5.5-vs-gemini-4-carbon/ permanent
+
+	@redir_cmp_v4pro_r10528 path /compare/deepseek-v4-pro-vs-deepseek-r1-0528 /compare/deepseek-v4-pro-vs-deepseek-r1-0528/
+	redir @redir_cmp_v4pro_r10528 https://tokencostsai.com/compare/deepseek-r1-0528-vs-deepseek-v4-pro/ permanent
+
+	@redir_cmp_glm52_v4pro path /compare/glm-5.2-vs-deepseek-v4-pro /compare/glm-5.2-vs-deepseek-v4-pro/
+	redir @redir_cmp_glm52_v4pro https://tokencostsai.com/compare/deepseek-v4-pro-vs-glm-5.2/ permanent
+
+	# 模型 ID 确定性别名
+	@redir_model_o1 path /models/openai-o1 /models/openai-o1/
+	redir @redir_model_o1 https://tokencostsai.com/models/o1/ permanent
+
+	@redir_model_gem15p path /models/gemini-1-5-pro /models/gemini-1-5-pro/
+	redir @redir_model_gem15p https://tokencostsai.com/models/gemini-1.5-pro/ permanent
+
+	@redir_model_gem15f path /models/gemini-1-5-flash /models/gemini-1-5-flash/
+	redir @redir_model_gem15f https://tokencostsai.com/models/gemini-1.5-flash/ permanent
+
+	# P2 GSC 404 排查补充：仅以下 3 组旧 /models/ 映射至白名单现存规范页，其余 115 条全部保持 404
+	@redir_model_mimo25 path /models/mimo-v2.5-pro /models/mimo-v2.5-pro/
+	redir @redir_model_mimo25 https://tokencostsai.com/models/mimo-v2.6-pro/ permanent
+
+	@redir_model_sonnet_caching path /models/claude-3-5-sonnet-caching /models/claude-3-5-sonnet-caching/
+	redir @redir_model_sonnet_caching https://tokencostsai.com/models/claude-3-5-sonnet/ permanent
+
+	@redir_model_gpt4o_std path /models/gpt-4o-standard /models/gpt-4o-standard/
+	redir @redir_model_gpt4o_std https://tokencostsai.com/models/gpt-4o/ permanent
+
+	# 带内容哈希的构建产物：长期 immutable 缓存
+	handle /_next/static/* {
+		header Cache-Control "public, max-age=31536000, immutable"
+		file_server
+	}
+
+	# 其余（HTML / RSC index.txt / 字体 / 图标）：短缓存
+	handle {
+		header Cache-Control "public, max-age=300"
+		file_server
+	}
+
+	# 404 走站点自带的 404.html（严禁将无替代页的 404 一刀切 301 回首页）
+	handle_errors {
+		@404 expression {err.status_code} == 404
+		rewrite @404 /404.html
+		file_server
+	}
+
+	log {
+		output file /var/log/caddy/tokencostsai.log {
+			roll_size 50MiB
+			roll_keep 5
+		}
+		format json
+	}
+}

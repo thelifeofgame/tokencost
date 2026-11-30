@@ -3,7 +3,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { ChevronRight, Scale, ArrowLeft, AlertCircle } from 'lucide-react';
-import { getComparisonData } from '@/lib/models-data';
+import { getComparisonData, isValidComparableModelId } from '@/lib/models-data';
 import { formatPerMillionPrice } from '@/lib/utils';
 import CompareDetailClient from '@/components/CompareDetailClient';
 
@@ -27,8 +27,8 @@ export default function CompareFallbackClient() {
     if (!next) {
       const a = params.get('a');
       const b = params.get('b');
-      if (a && b) {
-        const sorted = [a, b].sort();
+      if (isValidComparableModelId(a) && isValidComparableModelId(b) && a !== b) {
+        const sorted = [a.trim(), b.trim()].sort();
         next = `${sorted[0]}-vs-${sorted[1]}`;
       }
     }

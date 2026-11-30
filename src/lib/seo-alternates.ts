@@ -69,7 +69,7 @@ export function buildLocalizedCanonical(
 
 /**
  * Builds Next.js Metadata `alternates` with self-referencing canonical
- * and complete 7-entry hreflang map (6 locales + x-default).
+ * and hreflang map restricted strictly to indexable locales (plus x-default when default locale is included).
  */
 export function buildAlternates(
   pathWithoutLocale: string,
@@ -79,9 +79,12 @@ export function buildAlternates(
   canonical: string;
   languages: Record<string, string>;
 } {
-  const languages: Record<string, string> = {
-    'x-default': buildLocalizedCanonical(pathWithoutLocale, DEFAULT_LOCALE),
-  };
+  const languages: Record<string, string> = {};
+  if (locales.includes(DEFAULT_LOCALE)) {
+    languages['x-default'] = buildLocalizedCanonical(pathWithoutLocale, DEFAULT_LOCALE);
+  } else if (locales.length > 0) {
+    languages['x-default'] = buildLocalizedCanonical(pathWithoutLocale, locales[0]);
+  }
 
   for (const locale of locales) {
     languages[locale] = buildLocalizedCanonical(pathWithoutLocale, locale);

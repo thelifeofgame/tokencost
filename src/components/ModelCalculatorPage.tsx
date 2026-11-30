@@ -1,4 +1,4 @@
-import { pricingDetailSeo, priceVerifiedAt, decodePricingModelId, isIndexablePricingModel } from '@/lib/pricing-detail-seo';
+import { pricingDetailSeo, priceVerifiedAt, decodePricingModelId } from '@/lib/pricing-detail-seo';
 import React from 'react';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
@@ -24,7 +24,8 @@ export function buildCalculatorMetadata(modelId: string, locale: Locale = 'en'):
   }
 
   const { title, description, keywords } = getLocalizedCalculatorMeta(model, locale);
-  const { alternates, robots, alternateLocale } = pricingDetailSeo(`/calculator/${model.modelId}/`, locale, isIndexablePricingModel(model.modelId));
+  // All /calculator/[model]/ pages are non-indexed utility pages (noindex, follow, 0 hreflang).
+  const { alternates, robots, alternateLocale } = pricingDetailSeo(`/calculator/${model.modelId}/`, locale, false);
 
   return {
     title,

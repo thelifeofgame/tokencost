@@ -4,11 +4,16 @@ import {
 } from '@/lib/ai-subscriptions';
 import { MODELS_DATA, PRICING_TOPICS, getAllCompareStaticSlugs, getComparisonData } from '@/lib/models-data';
 import { getAllHarnessSlugs } from '@/lib/harness-data';
-import { SUPPORTED_LOCALES } from '@/i18n';
+import { Locale, SUPPORTED_LOCALES } from '@/i18n';
 import { BASE_URL, buildAlternates, buildLocalizedCanonical } from '@/lib/seo-alternates';
 import {
-  allowComparison, isIndexablePricingModel, catalogUpdatedAt, comparisonUpdatedAt, comparisonVerifiedAt, normalizedDataDate, priceVerifiedAt,
-  pricingDetailLocales,
+  getComparisonIndexableLocales,
+  getModelIndexableLocales,
+  catalogUpdatedAt,
+  comparisonUpdatedAt,
+  comparisonVerifiedAt,
+  normalizedDataDate,
+  priceVerifiedAt,
 } from '@/lib/pricing-detail-seo';
 import deals from '@/data/official_deals.json';
 import harness from '@/data/harness_tools.json';
@@ -25,11 +30,16 @@ const core = [
   { path: '/contact/' },
 ];
 
-function detailRoutes(path: string, lastModified?: string): MetadataRoute.Sitemap {
-  return pricingDetailLocales.map(locale => ({
+function detailRoutes(
+  path: string,
+  locales: readonly Locale[],
+  lastModified?: string
+): MetadataRoute.Sitemap {
+  if (locales.length === 0) return [];
+  return locales.map(locale => ({
     url: buildLocalizedCanonical(path, locale),
     lastModified,
-    alternates: { languages: buildAlternates(path, locale, pricingDetailLocales).languages },
+    alternates: { languages: buildAlternates(path, locale, locales).languages },
   }));
 }
 
@@ -49,19 +59,23 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ]);
 
   const comparisons = getAllCompareStaticSlugs().flatMap(slug => {
-    if (!allowComparison(slug)) return [];
     const data = getComparisonData(slug);
     if (!data || slug !== data.canonicalSlug) return [];
-    return detailRoutes(`/compare/${slug}/`, comparisonVerifiedAt(data.modelA.modelId, data.modelB.modelId));
+    const locales = getComparisonIndexableLocales(slug);
+    if (locales.length === 0) return [];
+    return detailRoutes(
+      `/compare/${slug}/`,
+      locales,
+      comparisonVerifiedAt(data.modelA.modelId, data.modelB.modelId)
+    );
   });
 
+  // /models/[model]/ strictly limited to allowlisted EN (140) & zh-CN (70).
+  // /calculator/[model]/ pages are all noindex, follow and intentionally omitted from sitemap.
   const models = MODELS_DATA.flatMap(({ modelId }) => {
-    if (!isIndexablePricingModel(modelId)) return [];
-    const date = priceVerifiedAt(modelId);
-    return [
-      ...detailRoutes(`/models/${modelId}/`, date),
-      ...detailRoutes(`/calculator/${modelId}/`, date),
-    ];
+    const locales = getModelIndexableLocales(modelId);
+    if (locales.length === 0) return [];
+    return detailRoutes(`/models/${modelId}/`, locales, priceVerifiedAt(modelId));
   });
 
   const subscriptionPaths = [

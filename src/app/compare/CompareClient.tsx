@@ -1,9 +1,14 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { MODELS_DATA, compareHref } from '@/lib/models-data';
+import {
+  MODELS_DATA,
+  compareHref,
+  canonicalCompareSlug,
+  isValidComparableModelId,
+} from '@/lib/models-data';
 import trendingComparisonsData from '@/data/trending_comparisons.json';
 import { ArrowRight, Scale, ChevronRight, Sparkles, Flame } from 'lucide-react';
 import SchemaOrg from '@/components/seo/SchemaOrg';
@@ -45,6 +50,11 @@ export default function CompareClient() {
   const [modelB, setModelB] = useState('deepseek-v4.1-flash');
   const [activeCategory, setActiveCategory] = useState<string>('all');
 
+  const comparableModels = useMemo(
+    () => MODELS_DATA.filter((m) => isValidComparableModelId(m.modelId)),
+    []
+  );
+
   const comparisons: TrendingComparisonItem[] = (trendingComparisonsData.comparisons || []) as unknown as TrendingComparisonItem[];
   const categories: TrendingCategory[] = (trendingComparisonsData.categories || []) as unknown as TrendingCategory[];
 
@@ -52,12 +62,17 @@ export default function CompareClient() {
     ? comparisons
     : comparisons.filter((c: TrendingComparisonItem) => c.category === activeCategory);
 
+  const canCompare =
+    isValidComparableModelId(modelA) &&
+    isValidComparableModelId(modelB) &&
+    modelA !== modelB;
+
   const handleStartCompare = () => {
-    if (modelA && modelB && modelA !== modelB) {
-      const href = compareHref(modelA, modelB);
-      const [pathname, query] = href.split('?');
-      router.push(getLocalizedPath(pathname) + (query ? `?${query}` : ''));
-    }
+    if (!canCompare) return;
+    const href = compareHref(modelA, modelB);
+    if (!href || href === '/compare/') return;
+    const [pathname, query] = href.split('?');
+    router.push(getLocalizedPath(pathname) + (query ? `?${query}` : ''));
   };
 
   return (
@@ -97,7 +112,7 @@ export default function CompareClient() {
               onChange={(e) => setModelA(e.target.value)}
               className="w-full p-2.5 rounded-xl border border-zinc-200/90 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 focus:bg-white dark:focus:bg-zinc-950 text-xs font-medium text-zinc-900 dark:text-zinc-200 focus:outline-none focus:border-indigo-500 transition-colors"
             >
-              {MODELS_DATA.map((m) => (
+              {comparableModels.map((m) => (
                 <option key={m.modelId} value={m.modelId}>
                   {m.modelName} ({m.providerOrg})
                 </option>
@@ -112,7 +127,7 @@ export default function CompareClient() {
               onChange={(e) => setModelB(e.target.value)}
               className="w-full p-2.5 rounded-xl border border-zinc-200/90 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 focus:bg-white dark:focus:bg-zinc-950 text-xs font-medium text-zinc-900 dark:text-zinc-200 focus:outline-none focus:border-indigo-500 transition-colors"
             >
-              {MODELS_DATA.map((m) => (
+              {comparableModels.map((m) => (
                 <option key={m.modelId} value={m.modelId}>
                   {m.modelName} ({m.providerOrg})
                 </option>
@@ -124,7 +139,7 @@ export default function CompareClient() {
         <button
           type="button"
           onClick={handleStartCompare}
-          disabled={modelA === modelB}
+          disabled={!canCompare}
           className="w-full py-3 px-4 rounded-xl font-semibold text-xs text-white bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 transition-all flex items-center justify-center gap-2 shadow-lg shadow-indigo-500/20 active:scale-[0.98]"
         >
           <span>{t.compare.compareBtn} {modelA} {t.common.vs} {modelB}</span>
@@ -196,6 +211,8 @@ export default function CompareClient() {
         {/* Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {filteredComparisons.map((pair: TrendingComparisonItem) => {
+            const safeSlug = canonicalCompareSlug(pair.canonicalSlug || pair.slug);
+            if (!safeSlug) return null;
             const savings = pair.metricsDelta?.inputSavingsPercent;
             const hasSavings = savings && savings > 0;
             const cardSummary = pair.summary || pair.description || '';
@@ -203,7 +220,7 @@ export default function CompareClient() {
             return (
               <Link
                 key={pair.slug}
-                href={getLocalizedPath(`/compare/${pair.slug}/`)}
+                href={getLocalizedPath(`/compare/${safeSlug}/`)}
                 prefetch={false}
                 className="group rounded-2xl border border-zinc-200/90 dark:border-zinc-800/80 bg-white/90 dark:bg-zinc-900/50 p-5 hover:border-indigo-400/70 dark:hover:border-indigo-500/40 hover:bg-white dark:hover:bg-zinc-900/80 shadow-sm hover:shadow-md dark:shadow-none transition-all flex flex-col justify-between space-y-4"
               >

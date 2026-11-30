@@ -1,24 +1,49 @@
 import type { Locale } from '@/i18n/types';
 import raw from '@/data/model_pricing_schema.json';
-import allowlist from '@/data/compare_index_allowlist.json';
+import compareAllowlist from '@/data/compare_index_allowlist.json';
+import modelAllowlist from '@/data/model_index_allowlist.json';
 import verdicts from '@/data/compare_verdicts.json';
 import trending from '@/data/trending_comparisons.json';
 import { buildAlternates, buildLocalizedCanonical, getOgLocale } from '@/lib/seo-alternates';
 
 export const pricingDetailLocales = ['en', 'zh-CN'] as const;
-const indexedPairs = new Set([...allowlist.seed, ...allowlist.searchConsole]);
+
+const indexedPairsEn = new Set([
+  ...(compareAllowlist.seed ?? []),
+  ...(compareAllowlist.searchConsole ?? []),
+]);
+const indexedPairsZhCn = new Set(compareAllowlist.zhCN ?? []);
+const indexedModelsEn = new Set(modelAllowlist.en ?? []);
+const indexedModelsZhCn = new Set(modelAllowlist.zhCN ?? []);
 const verdictPairs = new Set(verdicts.pairs);
 
-export function allowComparison(canonicalSlug: string): boolean {
-  return indexedPairs.has(canonicalSlug);
+export function allowComparison(canonicalSlug: string, locale: Locale = 'en'): boolean {
+  if (locale === 'en') return indexedPairsEn.has(canonicalSlug);
+  if (locale === 'zh-CN') return indexedPairsZhCn.has(canonicalSlug);
+  return false;
+}
+
+export function getComparisonIndexableLocales(canonicalSlug: string): Locale[] {
+  return pricingDetailLocales.filter((locale) => allowComparison(canonicalSlug, locale));
 }
 
 export function hasVerdict(canonicalSlug: string): boolean {
   return verdictPairs.has(canonicalSlug);
 }
 
-export function isIndexablePricingModel(modelId: string): boolean {
-  return !modelId.includes(':');
+export function isIndexablePricingModel(modelId: string, locale: Locale = 'en'): boolean {
+  if (!modelId || modelId.includes(':')) return false;
+  if (locale === 'en') return indexedModelsEn.has(modelId);
+  if (locale === 'zh-CN') return indexedModelsZhCn.has(modelId);
+  return false;
+}
+
+export function allowModelIndex(modelId: string, locale: Locale = 'en'): boolean {
+  return isIndexablePricingModel(modelId, locale);
+}
+
+export function getModelIndexableLocales(modelId: string): Locale[] {
+  return pricingDetailLocales.filter((locale) => isIndexablePricingModel(modelId, locale));
 }
 
 export function decodePricingModelId(routeId: string): string {
@@ -29,12 +54,28 @@ export function decodePricingModelId(routeId: string): string {
   }
 }
 
-export function pricingDetailSeo(path: string, locale: Locale, eligible = true) {
-  const index = eligible && (locale === 'en' || locale === 'zh-CN');
+export function pricingDetailSeo(
+  path: string,
+  locale: Locale,
+  eligible: boolean | readonly Locale[] = true
+) {
+  const allowedLocales: Locale[] = Array.isArray(eligible)
+    ? pricingDetailLocales.filter((candidate) => eligible.includes(candidate))
+    : eligible
+      ? [...pricingDetailLocales]
+      : [];
+  const index = allowedLocales.includes(locale);
+  const ogAlternates = index
+    ? allowedLocales.filter((candidate) => candidate !== locale).map(getOgLocale)
+    : undefined;
+
   return {
-    alternates: index ? buildAlternates(path, locale, pricingDetailLocales) : { canonical: buildLocalizedCanonical(path, locale) },
+    alternates:
+      index && allowedLocales.length > 0
+        ? buildAlternates(path, locale, allowedLocales)
+        : { canonical: buildLocalizedCanonical(path, locale) },
     robots: { index, follow: true },
-    alternateLocale: index ? pricingDetailLocales.filter(candidate => candidate !== locale).map(getOgLocale) : undefined,
+    alternateLocale: ogAlternates && ogAlternates.length > 0 ? ogAlternates : undefined,
   };
 }
 

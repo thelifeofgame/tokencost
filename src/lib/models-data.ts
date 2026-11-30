@@ -14,10 +14,16 @@ import {
   isNonTokenModel,
 } from '@/types/pricing';
 import { calculateModelCost } from './calculator-engine';
+import {
+  buildSafeCompareHref,
+  isValidComparableModelId as isValidComparableIdGuard,
+  normalizeCanonicalCompareSlug,
+} from './compare-slug-guards';
 import rawData from '@/data/model_pricing_schema.json';
 import trendingComparisonsData from '@/data/trending_comparisons.json';
 import nonTokenModelsData from '@/data/non_token_models.json';
 import compareIndexAllowlistData from '@/data/compare_index_allowlist.json';
+import legacyCompareStaticSlugsData from '@/data/legacy_compare_static_slugs.json';
 
 const FEATURED_PRIORITY_ORDER = [
   'gemini-4-neon',
@@ -290,6 +296,8 @@ export const POPULAR_COMPARE_PAIRS = [
   { a: 'deepseek-r1', b: 'o1' },
   { a: 'gemini-1.5-flash', b: 'gpt-4o-mini' },
   { a: 'gemini-1.5-pro', b: 'claude-3-5-sonnet' },
+  { a: 'gemini-1.5-pro', b: 'gpt-4o' },
+  { a: 'gemini-1.5-flash', b: 'gemini-1.5-pro' },
   { a: 'o3-mini', b: 'deepseek-r1' },
   { a: 'deepseek-v3', b: 'gpt-4o' },
   // —— 2026-11-23 本周热点 Open-Weight 对比矩阵扩容（20 组，已按 ASCII 规范序验证）
@@ -444,8 +452,8 @@ export const P0_COMPARE_PAIRS: {
     description: 'Compare Claude 3.5 Haiku ($0.80/$4.00) vs GPT-4o mini ($0.15/$0.60). Analyze lightweight API cost efficiency and caching.',
   },
   {
-    canonicalSlug: 'gemini-1-5-flash-vs-gpt-4o-mini',
-    a: 'gemini-1-5-flash',
+    canonicalSlug: 'gemini-1.5-flash-vs-gpt-4o-mini',
+    a: 'gemini-1.5-flash',
     b: 'gpt-4o-mini',
     targetKeyword: 'gpt-4o-mini vs gemini 1.5 flash cost',
     title: 'Gemini 1.5 Flash vs GPT-4o mini API Pricing & Cost Comparison',
@@ -460,17 +468,17 @@ export const P0_COMPARE_PAIRS: {
     description: 'Compare frontier-grade DeepSeek-V3 ($0.27/$1.10) vs OpenAI economy GPT-4o mini ($0.15/$0.60) for production scaling.',
   },
   {
-    canonicalSlug: 'gemini-1-5-pro-vs-gpt-4o',
-    a: 'gemini-1-5-pro',
+    canonicalSlug: 'gemini-1.5-pro-vs-gpt-4o',
+    a: 'gemini-1.5-pro',
     b: 'gpt-4o',
     targetKeyword: 'gpt-4o vs gemini 1.5 pro pricing',
     title: 'Gemini 1.5 Pro vs GPT-4o API Pricing & Cost Comparison',
     description: 'Compare Google Gemini 1.5 Pro ($1.25/$5.00) vs GPT-4o ($2.50/$10.00). Analyze 2M context window capacity vs 128k tier threshold.',
   },
   {
-    canonicalSlug: 'claude-3-5-sonnet-vs-gemini-1-5-pro',
+    canonicalSlug: 'claude-3-5-sonnet-vs-gemini-1.5-pro',
     a: 'claude-3-5-sonnet',
-    b: 'gemini-1-5-pro',
+    b: 'gemini-1.5-pro',
     targetKeyword: 'claude 3.5 sonnet vs gemini 1.5 pro cost',
     title: 'Claude 3.5 Sonnet vs Gemini 1.5 Pro API Pricing & Cost Comparison',
     description: 'Compare Claude 3.5 Sonnet ($3.00/$15.00) vs Gemini 1.5 Pro ($1.25/$5.00). Evaluate Prompt Caching vs 2M token context window.',
@@ -610,10 +618,18 @@ export function getComparisonData(slug: string): ComparisonData | null {
   if (slugA === 'openai-o1') slugA = 'o1';
   if (slugB === 'openai-o1') slugB = 'o1';
 
+  if (
+    !isValidComparableIdGuard(slugA) ||
+    !isValidComparableIdGuard(slugB) ||
+    slugA.trim().toLowerCase() === slugB.trim().toLowerCase()
+  ) {
+    return null;
+  }
+
   const modelA = findModel(slugA);
   const modelB = findModel(slugB);
 
-  if (!modelA || !modelB) return null;
+  if (!modelA || !modelB || modelA.modelId === modelB.modelId) return null;
 
   // Determine canonical slug
   const sorted = [modelA.modelId, modelB.modelId].sort();
@@ -839,12 +855,16 @@ if (_invalidTier1.length > 0) {
  *  - 已预生成 → /compare/<slug>/（可索引）
  *  - 未预生成 → /compare/view/?slug=<slug>（客户端按需渲染，noindex）
  */
+export function isValidComparableModelId(id: unknown): id is string {
+  return isValidComparableIdGuard(id, _modelIdSet);
+}
+
+export function canonicalCompareSlug(rawSlug: string): string {
+  return normalizeCanonicalCompareSlug(rawSlug, _modelIdSet);
+}
+
 export function compareHref(aId: string, bId: string): string {
-  const sorted = [aId, bId].sort();
-  const slug = `${sorted[0]}-vs-${sorted[1]}`;
-  return hasComparePage(slug)
-    ? `/compare/${slug}/`
-    : `/compare/view/?slug=${encodeURIComponent(slug)}`;
+  return buildSafeCompareHref(aId, bId, _modelIdSet, hasComparePage);
 }
 
 export function getAllCompareStaticSlugs(): string[] {
@@ -889,10 +909,11 @@ export function getAllCompareStaticSlugs(): string[] {
     }
   }
 
-  // 5. Index allowlist (seed + searchConsole)
+  // 5. Index allowlist (seed + searchConsole) + legacy static slugs (noindex, follow)
   const allowlistSlugs = [
     ...(compareIndexAllowlistData.seed ?? []),
     ...(compareIndexAllowlistData.searchConsole ?? []),
+    ...(legacyCompareStaticSlugsData.slugs ?? []),
   ];
   for (const slug of allowlistSlugs) {
     slugs.add(slug);
@@ -904,7 +925,7 @@ export function getAllCompareStaticSlugs(): string[] {
     }
   }
 
-  return Array.from(slugs);
+  return Array.from(slugs).filter((slug) => getComparisonData(slug) !== null);
 }
 
 /**

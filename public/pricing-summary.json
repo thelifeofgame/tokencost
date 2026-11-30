@@ -1,12 +1,20 @@
 {
-  "generatedAt": "2026-11-29T10:17:42.168598+08:00",
-  "lastUpdated": "2026-11-29T10:17:42.168598+08:00",
-  "totalModels": 363,
+  "generatedAt": "2026-11-30T09:02:24.029314+08:00",
+  "lastUpdated": "2026-11-30T09:02:24.029314+08:00",
+  "totalModels": 362,
   "totalProviders": 22,
   "providerOrgsCount": 58,
   "unit": "per_1m_tokens",
   "currency": "USD",
   "alerts": [
+    {
+      "id": "radar-2026-019",
+      "badgeText": "GLM-4.7 -33% · Nov 30 Cutoff",
+      "title": "GLM 4.7 (-33%) & GLM 5.3 Flash (-30%) Drop; Nov 30 Promo & Retirement Cutoff",
+      "highlight": "GLM-4.7 $0.40/$1.75 · Nov 30 Final Day",
+      "primaryUrl": "/calculator/glm-4.7/",
+      "secondaryUrl": null
+    },
     {
       "id": "radar-2026-018",
       "badgeText": "GLM $0.007 · R1-0528 -12% · T-1",
@@ -25,7 +33,7 @@
     },
     {
       "id": "radar-2026-003",
-      "badgeText": "1 Day Left: Nov 30 Cutoff",
+      "badgeText": "Final Day: Nov 30 Cutoff",
       "title": "Gemini 4 Carbon & Argon Intro $2/$10 Pricing Expires Nov 30",
       "highlight": "Doubles to $4/$20 on Dec 1",
       "primaryUrl": "/pricing/gemini-4-carbon-dec-1-migration-guide/",
@@ -38,14 +46,6 @@
       "highlight": "$1.50 In / $17.50 Video (~$0.10/s)",
       "primaryUrl": "/pricing/realtime-voice-world-model-api-costs/",
       "secondaryUrl": "/compare/gemini-4-neon-vs-gpt-6.2-sol/"
-    },
-    {
-      "id": "radar-2026-010",
-      "badgeText": "60% Idle Savings",
-      "title": "OpenAI Launches GPT-Live-1.1 & $0.02/min WebRTC Standby Mode",
-      "highlight": "$0.05 -> $0.02/min Standby",
-      "primaryUrl": "/pricing/realtime-voice-world-model-api-costs/",
-      "secondaryUrl": "/compare/gpt-6.2-astra-vs-claude-opus-5.5/"
     }
   ],
   "topModels": [
@@ -98,8 +98,8 @@
       "maxOutputTokens": 943718,
       "latencyTier": "fast",
       "intelligenceIndex": 61.5,
-      "codingIndex": 1299,
-      "arenaElo": 1384,
+      "codingIndex": 1298,
+      "arenaElo": 1392,
       "throughputTps": 145,
       "ttftSec": 0.25
     },
@@ -116,8 +116,8 @@
       "maxOutputTokens": 943718,
       "latencyTier": "reasoning-medium",
       "intelligenceIndex": 60.1,
-      "codingIndex": 1433,
-      "arenaElo": 1270,
+      "codingIndex": 1434,
+      "arenaElo": 1276,
       "throughputTps": 145,
       "ttftSec": 0.25,
       "pricingNote": "Promotional $2.00/$10.00 expires Nov 30, 2026; doubles +100% to $4.00/$20.00 on Dec 1, 2026."
@@ -135,8 +135,8 @@
       "maxOutputTokens": 128000,
       "latencyTier": "reasoning-heavy",
       "intelligenceIndex": 59.1,
-      "codingIndex": 1309,
-      "arenaElo": 1402,
+      "codingIndex": 1308,
+      "arenaElo": 1403,
       "throughputTps": 45,
       "ttftSec": 0.85
     },
@@ -153,8 +153,8 @@
       "maxOutputTokens": 128000,
       "latencyTier": "standard",
       "intelligenceIndex": 54.7,
-      "codingIndex": 1292,
-      "arenaElo": 1259,
+      "codingIndex": 1291,
+      "arenaElo": 1261,
       "throughputTps": 85,
       "ttftSec": 0.45
     },
@@ -171,8 +171,8 @@
       "maxOutputTokens": 131072,
       "latencyTier": "fast",
       "intelligenceIndex": null,
-      "codingIndex": 1233,
-      "arenaElo": 1233,
+      "codingIndex": 1229,
+      "arenaElo": 1144,
       "throughputTps": 145,
       "ttftSec": 0.25,
       "pricingNote": "Preview floor $0.01/$0.04 ($0.001/M cached, 524K ctx) through Nov 30, 2026."
@@ -200,20 +200,20 @@
       "id": "glm-5.3-flash",
       "name": "Z.ai: GLM 5.3 Flash",
       "provider": "Zhipu AI",
-      "inputPerM": 0.15,
-      "outputPerM": 0.5,
-      "cachedInputPerM": 0.03,
-      "cacheDiscountPercent": 80,
-      "batchDiscountPercent": 84.67,
+      "inputPerM": 0.105,
+      "outputPerM": 0.34,
+      "cachedInputPerM": 0.02,
+      "cacheDiscountPercent": 80.95,
+      "batchDiscountPercent": 78.1,
       "contextWindow": 1048576,
-      "maxOutputTokens": 943717,
+      "maxOutputTokens": 131072,
       "latencyTier": "fast",
       "intelligenceIndex": 27.7,
       "codingIndex": 1319,
-      "arenaElo": 1280,
+      "arenaElo": 1279,
       "throughputTps": 145,
       "ttftSec": 0.25,
-      "pricingNote": "Live OpenRouter rates $0.15/$0.50 ($0.03/M cached, -80% cache, -85% batch)."
+      "pricingNote": "Live OpenRouter rates $0.105/$0.34 ($0.02/M cached, -81% cache, -78% batch)."
     },
     {
       "id": "qwen3-coder-30b-a3b-instruct",
@@ -357,7 +357,7 @@
       "latencyTier": "reasoning-medium",
       "intelligenceIndex": null,
       "codingIndex": 1193,
-      "arenaElo": 1045,
+      "arenaElo": 1044,
       "throughputTps": 145,
       "ttftSec": 0.25
     },
@@ -514,7 +514,7 @@
       "slug": "gpt-6.2-astra-vs-claude-opus-5.5",
       "category": "frontier_flagship",
       "badge": "Peak Intelligence",
-      "headline": "GPT-6.2 Astra vs Claude Opus 5.5: AA 62.1 算力巅峰对决 ELO 1402 编程王者",
+      "headline": "GPT-6.2 Astra vs Claude Opus 5.5: AA 62.1 算力巅峰对决 ELO 1403 编程王者",
       "cheaperModel": "claude-opus-5.5",
       "costReductionPercent": 50,
       "url": "/compare/gpt-6.2-astra-vs-claude-opus-5.5/"

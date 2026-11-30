@@ -10,7 +10,7 @@
         "output": 27,
         "cached": 0.3
       },
-      "priceVerifiedAt": "2026-11-29",
+      "priceVerifiedAt": "2026-11-30",
       "paymentMethods": [
         "支付宝",
         "微信支付",
@@ -19,7 +19,7 @@
       "paymentSource": "https://static.deepseek.com/faq/index.html?lang=zh",
       "paymentVerifiedAt": "2026-11-29",
       "schemaUsdPerMillion": {
-        "input": 0.89,
+        "input": 0.8812,
         "output": 1.5069,
         "cached": 0.2
       },

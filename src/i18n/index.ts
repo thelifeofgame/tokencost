@@ -5,6 +5,11 @@ import { zhTW } from './locales/zh-TW';
 import { ja } from './locales/ja';
 import { ko } from './locales/ko';
 import { es } from './locales/es';
+import {
+  buildNormalizedLocalizedPath,
+  extractLocaleFromNormalizedPath,
+  splitPathAndSuffix,
+} from '@/lib/path-normalization';
 
 export * from './types';
 
@@ -91,39 +96,23 @@ export function isValidLocale(locale: string): locale is Locale {
 /**
  * Extracts the locale from a given pathname or URL, e.g.:
  * 'https://tokencostsai.com/zh-CN/compare/' => { locale: 'zh-CN', pathnameWithoutLocale: '/compare/' }
- * '/zh-CN/compare/' => { locale: 'zh-CN', pathnameWithoutLocale: '/compare/' }
+ * '/zh-CN/models/glm-4.7' => { locale: 'zh-CN', pathnameWithoutLocale: '/models/glm-4.7/' }
  * '/compare/' => { locale: 'en', pathnameWithoutLocale: '/compare/' }
  */
 export function extractLocaleFromPath(pathname: string): {
   locale: Locale;
   pathnameWithoutLocale: string;
 } {
-  const pathOnly = pathname.replace(/^https?:\/\/[^/]+/, '') || '/';
-  const segments = pathOnly.split('/').filter(Boolean);
-  if (segments.length > 0 && isValidLocale(segments[0])) {
-    const locale = segments[0];
-    const rest = segments.slice(1).join('/');
-    const pathnameWithoutLocale = rest ? `/${rest}/` : '/';
-    return { locale, pathnameWithoutLocale };
-  }
-  return {
-    locale: DEFAULT_LOCALE,
-    pathnameWithoutLocale: pathOnly.startsWith('/') ? pathOnly : `/${pathOnly}`,
-  };
+  return extractLocaleFromNormalizedPath(pathname);
 }
 
 /**
- * Builds a localized path:
- * e.g. path='/compare/deepseek-r1-vs-openai-o1/', locale='zh-CN' => '/zh-CN/compare/deepseek-r1-vs-openai-o1/'
- * e.g. path='/compare/', locale='en' => '/compare/' (default locale has no prefix)
+ * Builds a localized path, guaranteeing trailing slash for all page routes
+ * (even dotted/colon slugs like /models/glm-4.7/ or /models/gemma-4-26b-a4b-it:free/)
+ * before ?query or #hash, while preserving static asset filenames cleanly.
  */
 export function getLocalizedPath(path: string, locale: Locale): string {
-  const { pathnameWithoutLocale } = extractLocaleFromPath(path);
-  const cleanPath = pathnameWithoutLocale.replace(/^\/+/, '');
-  if (locale === DEFAULT_LOCALE) {
-    return cleanPath ? `/${cleanPath}` : '/';
-  }
-  return cleanPath ? `/${locale}/${cleanPath}` : `/${locale}/`;
+  return buildNormalizedLocalizedPath(path, locale);
 }
 
 /**
@@ -132,18 +121,17 @@ export function getLocalizedPath(path: string, locale: Locale): string {
 export function generateHreflangTags(canonicalPath: string) {
   const baseUrl = 'https://tokencostsai.com';
   const { pathnameWithoutLocale } = extractLocaleFromPath(canonicalPath);
-  const cleanPath = pathnameWithoutLocale.replace(/^\/+|\/+$/g, '');
+  const { rawPath } = splitPathAndSuffix(pathnameWithoutLocale);
+  const cleanPath = rawPath.replace(/^\/+|\/+$/g, '');
   const suffix = cleanPath ? `${cleanPath}/` : '';
 
   const alternates: { hrefLang: string; href: string }[] = [];
 
-  // Default fallback (x-default points to default en)
   alternates.push({
     hrefLang: 'x-default',
     href: `${baseUrl}/${suffix}`,
   });
 
-  // All 6 locales
   for (const loc of SUPPORTED_LOCALES) {
     if (loc.code === DEFAULT_LOCALE) {
       alternates.push({

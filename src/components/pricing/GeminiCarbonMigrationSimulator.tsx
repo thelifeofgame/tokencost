@@ -59,7 +59,7 @@ const TARGET_PRESETS: CandidatePreset[] = [
     contextLabel: '1M ctx · 95% Cache',
     badge: 'Zero Price Jump ($2/$10)',
     note: 'Direct $2/$10 drop-in parity with 95% cache reads and predictable long-term enterprise rate cards.',
-    targetPath: '/compare/gemini-4-carbon-vs-claude-sonnet-5.5/',
+    targetPath: '/compare/claude-sonnet-5.5-vs-gemini-4-carbon/',
   },
   {
     id: 'gpt-6.2-sol',

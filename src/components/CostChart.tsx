@@ -244,7 +244,7 @@ export default function CostChart({ breakdowns }: CostChartProps) {
                         #{index + 1}
                       </span>
                       <Link
-                        href={getLocalizedPath(`/models/${item.model.modelId}`)}
+                        href={getLocalizedPath(`/models/${item.model.modelId}/`)}
                         prefetch={false}
                         className="font-medium text-zinc-900 dark:text-zinc-200 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors truncate"
                         title={item.model.modelName}

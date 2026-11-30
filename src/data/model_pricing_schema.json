@@ -3,7 +3,7 @@
   "title": "Global LLM Official Pricing, Benchmarks and Performance Schema",
   "description": "Standardized schema tracking official API token rates, prompt caching, batch discounts, context windows, Artificial Analysis benchmarks, and throughput/latency metrics for leading foundational LLM providers.",
   "version": "2.1.0",
-  "lastUpdated": "2026-11-29T10:17:42.168598+08:00",
+  "lastUpdated": "2026-11-30T09:02:24.029314+08:00",
   "currency": "USD",
   "unit": "per_1m_tokens",
   "referenceSources": [
@@ -750,9 +750,9 @@
       },
       "benchmarks": {
         "intelligenceIndex": 59.1,
-        "codingIndex": 1309,
+        "codingIndex": 1308,
         "agenticIndex": null,
-        "arenaElo": 1402,
+        "arenaElo": 1403,
         "evalSources": [
           "Artificial Analysis",
           "Design Arena"
@@ -821,9 +821,9 @@
       },
       "benchmarks": {
         "intelligenceIndex": 54.7,
-        "codingIndex": 1292,
+        "codingIndex": 1291,
         "agenticIndex": null,
-        "arenaElo": 1259,
+        "arenaElo": 1261,
         "evalSources": [
           "Artificial Analysis",
           "Design Arena"
@@ -931,9 +931,9 @@
       },
       "benchmarks": {
         "intelligenceIndex": null,
-        "codingIndex": 1271,
+        "codingIndex": 1270,
         "agenticIndex": null,
-        "arenaElo": 1172,
+        "arenaElo": 1171,
         "evalSources": [
           "Artificial Analysis",
           "Design Arena"
@@ -1029,10 +1029,10 @@
       "modelId": "deepseek-v4-pro",
       "modelName": "DeepSeek: DeepSeek V4 Pro 0423",
       "providerOrg": "DeepSeek",
-      "inputPerM": 0.89,
+      "inputPerM": 0.8812,
       "outputPerM": 1.5069,
       "cachedInputPerM": 0.2,
-      "cacheDiscountPercent": 77.53,
+      "cacheDiscountPercent": 77.3,
       "batchDiscountPercent": 0.0,
       "contextWindow": 1048576,
       "maxOutputTokens": 393216,
@@ -1291,7 +1291,7 @@
         "intelligenceIndex": 32.4,
         "codingIndex": 1342,
         "agenticIndex": null,
-        "arenaElo": 1267,
+        "arenaElo": 1272,
         "evalSources": [
           "Artificial Analysis",
           "Design Arena"
@@ -1370,7 +1370,7 @@
       },
       "benchmarks": {
         "intelligenceIndex": 50.5,
-        "codingIndex": 1277,
+        "codingIndex": 1279,
         "agenticIndex": null,
         "arenaElo": 1266,
         "evalSources": [
@@ -1416,9 +1416,9 @@
       },
       "benchmarks": {
         "intelligenceIndex": 60.1,
-        "codingIndex": 1433,
+        "codingIndex": 1434,
         "agenticIndex": null,
-        "arenaElo": 1270,
+        "arenaElo": 1276,
         "evalSources": [
           "Artificial Analysis",
           "Design Arena"
@@ -1464,7 +1464,7 @@
         "intelligenceIndex": 54.1,
         "codingIndex": 1387,
         "agenticIndex": null,
-        "arenaElo": 1314,
+        "arenaElo": 1302,
         "evalSources": [
           "Artificial Analysis",
           "Design Arena"
@@ -1498,9 +1498,9 @@
       },
       "benchmarks": {
         "intelligenceIndex": 61.5,
-        "codingIndex": 1299,
+        "codingIndex": 1298,
         "agenticIndex": null,
-        "arenaElo": 1384,
+        "arenaElo": 1392,
         "evalSources": [
           "Artificial Analysis",
           "Design Arena"
@@ -1891,7 +1891,7 @@
       },
       "benchmarks": {
         "intelligenceIndex": 54.7,
-        "codingIndex": 1270,
+        "codingIndex": 1269,
         "agenticIndex": null,
         "arenaElo": 1187,
         "evalSources": [
@@ -2172,9 +2172,9 @@
       },
       "benchmarks": {
         "intelligenceIndex": null,
-        "codingIndex": 1233,
+        "codingIndex": 1229,
         "agenticIndex": null,
-        "arenaElo": 1233,
+        "arenaElo": 1144,
         "evalSources": [
           "Design Arena"
         ]
@@ -2215,9 +2215,9 @@
       },
       "benchmarks": {
         "intelligenceIndex": null,
-        "codingIndex": 1170,
+        "codingIndex": 1169,
         "agenticIndex": null,
-        "arenaElo": 1064,
+        "arenaElo": 1063,
         "evalSources": [
           "Artificial Analysis",
           "Design Arena"
@@ -2286,9 +2286,9 @@
       },
       "benchmarks": {
         "intelligenceIndex": 14.2,
-        "codingIndex": 1074,
+        "codingIndex": 1073,
         "agenticIndex": null,
-        "arenaElo": 1074,
+        "arenaElo": 1073,
         "evalSources": [
           "Artificial Analysis",
           "Design Arena"
@@ -2322,9 +2322,9 @@
       },
       "benchmarks": {
         "intelligenceIndex": null,
-        "codingIndex": 1113,
+        "codingIndex": 1112,
         "agenticIndex": null,
-        "arenaElo": 1036,
+        "arenaElo": 1037,
         "evalSources": [
           "Artificial Analysis",
           "Design Arena"
@@ -2463,7 +2463,7 @@
       },
       "benchmarks": {
         "intelligenceIndex": 31,
-        "codingIndex": 1219,
+        "codingIndex": 1218,
         "agenticIndex": null,
         "arenaElo": 1156,
         "evalSources": [
@@ -2922,7 +2922,7 @@
         "intelligenceIndex": null,
         "codingIndex": 1079,
         "agenticIndex": null,
-        "arenaElo": 959,
+        "arenaElo": 958,
         "evalSources": [
           "Artificial Analysis",
           "Design Arena"
@@ -3466,10 +3466,10 @@
       "modelId": "qwen3.5-9b",
       "modelName": "Qwen: Qwen3.5-9B",
       "providerOrg": "Alibaba Qwen",
-      "inputPerM": 0.085,
-      "outputPerM": 0.125,
-      "cachedInputPerM": 0.0765,
-      "cacheDiscountPercent": 10.0,
+      "inputPerM": 0.083,
+      "outputPerM": 0.121,
+      "cachedInputPerM": 0.074,
+      "cacheDiscountPercent": 10.84,
       "batchDiscountPercent": 40.0,
       "contextWindow": 262144,
       "maxOutputTokens": 40960,
@@ -3731,7 +3731,7 @@
         "intelligenceIndex": null,
         "codingIndex": 1277,
         "agenticIndex": null,
-        "arenaElo": 1168,
+        "arenaElo": 1167,
         "evalSources": [
           "Design Arena"
         ]
@@ -3799,7 +3799,7 @@
       },
       "benchmarks": {
         "intelligenceIndex": null,
-        "codingIndex": 1177,
+        "codingIndex": 1176,
         "agenticIndex": null,
         "arenaElo": 1105,
         "evalSources": [
@@ -3836,7 +3836,7 @@
         "intelligenceIndex": null,
         "codingIndex": 1310,
         "agenticIndex": null,
-        "arenaElo": 1204,
+        "arenaElo": 1203,
         "evalSources": [
           "Design Arena"
         ]
@@ -4395,9 +4395,9 @@
       },
       "benchmarks": {
         "intelligenceIndex": 64.8,
-        "codingIndex": 1337,
+        "codingIndex": 1335,
         "agenticIndex": null,
-        "arenaElo": 1357,
+        "arenaElo": 1358,
         "evalSources": [
           "Artificial Analysis",
           "Design Arena"
@@ -4433,7 +4433,7 @@
         "intelligenceIndex": 7.4,
         "codingIndex": 1156,
         "agenticIndex": null,
-        "arenaElo": 1037,
+        "arenaElo": 1036,
         "evalSources": [
           "Artificial Analysis",
           "Design Arena"
@@ -4469,7 +4469,7 @@
         "intelligenceIndex": 36.5,
         "codingIndex": 1336,
         "agenticIndex": null,
-        "arenaElo": 1304,
+        "arenaElo": 1137,
         "evalSources": [
           "Artificial Analysis",
           "Design Arena"
@@ -4653,9 +4653,9 @@
       },
       "benchmarks": {
         "intelligenceIndex": null,
-        "codingIndex": 1201,
+        "codingIndex": 1200,
         "agenticIndex": null,
-        "arenaElo": 1183,
+        "arenaElo": 1182,
         "evalSources": [
           "Design Arena"
         ]
@@ -4690,7 +4690,7 @@
         "intelligenceIndex": null,
         "codingIndex": 1224,
         "agenticIndex": null,
-        "arenaElo": 1122,
+        "arenaElo": 1121,
         "evalSources": [
           "Artificial Analysis",
           "Design Arena"
@@ -4731,9 +4731,9 @@
       },
       "benchmarks": {
         "intelligenceIndex": null,
-        "codingIndex": 1158,
+        "codingIndex": 1157,
         "agenticIndex": null,
-        "arenaElo": 1118,
+        "arenaElo": 1117,
         "evalSources": [
           "Artificial Analysis",
           "Design Arena"
@@ -5313,9 +5313,9 @@
       },
       "benchmarks": {
         "intelligenceIndex": null,
-        "codingIndex": 1180,
+        "codingIndex": 1179,
         "agenticIndex": null,
-        "arenaElo": 1076,
+        "arenaElo": 1075,
         "evalSources": [
           "Artificial Analysis",
           "Design Arena"
@@ -5401,7 +5401,7 @@
         "intelligenceIndex": null,
         "codingIndex": 1205,
         "agenticIndex": null,
-        "arenaElo": 1097,
+        "arenaElo": 1096,
         "evalSources": [
           "Artificial Analysis",
           "Design Arena"
@@ -5444,7 +5444,7 @@
         "intelligenceIndex": null,
         "codingIndex": 1212,
         "agenticIndex": null,
-        "arenaElo": 1113,
+        "arenaElo": 1112,
         "evalSources": [
           "Artificial Analysis",
           "Design Arena"
@@ -5570,13 +5570,13 @@
       "notes": "Gemini 2.5 Flash is Google's state-of-the-art workhorse model, specifically designed for advanced reasoning, coding, mathematics, and scientific tasks. It includes built-in \"thinking\" capabilities,...",
       "status": "scheduled_auto_route",
       "effectiveChangeDate": "2026-12-01",
-      "autoRouteTarget": "gemini-3.5-flash-lite",
       "priceAfterChange": {
         "inputPerM": 0.3,
         "outputPerM": 2.5,
         "cachedInputPerM": 0.03,
         "note": "Deprecated; effective 2026-12-01 all API requests auto-route to gemini-3.5-flash-lite and bill at $0.30/$2.50 ($0.03 cached)."
-      }
+      },
+      "autoRouteTarget": "gemini-3.5-flash-lite"
     },
     {
       "modelId": "gemini-2.5-flash-image",
@@ -5672,7 +5672,7 @@
         "intelligenceIndex": null,
         "codingIndex": 1193,
         "agenticIndex": null,
-        "arenaElo": 1045,
+        "arenaElo": 1044,
         "evalSources": [
           "Artificial Analysis",
           "Design Arena"
@@ -5685,13 +5685,13 @@
       "notes": "Gemini 2.5 Pro is Google’s state-of-the-art AI model designed for advanced reasoning, coding, mathematics, and scientific tasks. It employs “thinking” capabilities, enabling it to reason through re...",
       "status": "scheduled_auto_route",
       "effectiveChangeDate": "2026-12-01",
-      "autoRouteTarget": "gemini-3.8-flash",
       "priceAfterChange": {
         "inputPerM": 0.825,
         "outputPerM": 4.125,
         "cachedInputPerM": 0.0825,
         "note": "Deprecated; effective 2026-12-01 all API requests auto-route to gemini-3.8-flash and bill at $0.825/$4.125 ($0.0825 cached)."
-      }
+      },
+      "autoRouteTarget": "gemini-3.8-flash"
     },
     {
       "modelId": "gemini-2.5-pro-preview",
@@ -5750,7 +5750,7 @@
       },
       "benchmarks": {
         "intelligenceIndex": null,
-        "codingIndex": 1079,
+        "codingIndex": 1078,
         "agenticIndex": null,
         "arenaElo": 1073,
         "evalSources": [
@@ -6032,7 +6032,7 @@
       },
       "benchmarks": {
         "intelligenceIndex": null,
-        "codingIndex": 1094,
+        "codingIndex": 1093,
         "agenticIndex": null,
         "arenaElo": 1061,
         "evalSources": [
@@ -6173,7 +6173,7 @@
       },
       "benchmarks": {
         "intelligenceIndex": null,
-        "codingIndex": 1166,
+        "codingIndex": 1165,
         "agenticIndex": null,
         "arenaElo": 1124,
         "evalSources": [
@@ -6208,7 +6208,7 @@
       },
       "benchmarks": {
         "intelligenceIndex": null,
-        "codingIndex": 1196,
+        "codingIndex": 1195,
         "agenticIndex": null,
         "arenaElo": 1180,
         "evalSources": [
@@ -6245,7 +6245,7 @@
         "intelligenceIndex": 30.7,
         "codingIndex": 1206,
         "agenticIndex": null,
-        "arenaElo": 1088,
+        "arenaElo": 1087,
         "evalSources": [
           "Artificial Analysis",
           "Design Arena"
@@ -7401,7 +7401,7 @@
         "intelligenceIndex": null,
         "codingIndex": 921,
         "agenticIndex": null,
-        "arenaElo": 866,
+        "arenaElo": 865,
         "evalSources": [
           "Artificial Analysis",
           "Design Arena"
@@ -7542,9 +7542,9 @@
       },
       "benchmarks": {
         "intelligenceIndex": 6.3,
-        "codingIndex": 1202,
+        "codingIndex": 1201,
         "agenticIndex": null,
-        "arenaElo": 1035,
+        "arenaElo": 1031,
         "evalSources": [
           "Artificial Analysis",
           "Design Arena"
@@ -7580,7 +7580,7 @@
         "intelligenceIndex": null,
         "codingIndex": 1174,
         "agenticIndex": null,
-        "arenaElo": 1131,
+        "arenaElo": 1130,
         "evalSources": [
           "Design Arena"
         ]
@@ -7683,7 +7683,7 @@
       },
       "benchmarks": {
         "intelligenceIndex": 36.6,
-        "codingIndex": 1276,
+        "codingIndex": 1275,
         "agenticIndex": null,
         "arenaElo": 1280,
         "evalSources": [
@@ -7754,7 +7754,7 @@
       },
       "benchmarks": {
         "intelligenceIndex": 24.9,
-        "codingIndex": 1346,
+        "codingIndex": 1345,
         "agenticIndex": null,
         "arenaElo": 1216,
         "evalSources": [
@@ -7792,7 +7792,7 @@
         "intelligenceIndex": 43.7,
         "codingIndex": 1445,
         "agenticIndex": null,
-        "arenaElo": 1113,
+        "arenaElo": 1132,
         "evalSources": [
           "Artificial Analysis",
           "Design Arena"
@@ -7947,7 +7947,7 @@
         "intelligenceIndex": 19,
         "codingIndex": 1180,
         "agenticIndex": null,
-        "arenaElo": 1113,
+        "arenaElo": 1112,
         "evalSources": [
           "Artificial Analysis",
           "Design Arena"
@@ -7998,7 +7998,7 @@
         "throughputTokensPerSec": 145.0,
         "timeToFirstTokenSec": 0.25
       },
-      "notes": "MiniMax-M3.1-Flash is a multimodal model from MiniMax for complex agentic, coding, and cybersecurity tasks. MiniMax official API charges a flat $0.15/$0.60 per 1M ($0.015 cached) 24/7 with no official off-peak window (OpenRouter 3rd-party route has a 15:00-01:00 UTC 50% override at $0.075/$0.30).",
+      "notes": "MiniMax-M3.1-Flash is a multimodal model from MiniMax for complex agentic, coding, and cybersecurity tasks. MiniMax official API charges flat $0.15/$0.60 per 1M ($0.015 cached) 24/7 with no off-peak window; OpenRouter 3rd-party route applies 50% off during 15:00-01:00 UTC.",
       "offPeakDiscount": {
         "supported": false,
         "policyScope": "none_official",
@@ -8279,7 +8279,7 @@
         "intelligenceIndex": null,
         "codingIndex": 1183,
         "agenticIndex": null,
-        "arenaElo": 1064,
+        "arenaElo": 1063,
         "evalSources": [
           "Artificial Analysis",
           "Design Arena"
@@ -8748,42 +8748,6 @@
       "notes": "Moondream 3.1 is a vision-language model from Moondream, the successor to Moondream 3 Preview, with 9B total parameters and 2B active (mixture-of-experts). It handles visual question answering, cap..."
     },
     {
-      "modelId": "kimi-k2",
-      "modelName": "MoonshotAI: Kimi K2 0711",
-      "providerOrg": "Moonshot AI",
-      "inputPerM": 0.57,
-      "outputPerM": 2.3,
-      "cachedInputPerM": 0.1425,
-      "cacheDiscountPercent": 75.0,
-      "batchDiscountPercent": 50.0,
-      "contextWindow": 131072,
-      "maxOutputTokens": 98304,
-      "latencyTier": "standard",
-      "officialDocUrl": "https://platform.moonshot.cn/docs/pricing",
-      "affiliateTag": null,
-      "capabilities": {
-        "reasoning": false,
-        "vision": false,
-        "functionCalling": true,
-        "structuredOutputs": false
-      },
-      "benchmarks": {
-        "intelligenceIndex": null,
-        "codingIndex": 1074,
-        "agenticIndex": null,
-        "arenaElo": 1074,
-        "evalSources": [
-          "Artificial Analysis",
-          "Design Arena"
-        ]
-      },
-      "performance": {
-        "throughputTokensPerSec": 85.0,
-        "timeToFirstTokenSec": 0.45
-      },
-      "notes": "Kimi K2 Instruct is a large-scale Mixture-of-Experts (MoE) language model developed by Moonshot AI, featuring 1 trillion total parameters with 32 billion active per forward pass. It is optimized fo..."
-    },
-    {
       "modelId": "kimi-k2-0905",
       "modelName": "MoonshotAI: Kimi K2 0905",
       "providerOrg": "Moonshot AI",
@@ -8841,7 +8805,7 @@
       },
       "benchmarks": {
         "intelligenceIndex": null,
-        "codingIndex": 1104,
+        "codingIndex": 1103,
         "agenticIndex": null,
         "arenaElo": 1107,
         "evalSources": [
@@ -8915,7 +8879,7 @@
         "intelligenceIndex": null,
         "codingIndex": 1144,
         "agenticIndex": null,
-        "arenaElo": 1077,
+        "arenaElo": 1076,
         "evalSources": [
           "Artificial Analysis",
           "Design Arena"
@@ -8949,9 +8913,9 @@
       },
       "benchmarks": {
         "intelligenceIndex": 17.4,
-        "codingIndex": 1267,
+        "codingIndex": 1266,
         "agenticIndex": null,
-        "arenaElo": 1202,
+        "arenaElo": 1201,
         "evalSources": [
           "Artificial Analysis",
           "Design Arena"
@@ -8985,9 +8949,9 @@
       },
       "benchmarks": {
         "intelligenceIndex": 46.6,
-        "codingIndex": 1294,
+        "codingIndex": 1293,
         "agenticIndex": null,
-        "arenaElo": 1164,
+        "arenaElo": 1163,
         "evalSources": [
           "Artificial Analysis",
           "Design Arena"
@@ -9410,7 +9374,7 @@
         "intelligenceIndex": 13.6,
         "codingIndex": 1189,
         "agenticIndex": null,
-        "arenaElo": 1091,
+        "arenaElo": 877,
         "evalSources": [
           "Artificial Analysis",
           "Design Arena"
@@ -9446,7 +9410,7 @@
         "intelligenceIndex": 13.6,
         "codingIndex": 1189,
         "agenticIndex": null,
-        "arenaElo": 1091,
+        "arenaElo": 877,
         "evalSources": [
           "Artificial Analysis",
           "Design Arena"
@@ -9725,7 +9689,7 @@
       },
       "benchmarks": {
         "intelligenceIndex": null,
-        "codingIndex": 1067,
+        "codingIndex": 1066,
         "agenticIndex": null,
         "arenaElo": 814,
         "evalSources": [
@@ -9760,7 +9724,7 @@
       },
       "benchmarks": {
         "intelligenceIndex": null,
-        "codingIndex": 1035,
+        "codingIndex": 1034,
         "agenticIndex": null,
         "arenaElo": 801,
         "evalSources": [
@@ -10078,7 +10042,7 @@
         "intelligenceIndex": null,
         "codingIndex": 1156,
         "agenticIndex": null,
-        "arenaElo": 1002,
+        "arenaElo": 1001,
         "evalSources": [
           "Artificial Analysis",
           "Design Arena"
@@ -10467,7 +10431,7 @@
       },
       "benchmarks": {
         "intelligenceIndex": null,
-        "codingIndex": 1001,
+        "codingIndex": 1000,
         "agenticIndex": null,
         "arenaElo": 1084,
         "evalSources": [
@@ -10504,7 +10468,7 @@
         "intelligenceIndex": null,
         "codingIndex": 1253,
         "agenticIndex": null,
-        "arenaElo": 1066,
+        "arenaElo": 1065,
         "evalSources": [
           "Design Arena"
         ]
@@ -11592,7 +11556,7 @@
         "intelligenceIndex": 17.7,
         "codingIndex": 1272,
         "agenticIndex": null,
-        "arenaElo": 1097,
+        "arenaElo": 1103,
         "evalSources": [
           "Artificial Analysis",
           "Design Arena"
@@ -12259,7 +12223,7 @@
         "intelligenceIndex": null,
         "codingIndex": 1216,
         "agenticIndex": null,
-        "arenaElo": 1138,
+        "arenaElo": 1137,
         "evalSources": [
           "Design Arena"
         ]
@@ -12299,9 +12263,9 @@
       },
       "benchmarks": {
         "intelligenceIndex": 34.6,
-        "codingIndex": 1308,
+        "codingIndex": 1309,
         "agenticIndex": null,
-        "arenaElo": 1244,
+        "arenaElo": 1248,
         "evalSources": [
           "Artificial Analysis",
           "Design Arena"
@@ -12337,7 +12301,7 @@
         "intelligenceIndex": null,
         "codingIndex": 1277,
         "agenticIndex": null,
-        "arenaElo": 1203,
+        "arenaElo": 1198,
         "evalSources": [
           "Design Arena"
         ]
@@ -12517,9 +12481,9 @@
       },
       "benchmarks": {
         "intelligenceIndex": 12.5,
-        "codingIndex": 1164,
+        "codingIndex": 1163,
         "agenticIndex": null,
-        "arenaElo": 1164,
+        "arenaElo": 1163,
         "evalSources": [
           "Artificial Analysis",
           "Design Arena"
@@ -12906,7 +12870,7 @@
         "intelligenceIndex": null,
         "codingIndex": 1206,
         "agenticIndex": null,
-        "arenaElo": 1135,
+        "arenaElo": 1134,
         "evalSources": [
           "Artificial Analysis",
           "Design Arena"
@@ -12942,7 +12906,7 @@
         "intelligenceIndex": null,
         "codingIndex": 1178,
         "agenticIndex": null,
-        "arenaElo": 1087,
+        "arenaElo": 1086,
         "evalSources": [
           "Artificial Analysis",
           "Design Arena"
@@ -13013,7 +12977,7 @@
         "intelligenceIndex": null,
         "codingIndex": 1207,
         "agenticIndex": null,
-        "arenaElo": 1074,
+        "arenaElo": 1075,
         "evalSources": [
           "Artificial Analysis",
           "Design Arena"
@@ -13064,10 +13028,10 @@
       "modelId": "glm-4.7",
       "modelName": "Z.ai: GLM 4.7",
       "providerOrg": "Zhipu AI",
-      "inputPerM": 0.6,
-      "outputPerM": 2.2,
-      "cachedInputPerM": 0.11,
-      "cacheDiscountPercent": 81.67,
+      "inputPerM": 0.4,
+      "outputPerM": 1.75,
+      "cachedInputPerM": 0.08,
+      "cacheDiscountPercent": 80.0,
       "batchDiscountPercent": 50.0,
       "contextWindow": 204800,
       "maxOutputTokens": 131072,
@@ -13154,7 +13118,7 @@
       },
       "benchmarks": {
         "intelligenceIndex": null,
-        "codingIndex": 1288,
+        "codingIndex": 1287,
         "agenticIndex": null,
         "arenaElo": 1137,
         "evalSources": [
@@ -13261,7 +13225,7 @@
       },
       "benchmarks": {
         "intelligenceIndex": null,
-        "codingIndex": 1192,
+        "codingIndex": 1191,
         "agenticIndex": null,
         "arenaElo": 1156,
         "evalSources": [
@@ -13325,13 +13289,13 @@
       "modelId": "glm-5.3-flash",
       "modelName": "Z.ai: GLM 5.3 Flash",
       "providerOrg": "Zhipu AI",
-      "inputPerM": 0.15,
-      "outputPerM": 0.5,
-      "cachedInputPerM": 0.03,
-      "cacheDiscountPercent": 80.0,
-      "batchDiscountPercent": 84.67,
+      "inputPerM": 0.105,
+      "outputPerM": 0.34,
+      "cachedInputPerM": 0.02,
+      "cacheDiscountPercent": 80.95,
+      "batchDiscountPercent": 78.1,
       "contextWindow": 1048576,
-      "maxOutputTokens": 943717,
+      "maxOutputTokens": 131072,
       "latencyTier": "fast",
       "officialDocUrl": "https://open.bigmodel.cn/pricing",
       "affiliateTag": null,
@@ -13345,7 +13309,7 @@
         "intelligenceIndex": 27.7,
         "codingIndex": 1319,
         "agenticIndex": null,
-        "arenaElo": 1280,
+        "arenaElo": 1279,
         "evalSources": [
           "Artificial Analysis",
           "Design Arena"
@@ -13484,7 +13448,7 @@
       },
       "benchmarks": {
         "intelligenceIndex": null,
-        "codingIndex": 1093,
+        "codingIndex": 1092,
         "agenticIndex": null,
         "arenaElo": 1049,
         "evalSources": [

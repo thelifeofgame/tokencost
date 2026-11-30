@@ -1,12 +1,20 @@
 import PriceVerificationDate from "@/components/PriceVerificationDate";
-import { pricingDetailSeo, priceVerifiedAt, decodePricingModelId, isIndexablePricingModel } from '@/lib/pricing-detail-seo';
+import {
+  pricingDetailSeo,
+  getModelIndexableLocales,
+  allowComparison,
+  priceVerifiedAt,
+  decodePricingModelId,
+} from '@/lib/pricing-detail-seo';
 import SubscribeBox from '@/components/SubscribeBox';
+import ModelDetailQuickSimulator from '@/components/ModelDetailQuickSimulator';
 import React from 'react';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
-import { MODELS_DATA, TIER1_MODELS, compareHref } from '@/lib/models-data';
+import { MODELS_DATA, TIER1_MODELS, compareHref, canonicalCompareSlug, isValidComparableModelId } from '@/lib/models-data';
 import { HARNESS_TOOLS, getRecommendedHarnessesForModel } from '@/lib/harness-data';
-import { ExternalLink, ArrowRight, ChevronLeft, Sparkles, Terminal, Calculator } from 'lucide-react';
+import { computeSingleCallCostUsd } from '@/lib/compare-analytics';
+import { ExternalLink, ArrowRight, ChevronLeft, Sparkles, Terminal, Calculator, Layers } from 'lucide-react';
 import Link from 'next/link';
 import SchemaOrg from '@/components/seo/SchemaOrg';
 import TrackedAffiliateLink from '@/components/TrackedAffiliateLink';
@@ -31,7 +39,11 @@ export function buildModelMetadata(id: string, locale: Locale = 'en'): Metadata 
   }
 
   const { title, description, keywords } = getLocalizedModelMeta(model, locale);
-  const { alternates, robots, alternateLocale } = pricingDetailSeo(`/models/${model.modelId}/`, locale, isIndexablePricingModel(model.modelId));
+  const { alternates, robots, alternateLocale } = pricingDetailSeo(
+    `/models/${model.modelId}/`,
+    locale,
+    getModelIndexableLocales(model.modelId)
+  );
 
   return {
     title,
@@ -66,24 +78,75 @@ export default function ModelDetailPage({
   locale?: Locale;
 }) {
   const detail = getTranslation(locale).detail;
+  const isZh = locale === 'zh-CN' || locale === 'zh-TW';
   const model = MODELS_DATA.find((m) => m.modelId === decodePricingModelId(params.id));
 
   if (!model) {
     return notFound();
   }
 
-  const tier1Siblings = TIER1_MODELS.filter((id) => id !== model.modelId)
+  const tier1Siblings = isValidComparableModelId(model.modelId)
+    ? TIER1_MODELS.filter((id) => id !== model.modelId && isValidComparableModelId(id))
     .map((id) => MODELS_DATA.find((m) => m.modelId === id))
     .filter((m): m is NonNullable<typeof m> => Boolean(m))
-    .sort(
-      (a, b) =>
+    .sort((a, b) => {
+      const aSlug = canonicalCompareSlug(`${model.modelId}-vs-${a.modelId}`);
+      const bSlug = canonicalCompareSlug(`${model.modelId}-vs-${b.modelId}`);
+      const aIndexed = allowComparison(aSlug, locale === 'zh-CN' ? 'zh-CN' : 'en') ? 0 : 1;
+      const bIndexed = allowComparison(bSlug, locale === 'zh-CN' ? 'zh-CN' : 'en') ? 0 : 1;
+      if (aIndexed !== bIndexed) return aIndexed - bIndexed;
+      return (
         Math.abs(a.inputPerM - model.inputPerM) -
         Math.abs(b.inputPerM - model.inputPerM)
-    );
+      );
+    })
+    : [];
   const isTier1Model = TIER1_MODELS.includes(model.modelId);
   const featuredSiblings = tier1Siblings.slice(0, isTier1Model ? 8 : 4);
   const restSiblings = isTier1Model ? tier1Siblings.slice(8) : [];
   const recommendedHarnesses = getRecommendedHarnessesForModel(model.modelId);
+
+  // SSR workload bill projections for this specific model
+  const ssrWorkloads = [
+    {
+      id: 'rag',
+      label: isZh ? 'RAG 客服检索 (1M 次)' : 'RAG Support (1M reqs)',
+      spec: isZh ? '8k 输入 + 300 输出 · 无缓存' : '8k in + 300 out · uncached',
+      cost1M:
+        computeSingleCallCostUsd(model, {
+          inputTokens: 8000,
+          outputTokens: 300,
+          cacheHitRate: 0,
+          batchRate: 0,
+        }) * 1_000_000,
+    },
+    {
+      id: 'agent',
+      label: isZh ? 'Coding Agent (1M 次)' : 'Coding Agent (1M reqs)',
+      spec: isZh ? '40k 缓存输入 + 2k 输出 · 100% 缓存' : '40k cached in + 2k out · 100% cache',
+      cost1M:
+        computeSingleCallCostUsd(model, {
+          inputTokens: 40000,
+          outputTokens: 2000,
+          cacheHitRate: 1,
+          batchRate: 0,
+        }) * 1_000_000,
+    },
+    {
+      id: 'batch',
+      label: isZh ? 'Batch 离线批处理 (1M 次)' : 'Batch Offline (1M reqs)',
+      spec: isZh
+        ? `10k 输入 + 1k 输出 · ${model.batchDiscountPercent > 0 ? `-${model.batchDiscountPercent}% Batch` : '标准单价'}`
+        : `10k in + 1k out · ${model.batchDiscountPercent > 0 ? `-${model.batchDiscountPercent}% batch` : 'standard'}`,
+      cost1M:
+        computeSingleCallCostUsd(model, {
+          inputTokens: 10000,
+          outputTokens: 1000,
+          cacheHitRate: 0,
+          batchRate: 1,
+        }) * 1_000_000,
+    },
+  ];
 
   const canonicalUrl = buildLocalizedCanonical(`/models/${model.modelId}/`, locale);
   const { title: localizedTitle, description: localizedDescription } = getLocalizedModelMeta(model, locale);
@@ -153,6 +216,7 @@ export default function ModelDetailPage({
             <Link
               href={getLocalizedPath(`/calculator/${model.modelId}/`, locale)}
               prefetch={false}
+              rel="nofollow"
               className="min-h-[40px] w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-xl border border-zinc-200 dark:border-zinc-700/80 bg-zinc-100/80 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-200/80 dark:hover:bg-zinc-700 hover:text-zinc-900 dark:hover:text-white transition-all active:scale-[0.98] whitespace-nowrap"
             >
               <Calculator className="h-3.5 w-3.5" />
@@ -252,6 +316,35 @@ export default function ModelDetailPage({
           </div>
         </div>
       </div>
+
+      {/* SSR 1M-Request Production Workload Breakdown */}
+      <section className="rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white/85 dark:bg-zinc-900/60 p-6 backdrop-blur-md shadow-sm space-y-4">
+        <div className="flex items-center gap-2">
+          <Layers className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
+          <h2 className="text-base font-bold text-zinc-900 dark:text-zinc-100">
+            {isZh
+              ? `${model.modelName} 百万次生产调用月度成本参考`
+              : `${model.modelName} Monthly Spend Benchmarks (1M Calls/Mo)`}
+          </h2>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {ssrWorkloads.map((w) => (
+            <div
+              key={w.id}
+              className="rounded-xl border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-950/60 p-4 space-y-1.5"
+            >
+              <span className="text-xs font-bold text-zinc-900 dark:text-zinc-100 block">{w.label}</span>
+              <span className="text-[11px] text-zinc-500 dark:text-zinc-400 block">{w.spec}</span>
+              <span className="text-xl font-extrabold font-mono text-indigo-700 dark:text-indigo-300 block pt-1">
+                ${w.cost1M.toLocaleString('en-US', { maximumFractionDigits: 2 })}
+              </span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Embedded Interactive Cost Simulator */}
+      <ModelDetailQuickSimulator model={model} />
 
       {/* Recommended Coding Agents & Harnesses Cross-Link Widget */}
       {recommendedHarnesses.length > 0 && (
@@ -410,6 +503,7 @@ export default function ModelDetailPage({
       )}
 
       {/* Versus Comparisons Quick Matrix */}
+      {featuredSiblings.length > 0 && (
       <div className="rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white/85 dark:bg-zinc-900/60 p-6 backdrop-blur-md shadow-sm dark:shadow-xl space-y-4">
         <h2 className="text-base font-bold text-zinc-900 dark:text-zinc-100">
           {detail.comparisonMatrix.replace('{model}', model.modelName)}
@@ -418,12 +512,16 @@ export default function ModelDetailPage({
           {featuredSiblings.map((other) => {
             const rawHref = compareHref(model.modelId, other.modelId);
             const localizedHref = getLocalizedPath(rawHref, locale);
+            const slug = canonicalCompareSlug(`${model.modelId}-vs-${other.modelId}`);
+            const isIndexedPair =
+              !rawHref.startsWith('/compare/view/') &&
+              allowComparison(slug, locale === 'zh-CN' ? 'zh-CN' : 'en');
             return (
               <Link
                 key={other.modelId}
                 href={localizedHref}
                 prefetch={false}
-                rel={rawHref.startsWith('/compare/view/') ? 'nofollow' : undefined}
+                rel={!isIndexedPair ? 'nofollow' : undefined}
                 className="p-3.5 rounded-xl border border-zinc-200/80 dark:border-zinc-800/80 bg-zinc-50/70 dark:bg-zinc-950/50 hover:border-indigo-500/50 hover:bg-zinc-100/70 dark:hover:bg-zinc-900/60 transition-all flex items-center justify-between group"
               >
                 <div>
@@ -448,12 +546,16 @@ export default function ModelDetailPage({
             <div className="flex flex-wrap gap-1.5">
               {restSiblings.map((other) => {
                 const rawHref = compareHref(model.modelId, other.modelId);
+                const slug = canonicalCompareSlug(`${model.modelId}-vs-${other.modelId}`);
+                const isIndexedPair =
+                  !rawHref.startsWith('/compare/view/') &&
+                  allowComparison(slug, locale === 'zh-CN' ? 'zh-CN' : 'en');
                 return (
                   <Link
                     key={other.modelId}
                     href={getLocalizedPath(rawHref, locale)}
                     prefetch={false}
-                    rel={rawHref.startsWith('/compare/view/') ? 'nofollow' : undefined}
+                    rel={!isIndexedPair ? 'nofollow' : undefined}
                     className="rounded-md border border-zinc-200/80 dark:border-zinc-800/80 bg-zinc-50/70 dark:bg-zinc-950/50 px-2 py-1 text-[11px] text-zinc-600 dark:text-zinc-400 hover:border-indigo-500/50 hover:text-indigo-600 dark:hover:text-indigo-300 transition-colors"
                   >
                     vs {other.modelName}
@@ -464,6 +566,7 @@ export default function ModelDetailPage({
           </div>
         )}
       </div>
+      )}
       <SubscribeBox key={params.id} placement="model" models={[{ id: model.modelId, name: model.modelName }]} />
     </div>
   );

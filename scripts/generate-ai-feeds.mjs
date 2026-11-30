@@ -133,13 +133,13 @@ const topComparisons = (trendingComparisons.comparisons || [])
   .slice(0, 12)
   .map((c) => ({
     rank: c.rank,
-    slug: c.slug,
+    slug: c.canonicalSlug || c.slug,
     category: c.category,
     badge: c.badge,
     headline: c.headline,
     cheaperModel: c.metricsDelta?.cheaperModel ?? null,
     costReductionPercent: c.metricsDelta?.costReductionPercent ?? null,
-    url: `/compare/${c.slug}/`,
+    url: `/compare/${c.canonicalSlug || c.slug}/`,
   }));
 
 const pricingSummary = {
@@ -271,9 +271,9 @@ ${harnessLines.join('\n')}
 
 - [DeepSeek-V4.1-Flash vs GPT-6.1 Terra](https://tokencostsai.com/compare/deepseek-v4.1-flash-vs-gpt-6.1-terra/): ${flashVsTerraPct}% cost reduction (${dsIn}/${dsOut} vs ${terraIn}/${terraOut}) with ${dsCached}/M cached reads.
 - [DeepSeek-V4.1-Flash vs Groq Llama 3.3 70B](https://tokencostsai.com/compare/deepseek-v4.1-flash-vs-llama-3.3-70b/): ${flashVsLlamaPct}% bill savings and ${dsCachePct}% cache discount vs. 420 tokens/sec LPU throughput.
-- [Gemini 4 Carbon vs Claude Sonnet 5.5](https://tokencostsai.com/compare/gemini-4-carbon-vs-claude-sonnet-5.5/): $2/$10 parity today before Carbon doubles to $4/$20 on Dec 1, 2026.
+- [Gemini 4 Carbon vs Claude Sonnet 5.5](https://tokencostsai.com/compare/claude-sonnet-5.5-vs-gemini-4-carbon/): $2/$10 parity today before Carbon doubles to $4/$20 on Dec 1, 2026.
 - [Gemini 4 Neon vs GPT-6.2 Sol](https://tokencostsai.com/compare/gemini-4-neon-vs-gpt-6.2-sol/): 2026 flagship coding & reasoning cost-performance shootout ($3/$15 vs $2/$10).
-- [GPT-6.2 Astra vs Claude Opus 5.5](https://tokencostsai.com/compare/gpt-6.2-astra-vs-claude-opus-5.5/): Peak frontier intelligence vs. enterprise 1M-context unit economics.
+- [GPT-6.2 Astra vs Claude Opus 5.5](https://tokencostsai.com/compare/claude-opus-5.5-vs-gpt-6.2-astra/): Peak frontier intelligence vs. enterprise 1M-context unit economics.
 - [DeepSeek-R1 vs OpenAI o3-mini](https://tokencostsai.com/compare/deepseek-r1-vs-o3-mini/): 50.1% reasoning cost cut (${r1In}/${r1Out} vs ${o3MiniIn}/${o3MiniOut}) for teams migrating off retired Azure o3/o4-mini.
 - [DeepSeek-R1 vs OpenAI o3](https://tokencostsai.com/compare/deepseek-r1-vs-o3/): ${r1VsO3Pct}% reasoning cost reduction (${r1In}/${r1Out} vs ${o3In}/${o3Out}) for frontier chain-of-thought workloads.
 `;

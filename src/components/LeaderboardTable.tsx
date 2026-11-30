@@ -8,6 +8,7 @@ import { trackEvent } from '@/lib/analytics';
 import { useI18n } from '@/i18n/I18nProvider';
 import { formatModelCount } from '@/i18n';
 import { MODELS_DATA } from '@/lib/models-data';
+import { allowModelIndex } from '@/lib/pricing-detail-seo';
 import { ArrowRight, ArrowUpDown, Table, ExternalLink, Search, Sparkles, ChevronDown } from 'lucide-react';
 
 interface LeaderboardTableProps {
@@ -17,16 +18,21 @@ interface LeaderboardTableProps {
 export default function LeaderboardTable({ breakdowns }: LeaderboardTableProps) {
   const { t, locale, getLocalizedPath } = useI18n();
   const [searchQuery, setSearchQuery] = useState('');
+  const [showAllModels, setShowAllModels] = useState(false);
   const [sortField, setSortField] = useState<'net' | 'input' | 'output' | 'eval'>('net');
   const [sortAsc, setSortAsc] = useState(true);
   const [visibleCount, setVisibleCount] = useState<number>(30);
 
+  const trimmedQuery = searchQuery.trim().toLowerCase();
   const filtered = breakdowns.filter((item) => {
-    const q = searchQuery.toLowerCase();
+    if (!trimmedQuery && !showAllModels && !allowModelIndex(item.model.modelId, 'en')) {
+      return false;
+    }
+    if (!trimmedQuery) return true;
     return (
-      item.model.modelName.toLowerCase().includes(q) ||
-      item.model.providerOrg.toLowerCase().includes(q) ||
-      item.model.modelId.toLowerCase().includes(q)
+      item.model.modelName.toLowerCase().includes(trimmedQuery) ||
+      item.model.providerOrg.toLowerCase().includes(trimmedQuery) ||
+      item.model.modelId.toLowerCase().includes(trimmedQuery)
     );
   });
 
@@ -61,6 +67,7 @@ export default function LeaderboardTable({ breakdowns }: LeaderboardTableProps) 
   };
 
   const displayed = sorted.slice(0, visibleCount);
+  const isZh = locale === 'zh-CN' || locale === 'zh-TW';
 
   return (
     <div className="relative rounded-2xl border border-zinc-200/90 dark:border-zinc-800/80 bg-white/90 dark:bg-zinc-900/60 p-5 sm:p-6 backdrop-blur-md shadow-sm shadow-zinc-950/[0.04] dark:shadow-xl">
@@ -75,7 +82,7 @@ export default function LeaderboardTable({ breakdowns }: LeaderboardTableProps) 
               {t.simulator.leaderboard.title}
             </h2>
             <span className="rounded-full bg-zinc-100 dark:bg-zinc-800 px-2 py-0.5 text-[10px] font-mono text-zinc-700 dark:text-zinc-400 border border-zinc-200 dark:border-zinc-700/70">
-              {formatModelCount(t.common.modelsCount, breakdowns.length)}
+              {formatModelCount(t.common.modelsCount, filtered.length)}
             </span>
           </div>
           <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-0.5">
@@ -83,16 +90,37 @@ export default function LeaderboardTable({ breakdowns }: LeaderboardTableProps) 
           </p>
         </div>
 
-        {/* Search */}
-        <div className="relative w-full sm:w-64">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-zinc-500" />
-          <input
-            type="text"
-            placeholder={formatModelCount(t.common.searchPlaceholder, MODELS_DATA.length)}
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-9 pr-3 py-1.5 text-xs rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200/90 dark:border-zinc-800 text-zinc-900 dark:text-zinc-200 placeholder-zinc-500 focus:bg-white dark:focus:bg-zinc-950 focus:outline-none focus:border-indigo-500 transition-colors"
-          />
+        {/* Search + Allowlist Toggle */}
+        <div className="flex items-center gap-2 w-full sm:w-auto">
+          {!trimmedQuery && (
+            <button
+              type="button"
+              onClick={() => setShowAllModels((prev) => !prev)}
+              className={`shrink-0 px-2.5 py-1.5 rounded-xl border text-[11px] font-medium transition-colors ${
+                showAllModels
+                  ? 'bg-indigo-600 text-white border-indigo-600'
+                  : 'bg-zinc-50 dark:bg-zinc-950 text-zinc-600 dark:text-zinc-300 border-zinc-200/90 dark:border-zinc-800 hover:border-indigo-400'
+              }`}
+            >
+              {showAllModels
+                ? isZh
+                  ? '仅看核心 140'
+                  : 'Core 140'
+                : isZh
+                  ? `显示全部 ${breakdowns.length} (+:free)`
+                  : `All ${breakdowns.length} (+:free)`}
+            </button>
+          )}
+          <div className="relative flex-1 sm:w-64">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-zinc-500" />
+            <input
+              type="text"
+              placeholder={formatModelCount(t.common.searchPlaceholder, MODELS_DATA.length)}
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="w-full pl-9 pr-3 py-1.5 text-xs rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200/90 dark:border-zinc-800 text-zinc-900 dark:text-zinc-200 placeholder-zinc-500 focus:bg-white dark:focus:bg-zinc-950 focus:outline-none focus:border-indigo-500 transition-colors"
+            />
+          </div>
         </div>
       </div>
 
@@ -184,7 +212,7 @@ export default function LeaderboardTable({ breakdowns }: LeaderboardTableProps) 
                     <div className="flex flex-col">
                       <div className="flex items-center gap-2">
                         <Link
-                          href={getLocalizedPath(`/models/${item.model.modelId}`)}
+                          href={getLocalizedPath(`/models/${item.model.modelId}/`)}
                           prefetch={false}
                           className="font-bold text-zinc-900 dark:text-zinc-200 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
                         >
@@ -277,7 +305,7 @@ export default function LeaderboardTable({ breakdowns }: LeaderboardTableProps) 
                   <td className="py-3 px-4 text-center">
                     <div className="flex items-center justify-center gap-1.5">
                       <Link
-                        href={getLocalizedPath(`/models/${item.model.modelId}`)}
+                        href={getLocalizedPath(`/models/${item.model.modelId}/`)}
                         prefetch={false}
                         className="px-2 py-1 rounded bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white border border-zinc-200/80 dark:border-transparent text-[11px] font-medium transition-colors"
                       >

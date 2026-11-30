@@ -116,7 +116,7 @@ export default function Footer() {
             </li>
             <li>
               <Link
-                href={getLocalizedPath('/compare/gemini-4-carbon-vs-claude-sonnet-5.5/')}
+                href={getLocalizedPath('/compare/claude-sonnet-5.5-vs-gemini-4-carbon/')}
                 prefetch={false}
                 className="hover:text-zinc-950 dark:hover:text-zinc-200 transition-colors"
               >
