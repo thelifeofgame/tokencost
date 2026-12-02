@@ -20,6 +20,7 @@ interface Props {
   saved: string[];
   feedback: string;
   monthlyCost: string;
+  resultRef?: React.Ref<HTMLDivElement>;
   modelName: string;
   supportsOffPeak?: boolean;
   onOpenEstimator?: () => void;
@@ -72,7 +73,7 @@ export default function SimulatorDeck(props: Props) {
   const advancedId = useId();
   const basic = [
     { key: 'monthlyRequests', name: t.simulator.controls.monthlyRequests, min: 1, max: 2_000_000 },
-    { key: 'inputTokens', name: t.simulator.controls.inputTokens, min: 0, max: 128000 },
+    { key: 'inputTokens', name: t.simulator.controls.inputTokens, min: 0, max: 256000 },
     { key: 'outputTokens', name: t.simulator.controls.outputTokens, min: 0, max: 8192 },
   ] as const;
   const rateControls = [
@@ -153,6 +154,7 @@ export default function SimulatorDeck(props: Props) {
 
         {/* Primary Cost Readout Box */}
         <div
+          ref={props.resultRef}
           aria-live="polite"
           className="relative overflow-hidden rounded-xl border border-indigo-200/80 dark:border-indigo-500/25 bg-gradient-to-br from-indigo-50/90 via-white/80 to-zinc-50/70 dark:from-indigo-950/40 dark:via-zinc-950/70 dark:to-zinc-950/90 p-3.5"
         >

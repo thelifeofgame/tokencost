@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { activePriceChange, effectiveCatalogUpdatedAt, resolveEffectivePricing } from '../src/lib/effective-pricing.mjs';
 
 const ROOT = process.cwd();
 const DATA_DIR = path.join(ROOT, 'src', 'data');
@@ -18,7 +19,8 @@ const harnessTools = JSON.parse(
   fs.readFileSync(path.join(DATA_DIR, 'harness_tools.json'), 'utf8')
 );
 
-const models = pricingSchema.models || [];
+const asOf = process.env.NEXT_PUBLIC_RATE_AS_OF ?? new Date().toISOString();
+const models = pricingSchema.models.map(model => resolveEffectivePricing(model, asOf));
 const modelMap = new Map(models.map((m) => [m.modelId, m]));
 
 const totalModels = models.length;
@@ -26,14 +28,14 @@ const totalProviders = Array.isArray(pricingSchema.providers)
   ? pricingSchema.providers.length
   : new Set(models.map((m) => m.providerOrg)).size;
 const providerOrgsCount = new Set(models.map((m) => m.providerOrg)).size;
-const lastUpdatedFull = pricingSchema.lastUpdated || new Date().toISOString();
+const lastUpdatedFull = effectiveCatalogUpdatedAt(pricingSchema, asOf);
 const lastUpdatedDate = String(lastUpdatedFull).slice(0, 10);
 
 function fmtRate(n) {
   if (typeof n !== 'number') return 'N/A';
   if (n === 0) return '$0';
   if (n < 0.1) return `$${Number(n.toFixed(4))}`;
-  if (n < 1 && Math.round(n * 100) !== n * 100) return `$${Number(n.toFixed(4))}`;
+  if (Number(n.toFixed(2)) !== n) return `$${Number(n.toFixed(4))}`;
   return `$${n.toFixed(2)}`;
 }
 
@@ -69,6 +71,9 @@ const TOP_24_IDS = [
 ];
 
 function buildPricingNote(m) {
+  if (activePriceChange(m, asOf) !== null) {
+    return `Current rate ${fmtRate(m.inputPerM)}/${fmtRate(m.outputPerM)} (${fmtRate(m.cachedInputPerM)}/M cached), effective ${m.effectiveChangeDate}.`;
+  }
   if (m.modelId === 'solar-mini-4-5') {
     return `Preview floor ${fmtRate(m.inputPerM)}/${fmtRate(m.outputPerM)} (${fmtRate(m.cachedInputPerM)}/M cached, 524K ctx) through Nov 30, 2026.`;
   }
@@ -243,6 +248,7 @@ Current market highlights (${lastUpdatedDate}): ${dailyHighlights}.
 - [Interactive Token & Caching Cost Calculator](https://tokencostsai.com/calculator/): Simulate monthly spend with 95%+ Prompt Caching hit ratios, 50% Batch API offloading, and tiered long-context escalation.
 - [Official AI Deals & Billing Changes Watch](https://tokencostsai.com/deals/): Daily-verified official Black Friday promos, anti-reseller policy disclosures, Mistral Vibe Pro credit removals, and upcoming Nov 30 / Dec 1 API pricing cliffs & endpoint retirements across 12 vendors.
 - [Upstage Solar Mini 4.5 Live Cost Calculator](https://tokencostsai.com/calculator/solar-mini-4-5/): Ultra-low-floor 35B/3B-active MoE (${solarIn}/M input, ${solarOut}/M output, ${solarCached}/M cached read at ${solarCachePct}% off, ${solarCtxK}K context) for high-volume agent routing and classification workloads.
+- [AI API Bill Analyzer](https://tokencostsai.com/usage/): Compare your monthly usage CSV with current catalog rates in the browser.
 - [Developer SDK & LiteLLM Integration Guide](https://tokencostsai.com/developers/): Ready-to-run LiteLLM YAML, Vercel AI SDK, and OpenAI-compatible Python router configs plus embeddable SVG pricing badges.
 - [Personal AI Subscriptions & API Break-Even Guide](https://tokencostsai.com/ai-subscriptions/): Side-by-side catalog of 8 personal AI subscriptions (ChatGPT, Claude, Gemini, Perplexity, Microsoft Copilot, Grok, Doubao, Qianwen) with official USD/CNY pricing, 7 plan matchups, and an interactive $20/mo subscription vs. cached pay-as-you-go API break-even benchmark.
 - [Domestic Chinese LLM APIs & CNY Payment Directory (zh-CN)](https://tokencostsai.com/zh-CN/domestic-models/): Official CNY (RMB) per-1M-token rate card and payment-channel guide for 6 Chinese LLM providers (DeepSeek, Alibaba Qwen, Zhipu GLM, Moonshot Kimi, MiniMax, ByteDance Doubao/Volcengine), covering Alipay, WeChat Pay, corporate bank transfer invoicing, and USD-to-CNY conversion.
@@ -271,7 +277,7 @@ ${harnessLines.join('\n')}
 
 - [DeepSeek-V4.1-Flash vs GPT-6.1 Terra](https://tokencostsai.com/compare/deepseek-v4.1-flash-vs-gpt-6.1-terra/): ${flashVsTerraPct}% cost reduction (${dsIn}/${dsOut} vs ${terraIn}/${terraOut}) with ${dsCached}/M cached reads.
 - [DeepSeek-V4.1-Flash vs Groq Llama 3.3 70B](https://tokencostsai.com/compare/deepseek-v4.1-flash-vs-llama-3.3-70b/): ${flashVsLlamaPct}% bill savings and ${dsCachePct}% cache discount vs. 420 tokens/sec LPU throughput.
-- [Gemini 4 Carbon vs Claude Sonnet 5.5](https://tokencostsai.com/compare/claude-sonnet-5.5-vs-gemini-4-carbon/): $2/$10 parity today before Carbon doubles to $4/$20 on Dec 1, 2026.
+- [Gemini 4 Carbon vs Claude Sonnet 5.5](https://tokencostsai.com/compare/claude-sonnet-5.5-vs-gemini-4-carbon/): Compare the latest per-token rates and model capabilities.
 - [Gemini 4 Neon vs GPT-6.2 Sol](https://tokencostsai.com/compare/gemini-4-neon-vs-gpt-6.2-sol/): 2026 flagship coding & reasoning cost-performance shootout ($3/$15 vs $2/$10).
 - [GPT-6.2 Astra vs Claude Opus 5.5](https://tokencostsai.com/compare/claude-opus-5.5-vs-gpt-6.2-astra/): Peak frontier intelligence vs. enterprise 1M-context unit economics.
 - [DeepSeek-R1 vs OpenAI o3-mini](https://tokencostsai.com/compare/deepseek-r1-vs-o3-mini/): 50.1% reasoning cost cut (${r1In}/${r1Out} vs ${o3MiniIn}/${o3MiniOut}) for teams migrating off retired Azure o3/o4-mini.

@@ -1,4 +1,5 @@
 import type { Locale } from '@/i18n/types';
+import { activePriceChange } from './effective-pricing.mjs';
 import raw from '@/data/model_pricing_schema.json';
 import compareAllowlist from '@/data/compare_index_allowlist.json';
 import modelAllowlist from '@/data/model_index_allowlist.json';
@@ -101,4 +102,15 @@ export function comparisonVerifiedAt(a: string, b: string) {
   const left = priceVerifiedAt(a);
   const right = priceVerifiedAt(b);
   return left && right ? (left > right ? left : right) : left ?? right ?? catalogUpdatedAt;
+}
+
+const effectiveDates = new Map(raw.models.flatMap(model => {
+  const change = activePriceChange(model, process.env.NEXT_PUBLIC_RATE_AS_OF ?? raw.lastUpdated);
+  return change === null ? [] : [[model.modelId, new Date(change).toISOString().slice(0, 10)] as const];
+}));
+
+export function priceUpdatedAt(modelId: string) {
+  const verified = priceVerifiedAt(modelId);
+  const rate = effectiveDates.get(modelId);
+  return rate && (!verified || rate > verified) ? rate : verified;
 }

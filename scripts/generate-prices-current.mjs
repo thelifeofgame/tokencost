@@ -1,12 +1,14 @@
+import { effectiveCatalogUpdatedAt, resolveEffectivePricing } from '../src/lib/effective-pricing.mjs';
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const read = name => JSON.parse(readFileSync(new URL(`../src/data/${name}.json`, import.meta.url), 'utf8'));
 const pricing = read('model_pricing_schema');
 const deals = read('official_deals');
+const asOf = process.env.NEXT_PUBLIC_RATE_AS_OF ?? new Date().toISOString();
 
 const feed = {
-  updatedAt: pricing.lastUpdated,
-  models: pricing.models.map(model => ({
+  updatedAt: effectiveCatalogUpdatedAt(pricing, asOf),
+  models: pricing.models.map(model => resolveEffectivePricing(model, asOf)).map(model => ({
     id: model.modelId,
     name: model.modelName,
     provider: model.providerOrg,

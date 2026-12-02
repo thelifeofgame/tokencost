@@ -63,7 +63,7 @@ export function decodeScenario(query: URLSearchParams): Scenario {
   return {
     params: {
       monthlyRequests: number('reqs', params.monthlyRequests, 1, 2_000_000),
-      inputTokens: number('in', params.inputTokens, 0, 128000),
+      inputTokens: number('in', params.inputTokens, 0, 256000),
       outputTokens: number('out', params.outputTokens, 0, 8192),
       cacheHitRate: number('cache', params.cacheHitRate * 100, 0, 100, false) / 100,
       batchRate: number('batch', params.batchRate * 100, 0, 100, false) / 100,
@@ -96,4 +96,17 @@ export function storeScenario(storage: Storage, scenario: Scenario): string[] {
   const saved = [current, ...readScenarios(storage).filter(entry => entry !== current)].slice(0, 5);
   storage.setItem(SCENARIO_STORAGE_KEY, JSON.stringify(saved));
   return saved;
+}
+
+export const ACTIVE_SCENARIO_KEY = 'tc_active_scenario_v1';
+
+export function hasScenarioQuery(query: URLSearchParams): boolean {
+  return ['reqs', 'in', 'out', 'cache', 'batch', 'long', 'providers', 'model', 'strategy', 'advanced', 'reuse', 'window']
+    .some(key => query.has(key));
+}
+
+export function scenarioHref(href: string, scenario: Scenario): string {
+  const url = new URL(href, 'https://tokencostsai.com');
+  new URLSearchParams(encodeScenario(scenario)).forEach((value, key) => url.searchParams.set(key, value));
+  return url.pathname + url.search + url.hash;
 }

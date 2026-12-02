@@ -3,6 +3,7 @@ import { en } from './en';
 
 export const ja: TranslationDictionary = {
   domestic: en.domestic,
+  usage: en.usage,
   detail: en.detail,
   subscriptions: {
   faq: 'よくある質問',
@@ -121,6 +122,7 @@ export const ja: TranslationDictionary = {
     submitted: '送信',
     confirmed: '確認済み',
     confirmationRate: '確認率',
+    confirmationWindow: en.growth.confirmationWindow,
     eventCounts: '成長イベント数',
   },
   common: {

@@ -22,6 +22,7 @@ export default function AdminGrowth({ growth }: { growth: NonNullable<AnalyticsO
       <div>
         <h2 className="text-sm font-semibold">{labels.growthTitle}</h2>
         <p className="text-xs text-zinc-600 dark:text-zinc-400">{labels.retentionWindow}</p>
+        <p className="text-xs text-zinc-600 dark:text-zinc-400">{labels.confirmationWindow}</p>
       </div>
       <dl className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
         {metrics.map(([label, value]) => (

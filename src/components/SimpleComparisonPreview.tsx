@@ -6,6 +6,8 @@ import { AlertTriangle, ArrowRight, Network, Sparkles } from 'lucide-react';
 import type { ModelCostBreakdown, ModelPricingRule, RouterRecommendation } from '@/types/pricing';
 import { useI18n } from '@/i18n/I18nProvider';
 import { getCarbonMigrationCountdown } from '@/lib/live-copy-helpers';
+import { compareHref } from '@/lib/models-data';
+import { scenarioHref, type Scenario } from '@/lib/scenarios';
 import { formatCurrency } from '@/lib/utils';
 
 interface SimpleComparisonPreviewProps {
@@ -13,6 +15,8 @@ interface SimpleComparisonPreviewProps {
   routerRecs: RouterRecommendation[];
   baselineModel: ModelPricingRule;
   baselineCost: number;
+  scenario: Scenario;
+  scenarioActive: boolean;
   onExpandAdvanced: () => void;
   className?: string;
 }
@@ -24,6 +28,8 @@ export default function SimpleComparisonPreview({
   routerRecs,
   baselineModel,
   baselineCost,
+  scenario,
+  scenarioActive,
   onExpandAdvanced,
   className,
 }: SimpleComparisonPreviewProps) {
@@ -31,9 +37,13 @@ export default function SimpleComparisonPreview({
   const isZh = locale === 'zh-CN' || locale === 'zh-TW';
 
   const topThree = useMemo(() => {
-    const nonZero = breakdowns.filter((b) => b.monthlyNetCost > 0);
-    return (nonZero.length >= 3 ? nonZero : breakdowns).slice(0, 3);
-  }, [breakdowns]);
+    const { inputTokens, outputTokens } = scenario.params;
+    const fits = breakdowns.filter(({ model }) =>
+      model.modelId !== baselineModel.modelId && model.status !== 'deprecated' &&
+      model.contextWindow >= inputTokens + outputTokens && model.maxOutputTokens >= outputTokens);
+    const paid = fits.filter(item => item.monthlyNetCost > 0);
+    return (paid.length >= 3 ? paid : fits).slice(0, 3);
+  }, [breakdowns, baselineModel.modelId, scenario.params]);
 
   const hasDomesticMatch = useMemo(
     () =>
@@ -86,6 +96,9 @@ export default function SimpleComparisonPreview({
       <div className="space-y-2">
         {topThree.map((item, idx) => {
           const isCheapest = idx === 0;
+          const path = compareHref(baselineModel.modelId, item.model.modelId);
+          const localized = getLocalizedPath(path);
+          const href = scenarioActive || path.startsWith('/compare/view/') ? scenarioHref(localized, scenario) : localized;
           const savePct =
             baselineCost > 0
               ? Math.round(((baselineCost - item.monthlyNetCost) / baselineCost) * 100)
@@ -111,7 +124,13 @@ export default function SimpleComparisonPreview({
                 </span>
                 <div className="min-w-0">
                   <div className="text-xs font-semibold text-zinc-900 dark:text-zinc-100 truncate">
-                    {item.model.modelName}
+                    {path === '/compare/' ? item.model.modelName : (
+                      <Link href={href} prefetch={false} className="underline decoration-indigo-400/60 underline-offset-2 hover:text-indigo-700 dark:hover:text-indigo-300"
+                        aria-label={t.usage.compareScenario.replace('{model}', item.model.modelName)}
+                      >
+                        {item.model.modelName}
+                      </Link>
+                    )}
                   </div>
                   <div className="text-[11px] font-mono text-zinc-600 dark:text-zinc-400 truncate">
                     {item.model.providerOrg}

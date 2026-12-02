@@ -367,6 +367,9 @@ export async function deliverAlerts(env: AlertsEnv, now: number) {
 
 export async function cleanAlerts(env: AlertsEnv, now: number) {
   await env.DB.batch([
+    env.DB.prepare('UPDATE analytics_confirmation_attempts SET token_hash = NULL WHERE token_hash IS NOT NULL AND requested_at < ?1')
+      .bind(now - 2 * DAY),
+    env.DB.prepare('DELETE FROM analytics_confirmation_attempts WHERE requested_at < ?1').bind(now - 90 * DAY),
     env.DB.prepare('DELETE FROM alert_rate_buckets WHERE hour < ?1').bind(hours(now) - 48),
     env.DB.prepare(`DELETE FROM alert_subscriptions WHERE
       (state = 'unsubscribed' AND unsubscribed_at <= ?1) OR

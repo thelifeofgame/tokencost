@@ -11,6 +11,43 @@ export interface LocaleConfig {
 }
 
 export interface TranslationDictionary {
+  usage: {
+    title: string;
+    description: string;
+    privacy: string;
+    link: string;
+    compareScenario: string;
+    fullCalculator: string;
+    cnyBudget: string;
+    format: string;
+    formatHelp: string;
+    file: string;
+    current: string;
+    previous: string;
+    analyze: string;
+    example: string;
+    tooLarge: string;
+    fileError: string;
+    invalidHeader: string;
+    invalidRow: string;
+    empty: string;
+    results: string;
+    model: string;
+    billed: string;
+    estimated: string;
+    partial: string;
+    partialHelp: string;
+    incomplete: string;
+    unknown: string;
+    vsPrevious: string;
+    alternative: string;
+    chooseModel: string;
+    retainCache: string;
+    vsCatalog: string;
+    assumptions: string;
+    tableLimit: string;
+    simulator: string;
+  };
   domestic: {
     peak: string;
     title: string;
@@ -272,6 +309,7 @@ export interface TranslationDictionary {
     submitted: string;
     confirmed: string;
     confirmationRate: string;
+    confirmationWindow: string;
     eventCounts: string;
   };
   common: {

@@ -3,6 +3,7 @@ import { en } from './en';
 
 export const zhTW: TranslationDictionary = {
   domestic: en.domestic,
+  usage: en.usage,
   detail: en.detail,
   subscriptions: {
   faq: '常見問題',
@@ -121,6 +122,7 @@ export const zhTW: TranslationDictionary = {
     submitted: '提交',
     confirmed: '確認',
     confirmationRate: '確認率',
+    confirmationWindow: en.growth.confirmationWindow,
     eventCounts: '成長事件計數',
   },
   common: {

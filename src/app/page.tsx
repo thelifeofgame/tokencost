@@ -10,6 +10,8 @@ import { calculateAllModels, calculateMainstreamModels, calculateModelCost } fro
 import { generateRouterRecommendations } from '@/lib/router-engine';
 import { formatCurrency } from '@/lib/utils';
 import { DEFAULT_SCENARIO, decodeScenario, encodeScenario, readScenarios, storeScenario } from '@/lib/scenarios';
+import { usePricingResult } from '@/lib/use-pricing-result';
+import { useActiveScenario } from '@/lib/use-active-scenario';
 import { useI18n } from '@/i18n/I18nProvider';
 import { formatModelCount } from '@/i18n';
 import { buildLocalizedCanonical } from '@/lib/seo-alternates';
@@ -29,21 +31,19 @@ import Link from 'next/link';
 import officialDealsRaw from '@/data/official_deals.json';
 
 function SimulatorContent() {
-  const { t } = useI18n();
-  const [scenario, setScenario] = useState(DEFAULT_SCENARIO);
+  const { t, getLocalizedPath } = useI18n();
+  const { scenario, updateScenario: setScenario, ready: hydrated, active } = useActiveScenario(DEFAULT_SCENARIO);
   const { params, providers: selectedProviders, baseline: selectedBaselineId, strategy, advanced } = scenario;
+  const resultRef = usePricingResult<HTMLDivElement>('home', hydrated && params.inputTokens + params.outputTokens > 0);
   const [saved, setSaved] = useState<string[]>([]);
   const [feedback, setFeedback] = useState('');
-  const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
-    setScenario(decodeScenario(new URLSearchParams(window.location.search)));
     try {
       setSaved(readScenarios(window.localStorage));
     } catch {
       // Storage can be unavailable in private browsing.
     }
-    setHydrated(true);
   }, []);
 
   useEffect(() => {
@@ -163,6 +163,7 @@ function SimulatorContent() {
                   setFeedback(t.scenarios.restored);
                   trackEventThrottled('simulator_run');
                 }}
+                resultRef={resultRef}
                 monthlyCost={formatCurrency(baselineNetCost)}
                 modelName={selectedBaselineModel.modelName}
                 supportsOffPeak={supportsOffPeak}
@@ -174,6 +175,8 @@ function SimulatorContent() {
             <div className="lg:col-span-5 min-w-0">
               <SimpleComparisonPreview
                 breakdowns={allBreakdowns}
+                scenario={scenario}
+                scenarioActive={active}
                 routerRecs={routerRecs}
                 baselineModel={selectedBaselineModel}
                 baselineCost={baselineNetCost}
@@ -207,6 +210,7 @@ function SimulatorContent() {
                   setFeedback(t.scenarios.restored);
                   trackEventThrottled('simulator_run');
                 }}
+                resultRef={resultRef}
                 monthlyCost={formatCurrency(baselineNetCost)}
                 modelName={selectedBaselineModel.modelName}
                 supportsOffPeak={supportsOffPeak}
@@ -233,6 +237,11 @@ function SimulatorContent() {
           </div>
         )}
       </div>
+
+      <Link href={getLocalizedPath('/usage/')} className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-indigo-700 underline dark:text-indigo-300">
+        {t.usage.link}
+        <ArrowRight aria-hidden="true" className="h-4 w-4" />
+      </Link>
 
       {/* Primary Commercial Anchor */}
       <div data-analytics-module="sponsor">

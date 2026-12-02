@@ -52,6 +52,7 @@ function resolvePageGroup(pathname: string): string {
   if (clean.startsWith('/deals')) return 'Deals';
   if (clean.startsWith('/calculator')) return 'Calculator';
   if (clean.startsWith('/compare')) return 'Compare';
+  if (clean.startsWith('/usage/')) return 'Usage';
   if (clean.startsWith('/models')) return 'Models';
   if (clean.startsWith('/harness')) return 'Harness';
   if (clean.startsWith('/pricing')) return 'Pricing';

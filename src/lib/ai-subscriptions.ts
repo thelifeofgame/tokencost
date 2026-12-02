@@ -1,10 +1,10 @@
 import raw from '@/data/ai_subscriptions.json';
 import type { Locale } from '@/i18n/types';
+import { pickSubscription, type Budget } from './subscription-picker';
 import { buildAlternates } from '@/lib/seo-alternates';
 
 export type SubscriptionLocale = 'en' | 'zh-CN';
 export type SubscriptionUse = 'chat' | 'writing' | 'coding' | 'research';
-export type Budget = '20' | '100' | 'any';
 
 export interface SubscriptionSource {
   url: string;
@@ -68,11 +68,5 @@ export function subscriptionAlternates(suffix: string, locale: SubscriptionLocal
 }
 
 export function selectSubscription(use: SubscriptionUse, budget: Budget, requireChina: boolean) {
-  const cap = budget === 'any' ? Infinity : Number(budget);
-  return subscriptionProducts
-    .filter(product => product.useCases.includes(use) && (!requireChina || product.availableInChina === true))
-    .flatMap(product => product.plans
-      .filter(plan => plan.verifiedAt && plan.monthlyUSD !== null && (plan.monthlyUSDMax ?? plan.monthlyUSD) <= cap)
-      .map(plan => ({ product, plan })))
-    .sort((a, b) => (a.plan.monthlyUSD ?? Infinity) - (b.plan.monthlyUSD ?? Infinity))[0] ?? null;
+  return pickSubscription(subscriptionProducts, use, budget, requireChina);
 }

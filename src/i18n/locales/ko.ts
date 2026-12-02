@@ -3,6 +3,7 @@ import { en } from './en';
 
 export const ko: TranslationDictionary = {
   domestic: en.domestic,
+  usage: en.usage,
   detail: en.detail,
   subscriptions: {
   faq: '자주 묻는 질문',
@@ -121,6 +122,7 @@ export const ko: TranslationDictionary = {
     submitted: '제출',
     confirmed: '확인됨',
     confirmationRate: '확인율',
+    confirmationWindow: en.growth.confirmationWindow,
     eventCounts: '성장 이벤트 수',
   },
   common: {

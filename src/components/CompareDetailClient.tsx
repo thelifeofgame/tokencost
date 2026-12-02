@@ -3,6 +3,10 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { ModelPricingRule } from '@/types/pricing';
+import { DEFAULT_SCENARIO } from '@/lib/scenarios';
+import ScenarioResultActions from './ScenarioResultActions';
+import { usePricingResult } from '@/lib/use-pricing-result';
+import { useActiveScenario } from '@/lib/use-active-scenario';
 import { calculateModelCost } from '@/lib/calculator-engine';
 import { HARNESS_TOOLS, estimateHarnessTaskCost } from '@/lib/harness-data';
 import { trackEvent } from '@/lib/analytics';
@@ -29,31 +33,29 @@ export default function CompareDetailClient({
   const { t, getLocalizedPath } = useI18n();
   const detail = t.detail;
 
-  // Interactive slider state for dynamic comparison
-  const [requests, setRequests] = useState(100000);
-  const [inputTokens, setInputTokens] = useState(4000);
-  const [outputTokens, setOutputTokens] = useState(1000);
-  const [cacheHitRate, setCacheHitRate] = useState(0.70);
-  const [batchRate, setBatchRate] = useState(0.0);
+  const { scenario, updateScenario, ready } = useActiveScenario({
+    ...DEFAULT_SCENARIO,
+    baseline: modelA.modelId,
+    params: {
+      ...DEFAULT_SCENARIO.params,
+      monthlyRequests: 100000,
+      inputTokens: 4000,
+      outputTokens: 1000,
+      cacheHitRate: 0.7,
+    },
+  });
+  const { params } = scenario;
+  const {
+    monthlyRequests: requests, inputTokens, outputTokens, cacheHitRate, batchRate,
+  } = params;
+  function updateParam<K extends keyof typeof params>(key: K, value: (typeof params)[K]) {
+    updateScenario(current => ({ ...current, params: { ...current.params, [key]: value } }));
+  }
   const [selectedHarnessId, setSelectedHarnessId] = useState<string>('raw');
 
-  const costA = calculateModelCost(modelA, {
-    monthlyRequests: requests,
-    inputTokens,
-    outputTokens,
-    cacheHitRate,
-    batchRate,
-    enableLongContext: false,
-  });
-
-  const costB = calculateModelCost(modelB, {
-    monthlyRequests: requests,
-    inputTokens,
-    outputTokens,
-    cacheHitRate,
-    batchRate,
-    enableLongContext: false,
-  });
+  const resultRef = usePricingResult<HTMLDivElement>('compare', ready && inputTokens + outputTokens > 0);
+  const costA = calculateModelCost(modelA, params);
+  const costB = calculateModelCost(modelB, params);
 
   const cheaperModel = costA.monthlyNetCost <= costB.monthlyNetCost ? modelA : modelB;
   const moreExpensiveCost = Math.max(costA.monthlyNetCost, costB.monthlyNetCost);
@@ -118,11 +120,11 @@ export default function CompareDetailClient({
           </div>
           <input
             type="range"
-            min={10000}
+            min={0}
             max={2000000}
             step={10000}
             value={requests}
-            onChange={(e) => setRequests(Number(e.target.value))}
+            onChange={(e) => updateParam('monthlyRequests', Math.max(1, Number(e.target.value)))}
             className="w-full accent-indigo-500"
           />
         </div>
@@ -134,11 +136,11 @@ export default function CompareDetailClient({
           </div>
           <input
             type="range"
-            min={500}
-            max={64000}
+            min={0}
+            max={256000}
             step={500}
             value={inputTokens}
-            onChange={(e) => setInputTokens(Number(e.target.value))}
+            onChange={(e) => updateParam('inputTokens', Number(e.target.value))}
             className="w-full accent-indigo-500"
           />
         </div>
@@ -150,11 +152,11 @@ export default function CompareDetailClient({
           </div>
           <input
             type="range"
-            min={100}
+            min={0}
             max={8192}
             step={100}
             value={outputTokens}
-            onChange={(e) => setOutputTokens(Number(e.target.value))}
+            onChange={(e) => updateParam('outputTokens', Number(e.target.value))}
             className="w-full accent-indigo-500"
           />
         </div>
@@ -170,7 +172,7 @@ export default function CompareDetailClient({
             max={1}
             step={0.05}
             value={cacheHitRate}
-            onChange={(e) => setCacheHitRate(Number(e.target.value))}
+            onChange={(e) => updateParam('cacheHitRate', Number(e.target.value))}
             className="w-full accent-emerald-500"
           />
         </div>
@@ -186,14 +188,14 @@ export default function CompareDetailClient({
             max={1}
             step={0.1}
             value={batchRate}
-            onChange={(e) => setBatchRate(Number(e.target.value))}
+            onChange={(e) => updateParam('batchRate', Number(e.target.value))}
             className="w-full accent-indigo-500"
           />
         </div>
       </div>
 
       {/* Real-time Calculation Result Banner */}
-      <div className="rounded-xl border border-indigo-500/30 bg-indigo-50/60 dark:bg-indigo-950/20 p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div ref={resultRef} className="rounded-xl border border-indigo-500/30 bg-indigo-50/60 dark:bg-indigo-950/20 p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
         <div className="space-y-1 text-center sm:text-left">
           <div className="flex items-center justify-center sm:justify-start gap-2">
             <Sparkles className="h-4 w-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
@@ -220,6 +222,8 @@ export default function CompareDetailClient({
           </div>
         </div>
       </div>
+
+      <ScenarioResultActions scenario={scenario} />
 
       {/* Coding Agent Overhead Simulator Extension */}
       <div className="rounded-xl border border-zinc-200/80 dark:border-zinc-800/80 bg-zinc-50/70 dark:bg-zinc-950/70 p-4 sm:p-5 space-y-4">

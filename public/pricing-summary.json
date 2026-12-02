@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-11-30T09:02:24.029314+08:00",
-  "lastUpdated": "2026-11-30T09:02:24.029314+08:00",
+  "generatedAt": "2026-12-01T00:00:00.000Z",
+  "lastUpdated": "2026-12-01T00:00:00.000Z",
   "totalModels": 362,
   "totalProviders": 22,
   "providerOrgsCount": 58,
@@ -107,9 +107,9 @@
       "id": "gemini-4-carbon",
       "name": "Google: Gemini 4 Carbon",
       "provider": "Google",
-      "inputPerM": 2,
-      "outputPerM": 10,
-      "cachedInputPerM": 0.1,
+      "inputPerM": 4,
+      "outputPerM": 20,
+      "cachedInputPerM": 0.2,
       "cacheDiscountPercent": 95,
       "batchDiscountPercent": 50,
       "contextWindow": 1048576,
@@ -120,7 +120,7 @@
       "arenaElo": 1276,
       "throughputTps": 145,
       "ttftSec": 0.25,
-      "pricingNote": "Promotional $2.00/$10.00 expires Nov 30, 2026; doubles +100% to $4.00/$20.00 on Dec 1, 2026."
+      "pricingNote": "Current rate $4.00/$20.00 ($0.20/M cached), effective 2026-12-01."
     },
     {
       "id": "claude-opus-5.5",
@@ -162,9 +162,9 @@
       "id": "solar-mini-4-5",
       "name": "Upstage: Solar Mini 4.5 (Preview)",
       "provider": "Upstage",
-      "inputPerM": 0.01,
-      "outputPerM": 0.04,
-      "cachedInputPerM": 0.001,
+      "inputPerM": 0.1,
+      "outputPerM": 0.4,
+      "cachedInputPerM": 0.01,
       "cacheDiscountPercent": 90,
       "batchDiscountPercent": 0,
       "contextWindow": 524288,
@@ -175,7 +175,7 @@
       "arenaElo": 1144,
       "throughputTps": 145,
       "ttftSec": 0.25,
-      "pricingNote": "Preview floor $0.01/$0.04 ($0.001/M cached, 524K ctx) through Nov 30, 2026."
+      "pricingNote": "Current rate $0.10/$0.40 ($0.01/M cached), effective 2026-11-30."
     },
     {
       "id": "deepseek-v4.1-flash",
@@ -347,9 +347,9 @@
       "id": "gemini-2.5-pro",
       "name": "Google: Gemini 2.5 Pro",
       "provider": "Google",
-      "inputPerM": 1.25,
-      "outputPerM": 10,
-      "cachedInputPerM": 0.125,
+      "inputPerM": 0.825,
+      "outputPerM": 4.125,
+      "cachedInputPerM": 0.0825,
       "cacheDiscountPercent": 90,
       "batchDiscountPercent": 50,
       "contextWindow": 1048576,
@@ -359,7 +359,8 @@
       "codingIndex": 1193,
       "arenaElo": 1044,
       "throughputTps": 145,
-      "ttftSec": 0.25
+      "ttftSec": 0.25,
+      "pricingNote": "Current rate $0.825/$4.125 ($0.0825/M cached), effective 2026-12-01."
     },
     {
       "id": "gemini-2.5-flash",
@@ -377,7 +378,8 @@
       "codingIndex": 1145,
       "arenaElo": 1035,
       "throughputTps": 145,
-      "ttftSec": 0.25
+      "ttftSec": 0.25,
+      "pricingNote": "Current rate $0.30/$2.50 ($0.03/M cached), effective 2026-12-01."
     },
     {
       "id": "gpt-4o",

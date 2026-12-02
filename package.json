@@ -4,8 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "prebuild": "node scripts/sync-data.mjs && node scripts/generate-ai-feeds.mjs && node scripts/generate-badges.mjs && node scripts/generate-prices-current.mjs",
-    "build": "next build",
+    "build:data": "node scripts/sync-data.mjs && node scripts/generate-ai-feeds.mjs && node scripts/generate-badges.mjs && node scripts/generate-prices-current.mjs",
+    "build": "node scripts/build-site.mjs",
     "postbuild": "node scripts/fix-html-lang.mjs",
     "start": "next start",
     "lint": "next lint"

@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { resolveEffectivePricing } from '../src/lib/effective-pricing.mjs';
 
 const ROOT = process.cwd();
 const SCHEMA_PATH = path.join(ROOT, 'src', 'data', 'model_pricing_schema.json');
@@ -187,7 +188,8 @@ function renderBadgeSvg(model, theme, metric, isHarnessPreset = false) {
 
 function main() {
   const raw = JSON.parse(fs.readFileSync(SCHEMA_PATH, 'utf8'));
-  const models = raw.models || [];
+  const asOf = process.env.NEXT_PUBLIC_RATE_AS_OF ?? new Date().toISOString();
+  const models = raw.models.map(model => resolveEffectivePricing(model, asOf));
 
   // Remove stale SVG files before regenerating so removed models don't linger
   let count = 0;

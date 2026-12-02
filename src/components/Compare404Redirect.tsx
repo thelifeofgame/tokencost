@@ -27,9 +27,9 @@ export default function Compare404Redirect() {
     // 不是 <modelA>-vs-<modelB> 形态的就不处理
     if (!slug.includes('-vs-')) return;
 
-    window.location.replace(
-      `${locale}/compare/view/?slug=${encodeURIComponent(slug)}`
-    );
+    const query = new URLSearchParams(window.location.search);
+    query.set('slug', slug);
+    window.location.replace(`${locale}/compare/view/?${query}`);
   }, []);
 
   return null;

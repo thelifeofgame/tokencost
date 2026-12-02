@@ -13,6 +13,7 @@ import {
   DeprecationInfo,
   isNonTokenModel,
 } from '@/types/pricing';
+import { resolveEffectivePricing } from './effective-pricing.mjs';
 import { calculateModelCost } from './calculator-engine';
 import {
   buildSafeCompareHref,
@@ -75,7 +76,8 @@ function buildModelsData(): ModelPricingRule[] {
     }
   }
 
-  const mappedList: ModelPricingRule[] = rawList.map((raw) => {
+  const mappedList: ModelPricingRule[] = rawList.map((record) => {
+    const raw = resolveEffectivePricing(record, process.env.NEXT_PUBLIC_RATE_AS_OF ?? rawData.lastUpdated);
     const isAnthropic = raw.providerOrg === 'Anthropic';
     const isGeminiPro = raw.modelId === 'gemini-1.5-pro';
     const isGeminiFlash = raw.modelId === 'gemini-1.5-flash';

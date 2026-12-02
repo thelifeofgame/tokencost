@@ -1,8 +1,12 @@
 'use client';
 
 import PriceVerificationDate from './PriceVerificationDate';
-import React, { useMemo, useState } from 'react';
+import React, { useMemo } from 'react';
 import { ModelPricingRule } from '@/types/pricing';
+import { DEFAULT_SCENARIO, scenarioHref } from '@/lib/scenarios';
+import ScenarioResultActions from './ScenarioResultActions';
+import { usePricingResult } from '@/lib/use-pricing-result';
+import { useActiveScenario } from '@/lib/use-active-scenario';
 import { calculateModelCost } from '@/lib/calculator-engine';
 import { MODELS_DATA, compareHref } from '@/lib/models-data';
 import { formatCurrency, formatPerMillionPrice } from '@/lib/utils';
@@ -39,13 +43,19 @@ export default function ModelCachingCalculatorClient({
 }: ModelCachingCalculatorClientProps) {
   const { locale, t, getLocalizedPath } = useI18n();
   const detail = t.detail;
-  const [requests, setRequests] = useState(100000);
-  const [inputTokens, setInputTokens] = useState(8000);
-  const [outputTokens, setOutputTokens] = useState(800);
-  const [cacheHitRate, setCacheHitRate] = useState(0.75);
-  const [batchRate, setBatchRate] = useState(0);
-  const [enableLongContext, setEnableLongContext] = useState(false);
-  const [cacheLifetime, setCacheLifetime] = useState(5);
+  const { scenario, updateScenario, active, ready } = useActiveScenario({
+    ...DEFAULT_SCENARIO,
+    baseline: model.modelId,
+    params: {
+      ...DEFAULT_SCENARIO.params, inputTokens: 8000, outputTokens: 800, cacheHitRate: 0.75,
+    },
+  });
+  const { params } = scenario;
+  const resultRef = usePricingResult<HTMLDivElement>('calculator', ready && params.inputTokens + params.outputTokens > 0);
+  const { monthlyRequests: requests, inputTokens, outputTokens, cacheHitRate, batchRate, enableLongContext, cacheLifetimeMultiplier: cacheLifetime = 5, pricingWindow } = params;
+  function updateParam<K extends keyof typeof params>(key: K, value: (typeof params)[K]) {
+    updateScenario(current => ({ ...current, params: { ...current.params, [key]: value } }));
+  }
 
   // Batch gating: free $0/$0 models never show Batch slider even if metadata has 50%
   const supportsBatch =
@@ -72,6 +82,7 @@ export default function ModelCachingCalculatorClient({
     batchRate: effectiveBatchRate,
     enableLongContext: isLongContextActive,
     cacheLifetimeMultiplier: cacheLifetime,
+    pricingWindow,
   });
 
   const isAnthropic = model.providerOrg === 'Anthropic';
@@ -96,8 +107,9 @@ export default function ModelCachingCalculatorClient({
         outputTokens,
         cacheHitRate,
         batchRate: candSupportsBatch ? effectiveBatchRate : 0,
-        enableLongContext: Boolean(cand.tierThreshold && inputTokens > cand.tierThreshold),
+        enableLongContext,
         cacheLifetimeMultiplier: cacheLifetime,
+        pricingWindow,
       });
       const savingsUsd = cost.monthlyNetCost - candCost.monthlyNetCost;
       const savingsPct =
@@ -120,7 +132,8 @@ export default function ModelCachingCalculatorClient({
         cand.inputPerM > 0 &&
         cand.outputPerM > 0 &&
         !cand.modelId.includes(':free') &&
-        cand.contextWindow >= inputTokens
+        cand.contextWindow >= inputTokens + outputTokens &&
+        cand.maxOutputTokens >= outputTokens
     );
 
     const staticCandidates = eligible
@@ -158,7 +171,9 @@ export default function ModelCachingCalculatorClient({
     outputTokens,
     cacheHitRate,
     effectiveBatchRate,
+    enableLongContext,
     cacheLifetime,
+    pricingWindow,
   ]);
 
   const compareTargetId = cheaperAlternative
@@ -206,6 +221,7 @@ export default function ModelCachingCalculatorClient({
       batchRate: nextBatch,
       enableLongContext: nextLong,
       cacheLifetimeMultiplier: nextLifetime,
+      pricingWindow,
     });
 
     return {
@@ -224,7 +240,7 @@ export default function ModelCachingCalculatorClient({
   const handleToggleLongContext = () => {
     if (!hasExplicitTier || isAutoTriggered) return;
     const nextVal = !enableLongContext;
-    setEnableLongContext(nextVal);
+    updateParam('enableLongContext', nextVal);
     trackEvent(
       'calculator_interact',
       buildInteractPayload('long_context_switch', { enableLongContext: nextVal })
@@ -373,13 +389,13 @@ export default function ModelCachingCalculatorClient({
             <div className="min-h-[44px] flex items-center touch-pan-y">
               <input
                 type="range"
-                min={5000}
-                max={1000000}
+                min={0}
+                max={2000000}
                 step={5000}
                 value={requests}
                 onChange={(e) => {
                   const val = Number(e.target.value);
-                  setRequests(val);
+                  updateParam('monthlyRequests', val);
                   trackEventThrottled(
                     'calculator_interact',
                     buildInteractPayload('monthly_requests', { requests: val }),
@@ -403,13 +419,13 @@ export default function ModelCachingCalculatorClient({
             <div className="min-h-[44px] flex items-center touch-pan-y">
               <input
                 type="range"
-                min={1000}
-                max={maxInputTokens}
+                min={0}
+                max={Math.max(maxInputTokens, inputTokens)}
                 step={1000}
                 value={inputTokens}
                 onChange={(e) => {
                   const val = Number(e.target.value);
-                  setInputTokens(val);
+                  updateParam('inputTokens', val);
                   trackEventThrottled(
                     'calculator_interact',
                     buildInteractPayload('input_tokens', { inputTokens: val }),
@@ -439,7 +455,7 @@ export default function ModelCachingCalculatorClient({
                 value={cacheHitRate}
                 onChange={(e) => {
                   const val = Number(e.target.value);
-                  setCacheHitRate(val);
+                  updateParam('cacheHitRate', val);
                   trackEventThrottled(
                     'calculator_interact',
                     buildInteractPayload('cache_hit_rate', { cacheHitRate: val }),
@@ -463,13 +479,13 @@ export default function ModelCachingCalculatorClient({
             <div className="min-h-[44px] flex items-center touch-pan-y">
               <input
                 type="range"
-                min={100}
-                max={4096}
+                min={0}
+                max={8192}
                 step={100}
                 value={outputTokens}
                 onChange={(e) => {
                   const val = Number(e.target.value);
-                  setOutputTokens(val);
+                  updateParam('outputTokens', val);
                   trackEventThrottled(
                     'calculator_interact',
                     buildInteractPayload('output_tokens', { outputTokens: val }),
@@ -520,7 +536,7 @@ export default function ModelCachingCalculatorClient({
                 value={batchRate}
                 onChange={(e) => {
                   const val = Number(e.target.value);
-                  setBatchRate(val);
+                  updateParam('batchRate', val);
                   trackEventThrottled(
                     'calculator_interact',
                     buildInteractPayload('batch_offload_pct', { batchRate: val }),
@@ -646,12 +662,12 @@ export default function ModelCachingCalculatorClient({
               <input
                 type="range"
                 min={1}
-                max={20}
+                max={100}
                 step={1}
                 value={cacheLifetime}
                 onChange={(e) => {
                   const val = Number(e.target.value);
-                  setCacheLifetime(val);
+                  updateParam('cacheLifetimeMultiplier', val);
                   trackEventThrottled(
                     'calculator_interact',
                     buildInteractPayload('cache_lifetime', { cacheLifetime: val }),
@@ -699,7 +715,7 @@ export default function ModelCachingCalculatorClient({
             </div>
           )}
 
-          <div className="order-first sm:order-none lg:order-last p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/35 font-mono space-y-1">
+          <div ref={resultRef} className="order-first sm:order-none lg:order-last p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/35 font-mono space-y-1">
             <span className="text-[10px] uppercase text-emerald-700 dark:text-emerald-400 font-sans block font-semibold">
               {t.calculator.breakdownNetBill}
             </span>
@@ -719,6 +735,8 @@ export default function ModelCachingCalculatorClient({
           </div>
         </div>
       </div>
+
+      <ScenarioResultActions scenario={scenario} />
 
       {/* Savings Comparison & Routing Action Card */}
       <div className="rounded-2xl border border-indigo-200/90 dark:border-indigo-500/30 bg-gradient-to-br from-indigo-50/80 via-white to-emerald-50/60 dark:from-indigo-950/35 dark:via-zinc-900/75 dark:to-emerald-950/25 p-5 sm:p-6 backdrop-blur-md shadow-sm">
@@ -767,7 +785,7 @@ export default function ModelCachingCalculatorClient({
             </TrackedAffiliateLink>
 
             <Link
-              href={secondaryCompareHref}
+              href={active ? scenarioHref(secondaryCompareHref, scenario) : secondaryCompareHref}
               prefetch={false}
               onClick={() =>
                 trackEvent('calculator_savings_cta', {

@@ -3,6 +3,7 @@ import { en } from './en';
 
 export const es: TranslationDictionary = {
   domestic: en.domestic,
+  usage: en.usage,
   detail: en.detail,
   subscriptions: {
   faq: 'Preguntas frecuentes',
@@ -121,6 +122,7 @@ export const es: TranslationDictionary = {
     submitted: 'Enviados',
     confirmed: 'Confirmados',
     confirmationRate: 'Tasa de confirmación',
+    confirmationWindow: en.growth.confirmationWindow,
     eventCounts: 'Conteo de eventos de crecimiento',
   },
   common: {

@@ -1,7 +1,11 @@
 'use client';
 
-import React, { useState } from 'react';
+import Link from 'next/link';
 import { ModelPricingRule } from '@/types/pricing';
+import { DEFAULT_SCENARIO, scenarioHref } from '@/lib/scenarios';
+import ScenarioResultActions from './ScenarioResultActions';
+import { usePricingResult } from '@/lib/use-pricing-result';
+import { useActiveScenario } from '@/lib/use-active-scenario';
 import { calculateModelCost } from '@/lib/calculator-engine';
 import { formatCurrency, formatPerMillionPrice } from '@/lib/utils';
 import { useI18n } from '@/i18n/I18nProvider';
@@ -12,28 +16,29 @@ interface ModelDetailQuickSimulatorProps {
 }
 
 export default function ModelDetailQuickSimulator({ model }: ModelDetailQuickSimulatorProps) {
-  const { locale } = useI18n();
+  const { locale, t, getLocalizedPath } = useI18n();
   const isZh = locale === 'zh-CN' || locale === 'zh-TW';
 
-  const [requests, setRequests] = useState(100000);
-  const [inputTokens, setInputTokens] = useState(8000);
-  const [outputTokens, setOutputTokens] = useState(800);
-  const [cacheHitPercent, setCacheHitPercent] = useState(model.cacheDiscountPercent > 0 ? 75 : 0);
-  const [batchPercent, setBatchPercent] = useState(0);
+  const { scenario, updateScenario, active, ready } = useActiveScenario({
+    ...DEFAULT_SCENARIO,
+    baseline: model.modelId,
+    params: {
+      ...DEFAULT_SCENARIO.params, inputTokens: 8000, outputTokens: 800, cacheHitRate: model.cacheDiscountPercent > 0 ? 0.75 : 0,
+    },
+  });
+  const { params } = scenario;
+  const resultRef = usePricingResult<HTMLDivElement>('model', ready && params.inputTokens + params.outputTokens > 0);
+  const calculatorPath = getLocalizedPath(`/calculator/${encodeURIComponent(model.modelId)}/`);
+  const { monthlyRequests: requests, inputTokens, outputTokens, cacheHitRate, batchRate } = params;
+  function updateParam<K extends keyof typeof params>(key: K, value: (typeof params)[K]) {
+    updateScenario(current => ({ ...current, params: { ...current.params, [key]: value } }));
+  }
 
   const supportsBatch =
     model.batchDiscountPercent > 0 && (model.inputPerM > 0 || model.outputPerM > 0);
-  const effectiveBatchRate = supportsBatch ? batchPercent / 100 : 0;
-
-  const result = calculateModelCost(model, {
-    monthlyRequests: requests,
-    inputTokens,
-    outputTokens,
-    cacheHitRate: cacheHitPercent / 100,
-    batchRate: effectiveBatchRate,
-    enableLongContext: Boolean(model.tierThreshold && inputTokens > model.tierThreshold),
-    cacheLifetimeMultiplier: 5,
-  });
+  const cacheHitPercent = Math.round(cacheHitRate * 100);
+  const batchPercent = Math.round(batchRate * 100);
+  const result = calculateModelCost(model, params);
 
   return (
     <section
@@ -67,11 +72,11 @@ export default function ModelDetailQuickSimulator({ model }: ModelDetailQuickSim
             </div>
             <input
               type="range"
-              min={10000}
+              min={0}
               max={2000000}
               step={10000}
               value={requests}
-              onChange={(e) => setRequests(Number(e.target.value))}
+              onChange={(e) => updateParam('monthlyRequests', Math.max(1, Number(e.target.value)))}
               className="w-full accent-indigo-600"
             />
           </label>
@@ -87,11 +92,11 @@ export default function ModelDetailQuickSimulator({ model }: ModelDetailQuickSim
             </div>
             <input
               type="range"
-              min={500}
-              max={64000}
+              min={0}
+              max={256000}
               step={500}
               value={inputTokens}
-              onChange={(e) => setInputTokens(Number(e.target.value))}
+              onChange={(e) => updateParam('inputTokens', Number(e.target.value))}
               className="w-full accent-indigo-600"
             />
           </label>
@@ -107,11 +112,11 @@ export default function ModelDetailQuickSimulator({ model }: ModelDetailQuickSim
             </div>
             <input
               type="range"
-              min={100}
-              max={8000}
+              min={0}
+              max={8192}
               step={100}
               value={outputTokens}
-              onChange={(e) => setOutputTokens(Number(e.target.value))}
+              onChange={(e) => updateParam('outputTokens', Number(e.target.value))}
               className="w-full accent-indigo-600"
             />
           </label>
@@ -128,10 +133,10 @@ export default function ModelDetailQuickSimulator({ model }: ModelDetailQuickSim
             <input
               type="range"
               min={0}
-              max={95}
+              max={100}
               step={5}
               value={cacheHitPercent}
-              onChange={(e) => setCacheHitPercent(Number(e.target.value))}
+              onChange={(e) => updateParam('cacheHitRate', Number(e.target.value) / 100)}
               disabled={model.cacheDiscountPercent <= 0}
               className="w-full accent-emerald-600 disabled:opacity-40"
             />
@@ -153,14 +158,14 @@ export default function ModelDetailQuickSimulator({ model }: ModelDetailQuickSim
                 max={100}
                 step={10}
                 value={batchPercent}
-                onChange={(e) => setBatchPercent(Number(e.target.value))}
+                onChange={(e) => updateParam('batchRate', Number(e.target.value) / 100)}
                 className="w-full accent-indigo-600"
               />
             </label>
           )}
         </div>
 
-        <div className="lg:col-span-4 rounded-xl border border-indigo-500/25 bg-zinc-50 dark:bg-zinc-950/75 p-4 space-y-2.5 font-mono">
+        <div ref={resultRef} className="lg:col-span-4 rounded-xl border border-indigo-500/25 bg-zinc-50 dark:bg-zinc-950/75 p-4 space-y-2.5 font-mono">
           <div>
             <span className="text-[11px] font-sans uppercase tracking-wider text-zinc-500 block">
               {isZh ? '预计月度净账单' : 'Estimated Monthly Bill'}
@@ -191,6 +196,13 @@ export default function ModelDetailQuickSimulator({ model }: ModelDetailQuickSim
           )}
         </div>
       </div>
+      <Link
+        href={active ? scenarioHref(calculatorPath, scenario) : calculatorPath}
+        className="inline-flex min-h-11 items-center text-sm font-medium text-indigo-700 underline dark:text-indigo-300"
+      >
+        {t.usage.fullCalculator}
+      </Link>
+      <ScenarioResultActions scenario={scenario} />
     </section>
   );
 }

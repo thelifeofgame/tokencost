@@ -283,10 +283,12 @@ const GROWTH_EVENTS = [
   'simulator_run', 'advanced_toggle', 'scenario_save', 'scenario_share_copy',
   'subscribe_submit', 'subscribe_confirmed', 'digest_click',
   'subs_picker_complete', 'subs_affiliate_click', 'affiliate_click',
+  'pricing_result_view', 'usage_bill_analyzed',
 ] as const;
 
 const TOOL_INTERACT_EVENTS = new Set([
   'calculator_interact',
+  'usage_bill_analyzed',
   'smart_router_interact',
   'pricing_simulator_interact',
   'harness_overhead_simulate',
@@ -847,6 +849,7 @@ function resolveChannel(path: string): string {
   if (stripped.startsWith('/deals')) return 'Deals';
   if (stripped.startsWith('/calculator')) return 'Calculator';
   if (stripped.startsWith('/compare')) return 'Compare';
+  if (stripped.startsWith('/usage/')) return 'Usage';
   if (stripped.startsWith('/models')) return 'Models';
   if (stripped.startsWith('/harness')) return 'Harness';
   if (stripped.startsWith('/pricing')) return 'Pricing';
@@ -1673,7 +1676,9 @@ async function handleOverview(request: Request, env: Env): Promise<Response> {
           "SELECT sid, MAX(max_stage) AS max_stage FROM analytics_session_seen WHERE scope_type = 'd' AND scope_val >= ?1 AND scope_val <= ?2 GROUP BY sid"
         ).bind(dimStartDateKey, dimEndDateKey);
 
-  const [sessionStageRes, pagesRes, refRes, localeRes, deviceRes, partnerRes, eventRes, recentRes, retentionRes, growthRes] =
+  const confirmationCohortEnd = nowSec - 2 * 86400;
+  const confirmationCohortDays = range === '24h' ? 1 : range === '7d' ? 7 : 30;
+  const [sessionStageRes, pagesRes, refRes, localeRes, deviceRes, partnerRes, eventRes, recentRes, retentionRes, growthRes, confirmationRes] =
     await Promise.all([
       funnelQuery.all<SessionStageRow>(),
       env.DB.prepare(
@@ -1733,6 +1738,11 @@ async function handleOverview(request: Request, env: Env): Promise<Response> {
            AND dim_key IN (${GROWTH_EVENTS.map(() => '?').join(', ')})
          GROUP BY dim_key`
       ).bind(dimStartDateKey, dimEndDateKey, ...GROWTH_EVENTS).all<AnalyticsDimRow>(),
+      env.DB.prepare(
+        `SELECT COUNT(*) AS submitted, COUNT(confirmed_at) AS confirmed
+         FROM analytics_confirmation_attempts WHERE requested_at BETWEEN ?1 AND ?2`
+      ).bind(confirmationCohortEnd - confirmationCohortDays * 86400 + 1, confirmationCohortEnd)
+        .first<{ submitted: number; confirmed: number }>(),
     ]);
 
   let stage1 = 0;
@@ -1927,8 +1937,8 @@ async function handleOverview(request: Request, env: Env): Promise<Response> {
 
   const growthCounts = new Map((growthRes.results ?? []).map(row => [row.dim_key, toSafeInt(row.total)]));
   const cohortSize = retentionRes?.cohort_size ?? 0;
-  const submitted = growthCounts.get('subscribe_submit') ?? 0;
-  const confirmed = growthCounts.get('subscribe_confirmed') ?? 0;
+  const submitted = confirmationRes?.submitted ?? 0;
+  const confirmed = confirmationRes?.confirmed ?? 0;
 
   const payload = {
     growth: {

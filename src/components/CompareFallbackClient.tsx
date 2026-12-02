@@ -2,9 +2,10 @@
 
 import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { ChevronRight, Scale, ArrowLeft, AlertCircle } from 'lucide-react';
+import { ChevronRight, ArrowLeft, AlertCircle } from 'lucide-react';
 import { getComparisonData, isValidComparableModelId } from '@/lib/models-data';
 import { formatPerMillionPrice } from '@/lib/utils';
+import { useI18n } from '@/i18n/I18nProvider';
 import CompareDetailClient from '@/components/CompareDetailClient';
 
 /**
@@ -18,6 +19,7 @@ import CompareDetailClient from '@/components/CompareDetailClient';
  * 只做展示，不写入任何 SEO 索引（页面级已设 noindex）。
  */
 export default function CompareFallbackClient() {
+  const { t, getLocalizedPath } = useI18n();
   const [slug, setSlug] = useState<string | null>(null);
 
   useEffect(() => {
@@ -47,7 +49,7 @@ export default function CompareFallbackClient() {
   if (slug === null) {
     return (
       <div className="mx-auto max-w-3xl px-4 py-24 text-center text-sm text-zinc-500">
-        Loading comparison…
+        {t.common.loading}
       </div>
     );
   }
@@ -56,16 +58,15 @@ export default function CompareFallbackClient() {
     return (
       <div className="mx-auto max-w-3xl px-4 py-24 text-center space-y-4">
         <AlertCircle className="h-10 w-10 mx-auto text-amber-400" />
-        <h1 className="text-2xl font-bold text-zinc-100">Comparison not found</h1>
-        <p className="text-sm text-zinc-400">
-          We could not match “{slug}” to two models in our catalogue. Pick them
-          again from the compare hub.
+        <h1 className="text-2xl font-bold text-zinc-900 dark:text-zinc-100">{t.detail.unavailablePair}</h1>
+        <p className="text-sm text-zinc-600 dark:text-zinc-400">
+          {t.detail.unavailablePairBody}
         </p>
         <Link
-          href="/compare/"
+          href={getLocalizedPath('/compare/')}
           className="inline-flex items-center gap-2 rounded-lg border border-indigo-500/40 bg-indigo-500/10 px-4 py-2 text-sm font-semibold text-indigo-300 hover:bg-indigo-500/20 transition-colors"
         >
-          <ArrowLeft className="h-4 w-4" /> Back to Compare
+          <ArrowLeft className="h-4 w-4" /> {t.nav.compare}
         </Link>
       </div>
     );
@@ -75,53 +76,46 @@ export default function CompareFallbackClient() {
 
   return (
     <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-10 space-y-8">
-      <nav aria-label="Breadcrumb" className="flex items-center space-x-2 text-xs text-zinc-400">
-        <Link href="/" className="hover:text-zinc-200 transition-colors">Home</Link>
+      <nav aria-label={t.detail.breadcrumb} className="flex items-center space-x-2 text-xs text-zinc-400">
+        <Link href={getLocalizedPath('/')} className="hover:text-zinc-200 transition-colors">{t.nav.simulator}</Link>
         <ChevronRight className="h-3 w-3 text-zinc-600" />
-        <Link href="/compare/" className="hover:text-zinc-200 transition-colors">Compare</Link>
+        <Link href={getLocalizedPath('/compare/')} className="hover:text-zinc-200 transition-colors">{t.nav.compare}</Link>
         <ChevronRight className="h-3 w-3 text-zinc-600" />
-        <span className="text-zinc-200 font-medium truncate">
-          {modelA.modelName} vs {modelB.modelName}
+        <span className="text-zinc-800 dark:text-zinc-200 font-medium truncate">
+          {modelA.modelName} {t.common.vs} {modelB.modelName}
         </span>
       </nav>
 
       <header className="text-center space-y-3">
-        <div className="inline-flex items-center gap-2 rounded-full bg-indigo-500/10 border border-indigo-500/20 px-3 py-1 text-xs font-semibold text-indigo-400">
-          <Scale className="h-3.5 w-3.5" />
-          <span>On-demand comparison</span>
-        </div>
-        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-100">
+        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-100">
           {modelA.modelName}{' '}
-          <span className="text-zinc-500 font-sans font-light">vs</span>{' '}
+          <span className="text-zinc-500 font-sans font-light">{t.common.vs}</span>{' '}
           {modelB.modelName}
         </h1>
-        <p className="text-sm text-zinc-400 max-w-2xl mx-auto leading-relaxed">
-          {data.description}
-        </p>
       </header>
 
       <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {[modelA, modelB].map((m) => (
           <div
             key={m.modelId}
-            className="rounded-2xl border border-zinc-800/80 bg-zinc-900/60 p-5 backdrop-blur-md"
+            className="rounded-2xl border border-zinc-200 dark:border-zinc-800/80 bg-white dark:bg-zinc-900/60 p-5 backdrop-blur-md"
           >
             <div className="text-xs font-bold uppercase tracking-wider text-indigo-400">
               {m.providerOrg}
             </div>
-            <h2 className="text-lg font-extrabold text-zinc-100 mt-1">{m.modelName}</h2>
+            <h2 className="text-lg font-extrabold text-zinc-900 dark:text-zinc-100 mt-1">{m.modelName}</h2>
             <div className="mt-3 space-y-1.5 text-xs font-mono">
-              <div className="flex justify-between border-b border-zinc-800/50 py-1">
-                <span className="text-zinc-400 font-sans">Input / 1M</span>
-                <span className="text-zinc-100 font-bold">{formatPerMillionPrice(m.inputPerM)}</span>
+              <div className="flex justify-between border-b border-zinc-200 dark:border-zinc-800/50 py-1">
+                <span className="text-zinc-600 dark:text-zinc-400 font-sans">{t.detail.inputMillion}</span>
+                <span className="text-zinc-900 dark:text-zinc-100 font-bold">{formatPerMillionPrice(m.inputPerM)}</span>
               </div>
-              <div className="flex justify-between border-b border-zinc-800/50 py-1">
-                <span className="text-zinc-400 font-sans">Output / 1M</span>
-                <span className="text-zinc-100 font-bold">{formatPerMillionPrice(m.outputPerM)}</span>
+              <div className="flex justify-between border-b border-zinc-200 dark:border-zinc-800/50 py-1">
+                <span className="text-zinc-600 dark:text-zinc-400 font-sans">{t.detail.outputMillion}</span>
+                <span className="text-zinc-900 dark:text-zinc-100 font-bold">{formatPerMillionPrice(m.outputPerM)}</span>
               </div>
               <div className="flex justify-between py-1">
-                <span className="text-zinc-400 font-sans">Model ID</span>
-                <span className="text-zinc-300">{m.modelId}</span>
+                <span className="text-zinc-600 dark:text-zinc-400 font-sans">{t.usage.model}</span>
+                <span className="text-zinc-700 dark:text-zinc-300">{m.modelId}</span>
               </div>
             </div>
           </div>
@@ -130,12 +124,9 @@ export default function CompareFallbackClient() {
 
       <CompareDetailClient modelA={modelA} modelB={modelB} />
 
-      <div className="text-center text-xs text-zinc-500">
-        This long-tail comparison is generated on demand and is not indexed.{' '}
-        <Link href="/compare/" className="text-indigo-400 hover:text-indigo-300">
-          Browse curated comparisons →
-        </Link>
-      </div>
+      <Link href={getLocalizedPath('/compare/')} className="inline-flex min-h-11 items-center text-sm text-indigo-700 underline dark:text-indigo-300">
+        {t.nav.compare}
+      </Link>
     </div>
   );
 }

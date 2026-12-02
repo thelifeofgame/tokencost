@@ -11,10 +11,10 @@ import {
   getModelIndexableLocales,
   catalogUpdatedAt,
   comparisonUpdatedAt,
-  comparisonVerifiedAt,
   normalizedDataDate,
-  priceVerifiedAt,
+  priceUpdatedAt,
 } from '@/lib/pricing-detail-seo';
+import { usageIndexLocales } from '@/lib/usage-seo';
 import deals from '@/data/official_deals.json';
 import harness from '@/data/harness_tools.json';
 
@@ -66,7 +66,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     return detailRoutes(
       `/compare/${slug}/`,
       locales,
-      comparisonVerifiedAt(data.modelA.modelId, data.modelB.modelId)
+      [priceUpdatedAt(data.modelA.modelId), priceUpdatedAt(data.modelB.modelId)].filter(Boolean).sort().at(-1)
     );
   });
 
@@ -75,7 +75,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const models = MODELS_DATA.flatMap(({ modelId }) => {
     const locales = getModelIndexableLocales(modelId);
     if (locales.length === 0) return [];
-    return detailRoutes(`/models/${modelId}/`, locales, priceVerifiedAt(modelId));
+    return detailRoutes(`/models/${modelId}/`, locales, priceUpdatedAt(modelId));
   });
 
   const subscriptionPaths = [
@@ -96,6 +96,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     ...coreRoutes, ...comparisons, ...models, ...subscriptionRoutes,
+    ...detailRoutes('/usage/', usageIndexLocales),
     { url: buildLocalizedCanonical('/domestic-models/', 'zh-CN') },
   ];
 }
