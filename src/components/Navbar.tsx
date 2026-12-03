@@ -1,6 +1,7 @@
 'use client';
 
 import { subscriptionHref } from '@/lib/ai-subscriptions';
+import { tokenBarPath } from '@/lib/tokenbar-routes';
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -76,6 +77,7 @@ export default function Navbar() {
       hasLiveDot: true,
     },
     { href: '/ai-subscriptions', label: t.subscriptions.title, shortLabel: t.subscriptions.shortTitle },
+    { href: '/tokenbar', label: 'TokenBar' },
     { href: '/developers', label: t.nav.developers, shortLabel: t.nav.short.developers },
     { href: '/contact', label: t.nav.contact, shortLabel: t.nav.short.contact },
   ];
@@ -143,6 +145,8 @@ export default function Navbar() {
               const localizedHref =
                 link.href === '/ai-subscriptions'
                   ? subscriptionHref(locale)
+                  : link.href === '/tokenbar'
+                  ? tokenBarPath(locale === 'zh-CN' ? 'zh-CN' : 'en')
                   : link.href === '/domestic-models'
                   ? '/zh-CN/domestic-models/'
                   : getLocalizedPath(link.href);
@@ -289,6 +293,8 @@ export default function Navbar() {
               const localizedHref =
                 link.href === '/ai-subscriptions'
                   ? subscriptionHref(locale)
+                  : link.href === '/tokenbar'
+                  ? tokenBarPath(locale === 'zh-CN' ? 'zh-CN' : 'en')
                   : link.href === '/domestic-models'
                   ? '/zh-CN/domestic-models/'
                   : getLocalizedPath(link.href);
