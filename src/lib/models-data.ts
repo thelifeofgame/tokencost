@@ -21,10 +21,13 @@ import {
   normalizeCanonicalCompareSlug,
 } from './compare-slug-guards';
 import rawData from '@/data/model_pricing_schema.json';
+import openRouterModelIdsData from '@/data/openrouter_model_ids.json';
 import trendingComparisonsData from '@/data/trending_comparisons.json';
 import nonTokenModelsData from '@/data/non_token_models.json';
 import compareIndexAllowlistData from '@/data/compare_index_allowlist.json';
 import legacyCompareStaticSlugsData from '@/data/legacy_compare_static_slugs.json';
+
+const openRouterModelIds = new Map(Object.entries(openRouterModelIdsData));
 
 const FEATURED_PRIORITY_ORDER = [
   'gemini-4-neon',
@@ -142,7 +145,10 @@ function buildModelsData(): ModelPricingRule[] {
     };
 
     const isFrontier = isFrontierId(raw.modelId);
-    const openRouterAffiliate = `https://openrouter.ai/${raw.modelId}?ref=tokencostsai_com&utm_source=tokencostsai_com&utm_medium=model_affiliate`;
+    const openRouterModelId = openRouterModelIds.get(raw.modelId);
+    const openRouterAffiliate = openRouterModelId
+      ? `https://openrouter.ai/${openRouterModelId}?ref=tokencostsai_com&utm_source=tokencostsai_com&utm_medium=model_affiliate`
+      : undefined;
 
     const hostedProviders: HostedProvider[] = [
       {
@@ -153,15 +159,18 @@ function buildModelsData(): ModelPricingRule[] {
         supportsCaching: raw.cacheDiscountPercent > 0,
         affiliateUrl: raw.officialDocUrl,
       },
-      {
+    ];
+
+    if (openRouterAffiliate) {
+      hostedProviders.push({
         name: 'OpenRouter',
         inputPerM: raw.inputPerM,
         outputPerM: raw.outputPerM,
         cachedInputPerM: raw.cachedInputPerM,
         supportsCaching: raw.cacheDiscountPercent > 0,
         affiliateUrl: openRouterAffiliate,
-      },
-    ];
+      });
+    }
 
     const rule: ModelPricingRule = {
       modelId: raw.modelId,

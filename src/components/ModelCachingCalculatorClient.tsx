@@ -188,7 +188,7 @@ export default function ModelCachingCalculatorClient({
 
   const openRouterFallbackUrl =
     model.affiliateUrl ||
-    `https://openrouter.ai/${model.modelId}?ref=tokencostsai_com&utm_source=tokencostsai_com&utm_medium=model_affiliate`;
+    'https://openrouter.ai/?ref=tokencostsai_com&utm_source=tokencostsai_com&utm_medium=model_affiliate';
 
   const buildInteractPayload = (
     controlName: string,
