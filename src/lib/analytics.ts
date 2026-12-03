@@ -43,7 +43,7 @@ function getOrCreateVid(): string | undefined {
 
 export function isAnalyticsExcludedPath(pathname: string): boolean {
   const clean = (pathname || '/').replace(/^\/(zh-CN|zh-TW|ja|ko|es)(?=\/|$)/, '') || '/';
-  return clean === '/admin' || clean.startsWith('/admin/');
+  return clean === '/admin' || clean.startsWith('/admin/') || /^\/tokenbar\/dashboard\/?$/.test(clean);
 }
 
 function resolvePageGroup(pathname: string): string {

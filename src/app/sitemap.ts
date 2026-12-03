@@ -14,6 +14,7 @@ import {
   normalizedDataDate,
   priceUpdatedAt,
 } from '@/lib/pricing-detail-seo';
+import { TOKENBAR_LOCALES } from '@/lib/tokenbar-routes';
 import { usageIndexLocales } from '@/lib/usage-seo';
 import deals from '@/data/official_deals.json';
 import harness from '@/data/harness_tools.json';
@@ -97,6 +98,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...coreRoutes, ...comparisons, ...models, ...subscriptionRoutes,
     ...detailRoutes('/usage/', usageIndexLocales),
+    ...detailRoutes('/tokenbar/', TOKENBAR_LOCALES),
     { url: buildLocalizedCanonical('/domestic-models/', 'zh-CN') },
   ];
 }
