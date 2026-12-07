@@ -3,9 +3,12 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import s from './tokenbar.module.css';
+import { tokenBarDownloadCopy } from '@/i18n/locales/tokenbar-download';
 import { tokenBarPath, type TokenBarLanguage } from '@/lib/tokenbar-routes';
 
 type Props = { language: TokenBarLanguage };
+
+const downloadUrl = 'https://github.com/thelifeofgame/tokencostbar/actions/workflows/build.yml?query=branch%3Amain+is%3Asuccess';
 
 const providers = [
   { name: 'Codex', amount: 32, en: ['5-hour window', 'Resets in 1 h 18 min'], zh: ['5 小时窗口', '1 小时 18 分后重置'] },
@@ -16,6 +19,7 @@ const providers = [
 export default function TokenBarLanding({ language }: Props) {
   const zh = language === 'zh-CN';
   const t = (en: string, cn: string) => zh ? cn : en;
+  const download = tokenBarDownloadCopy[language];
   const home = tokenBarPath(language);
   const dashboard = home + 'dashboard/';
   const [active, setActive] = useState(0);
@@ -40,8 +44,8 @@ export default function TokenBarLanding({ language }: Props) {
         <p className={s.kicker}>{t('LOCAL-FIRST · BUILT FOR AI CODING', '面向 AI 编程工作流 · 本地优先')}</p>
         <h1>{t('AI limits.', 'AI 额度，')}<span>{t('At a glance.', '抬眼就知道。')}</span></h1>
         <p className={s.lead}>{t('See quota left, reset times, and local token usage in your menu bar. Spend less time checking dashboards and more time coding.', '把订阅余量、重置时间和本机 Token 用量放进菜单栏。少开几个网页，专心写代码。')}</p>
-        <div className={s.actions}><a href="#download" className={s.primary}>{t('Check release status', '查看下载状态')}</a><Link className={s.secondary} href={dashboard}>{t('Open usage dashboard', '打开用量看板')}</Link></div>
-        <p className={s.note}>{t('macOS in testing · No public download yet', 'macOS 正在验收 · 尚未开放公开下载')}</p>
+        <div className={s.actions}><a href={downloadUrl} className={s.primary}>{download.button}</a><Link className={s.secondary} href={dashboard}>{t('Open usage dashboard', '打开用量看板')}</Link></div>
+        <p className={s.note}>{download.platforms} · <a href="#download" className="underline underline-offset-2">{download.packages}</a></p>
       </div>
       <figure className={s.figure}>
         <div className={s.desktop}>
@@ -82,12 +86,23 @@ export default function TokenBarLanding({ language }: Props) {
       <div><p>{t('Connect the app on this computer, or import a snapshot or local logs. Usage charts and API-equivalent estimates stay in the dashboard.', '在用量看板连接本机 App，或导入快照和本地日志。真实用量、额度和 API 等价预算都在看板里。')}</p><Link className={s.primary} href={dashboard}>{t('Open usage dashboard', '打开用量看板')}</Link></div>
     </div></section>
     <section id="download" className={`${s.wrap} ${s.section}`}>
-      <p className={s.kicker}>{t('DESKTOP RELEASE', '桌面端发布')}</p><h2>{t('Download TokenBar', '下载 TokenBar')}</h2>
-      <p>{t('No public installer is available yet.', '目前尚未开放公开安装包。')}</p>
+      <h2>{download.title}</h2>
+      <p>{download.instructions}</p>
       <div className={s.downloadGrid}>
-        <article className={s.card}><h3>macOS</h3><p>{t('Local test build. Public distribution is pending.', '目前为本地测试版，等待公开发布。')}</p></article>
-        <article className={s.card}><h3>Windows</h3><p>{t('Real-device verification is still pending.', '真机验收还未完成。')}</p></article>
+        <article className={s.card}>
+          <h3>macOS</h3>
+          <dl className="space-y-2">
+            <div><dt>{download.appleSilicon}</dt><dd><code className="break-all text-sm">TokenBar-macos-apple-silicon</code> (.dmg)</dd></div>
+            <div><dt>{download.intel}</dt><dd><code className="break-all text-sm">TokenBar-macos-intel</code> (.dmg)</dd></div>
+          </dl>
+        </article>
+        <article className={s.card}>
+          <h3>Windows</h3>
+          <dl><div><dt>{download.windows}</dt><dd><code className="break-all text-sm">TokenBar-windows-x64</code> (.exe)</dd></div></dl>
+        </article>
       </div>
+      <div className={s.actions}><a href={downloadUrl} className={s.primary}>{download.button}</a></div>
+      <p className={s.note}>{download.buildNote}</p>
       <details className={s.faq}><summary>{t('Do I need the desktop app to view data?', '不安装桌面端也能看数据吗？')}</summary><p>{t('No. Import supported logs or a snapshot. Imported history is not a live quota connection.', '可以。看板支持导入本地日志或快照，导入历史不等于接入实时订阅额度。')}</p></details>
       <details className={s.faq}><summary>{t('Is the API-equivalent estimate my bill?', 'API 等价价值是我的实际账单吗？')}</summary><p>{t('No. It is an estimate based on model rates, not what you were charged or a guarantee of savings.', '不是。它按模型 API 费率估算，不代表实际扣费或保证能省的钱。')}</p></details>
     </section>
