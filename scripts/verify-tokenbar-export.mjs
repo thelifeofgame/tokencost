@@ -4,7 +4,7 @@ import { join, resolve } from 'node:path';
 
 const out = resolve(process.argv[2] ?? 'out');
 const read = path => readFileSync(join(out, path, 'index.html'), 'utf8');
-const downloadHref = 'href="https://github.com/thelifeofgame/tokencostbar/actions/workflows/build.yml?query=branch%3Amain+is%3Asuccess"';
+const downloadHref = 'href="https://github.com/thelifeofgame/tokencostbar/releases/latest"';
 
 for (const [base, title, dashboardTitle, downloadLabel] of [
   ['tokenbar', 'AI Quota &amp; Token Usage', 'TokenBar Usage Dashboard', 'Download from GitHub'],
@@ -17,8 +17,9 @@ for (const [base, title, dashboardTitle, downloadLabel] of [
   const downloadButtons = Array.from(landing.matchAll(/<a\b[^>]*>[^<]+<\/a>/g), ([link]) => link)
     .filter(link => link.includes(downloadHref) && link.endsWith(`>${downloadLabel}</a>`));
   assert.equal(downloadButtons.length, 2, `missing download buttons for ${base}`);
-  for (const artifact of ['TokenBar-macos-apple-silicon', 'TokenBar-macos-intel', 'TokenBar-windows-x64']) {
-    assert.ok(landing.includes(artifact), `missing ${artifact} for ${base}`);
+  assert.ok(!landing.includes('github.com/thelifeofgame/tokencostbar/actions/'), `stale Actions link for ${base}`);
+  for (const installer of ['macos-apple-silicon.dmg', 'macos-intel.dmg', 'windows-x64.exe']) {
+    assert.ok(landing.includes(installer), `missing ${installer} for ${base}`);
   }
   assert.ok(dashboard.includes(dashboardTitle), `missing dashboard metadata for ${base}`);
   assert.match(dashboard, /<meta name="robots" content="noindex,\s*follow"/);

@@ -8,7 +8,7 @@ import { tokenBarPath, type TokenBarLanguage } from '@/lib/tokenbar-routes';
 
 type Props = { language: TokenBarLanguage };
 
-const downloadUrl = 'https://github.com/thelifeofgame/tokencostbar/actions/workflows/build.yml?query=branch%3Amain+is%3Asuccess';
+const downloadUrl = 'https://github.com/thelifeofgame/tokencostbar/releases/latest';
 
 const providers = [
   { name: 'Codex', amount: 32, en: ['5-hour window', 'Resets in 1 h 18 min'], zh: ['5 小时窗口', '1 小时 18 分后重置'] },
@@ -92,13 +92,13 @@ export default function TokenBarLanding({ language }: Props) {
         <article className={s.card}>
           <h3>macOS</h3>
           <dl className="space-y-2">
-            <div><dt>{download.appleSilicon}</dt><dd><code className="break-all text-sm">TokenBar-macos-apple-silicon</code> (.dmg)</dd></div>
-            <div><dt>{download.intel}</dt><dd><code className="break-all text-sm">TokenBar-macos-intel</code> (.dmg)</dd></div>
+            <div><dt>{download.appleSilicon}</dt><dd><code className="break-all text-sm">macos-apple-silicon.dmg</code></dd></div>
+            <div><dt>{download.intel}</dt><dd><code className="break-all text-sm">macos-intel.dmg</code></dd></div>
           </dl>
         </article>
         <article className={s.card}>
           <h3>Windows</h3>
-          <dl><div><dt>{download.windows}</dt><dd><code className="break-all text-sm">TokenBar-windows-x64</code> (.exe)</dd></div></dl>
+          <dl><div><dt>{download.windows}</dt><dd><code className="break-all text-sm">windows-x64.exe</code></dd></div></dl>
         </article>
       </div>
       <div className={s.actions}><a href={downloadUrl} className={s.primary}>{download.button}</a></div>
