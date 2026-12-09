@@ -66,3 +66,7 @@ npm run build
 ## 📄 License
 
 This project is licensed under the MIT License.
+
+### Developer pricing tools
+
+[Install the local MCP, estimate a call, or reuse the versioned JSON/CSV snapshot](developer/pricing/README.md).

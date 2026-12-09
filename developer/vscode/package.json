@@ -1,0 +1,40 @@
+{
+  "name": "tokencostsai-local-pricing-preview",
+  "displayName": "TokenCostsAI Local Pricing",
+  "description": "Look up direct-provider text rates and estimate one call offline.",
+  "version": "0.1.0",
+  "private": true,
+  "publisher": "tokencostsai-local-preview",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/thelifeofgame/tokencost.git"
+  },
+  "engines": {
+    "vscode": "^1.96.0"
+  },
+  "main": "./dist/extension.cjs",
+  "categories": [
+    "Other"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "tokencostsaiLocal.price",
+        "title": "TokenCostsAI: Look Up Model Price"
+      },
+      {
+        "command": "tokencostsaiLocal.estimate",
+        "title": "TokenCostsAI: Estimate One Call"
+      }
+    ]
+  },
+  "scripts": {
+    "build": "esbuild extension.mjs --bundle --platform=node --format=cjs --external:vscode --outfile=dist/extension.cjs",
+    "package": "npm run build && vsce package --no-dependencies --skip-license",
+    "test": "npm run build && node --test test.cjs"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "4.1.1",
+    "esbuild": "0.28.2"
+  }
+}

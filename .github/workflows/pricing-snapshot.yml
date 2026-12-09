@@ -1,0 +1,35 @@
+name: Pricing snapshot archive
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 3 * * 1'
+  pull_request:
+    paths:
+      - 'developer/pricing/**'
+      - 'src/data/model_pricing_schema.json'
+      - 'src/lib/effective-pricing.mjs'
+      - '.github/workflows/pricing-snapshot.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+        working-directory: developer/pricing
+      - run: npm test
+        working-directory: developer/pricing
+      - run: node developer/pricing/archive-snapshot.mjs pricing-snapshot
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pricing-snapshot-${{ github.run_id }}-${{ github.run_attempt }}
+          path: pricing-snapshot/
+          if-no-files-found: error
+          retention-days: 90

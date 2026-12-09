@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "catalogAsOf",
+    "rows"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "catalogAsOf": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "route",
+          "mode",
+          "currency",
+          "unit",
+          "input",
+          "cachedInput",
+          "output",
+          "cacheWrite",
+          "contextWindow",
+          "maxOutputTokens",
+          "source",
+          "details"
+        ],
+        "properties": {
+          "route": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+/[a-z0-9.-]+$"
+          },
+          "mode": {
+            "const": "standard-text"
+          },
+          "currency": {
+            "const": "USD"
+          },
+          "unit": {
+            "const": "per_1m_tokens"
+          },
+          "input": {
+            "type": "number",
+            "minimum": 0
+          },
+          "cachedInput": {
+            "type": "number",
+            "minimum": 0
+          },
+          "output": {
+            "type": "number",
+            "minimum": 0
+          },
+          "cacheWrite": {
+            "type": "null"
+          },
+          "contextWindow": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "maxOutputTokens": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          },
+          "details": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
+      }
+    }
+  }
+}
