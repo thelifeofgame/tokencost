@@ -1,3 +1,4 @@
+import { tokenCost } from './token-cost.mjs';
 import { ModelPricingRule, SimulationParams, ModelCostBreakdown } from '@/types/pricing';
 
 /**
@@ -48,22 +49,22 @@ export function calculateModelCost(
     : baseCachedRate;
 
   // 2. Base cost per single request without caching and without batch discount
-  const baseInputCostSingle = (inputTokens / 1_000_000) * effectiveInputPerM;
-  const baseOutputCostSingle = (outputTokens / 1_000_000) * effectiveOutputPerM;
+  const baseInputCostSingle = tokenCost(inputTokens, effectiveInputPerM);
+  const baseOutputCostSingle = tokenCost(outputTokens, effectiveOutputPerM);
   const baseCostSingle = baseInputCostSingle + baseOutputCostSingle;
 
   // 3. Input cost with prompt caching
   const missTokens = inputTokens * (1 - cacheHitRate);
   const hitTokens = inputTokens * cacheHitRate;
 
-  const missCost = (missTokens / 1_000_000) * effectiveInputPerM;
-  const hitCost = (hitTokens / 1_000_000) * effectiveCacheReadPerM;
+  const missCost = tokenCost(missTokens, effectiveInputPerM);
+  const hitCost = tokenCost(hitTokens, effectiveCacheReadPerM);
 
   // Anthropic write surcharge amortization (if specified, e.g. +25% on initial write amortized over K calls)
   let amortizedWriteCost = 0;
   if (model.cacheWritePerM && model.cacheWritePerM > effectiveInputPerM) {
     const surcharge = (model.cacheWritePerM - effectiveInputPerM) / Math.max(1, cacheLifetimeMultiplier);
-    amortizedWriteCost = (inputTokens / 1_000_000) * surcharge;
+    amortizedWriteCost = tokenCost(inputTokens, surcharge);
   }
 
   const netInputCostBeforeBatch = missCost + hitCost + amortizedWriteCost;

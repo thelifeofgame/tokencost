@@ -1,0 +1,5 @@
+**/*
+!dist/
+!dist/extension.cjs
+!README.md
+!package.json
