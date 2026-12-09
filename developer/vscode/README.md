@@ -1,6 +1,6 @@
 # TokenCostsAI Local Pricing
 
-From a checkout containing PR #3, run `cd developer/vscode`, `npm ci`, `npm test` and `npm run package`. Install the resulting VSIX using **Extensions → Install from VSIX…** or:
+From a current checkout of this repository, run `cd developer/vscode`, `npm ci`, `npm test` and `npm run package`. Install the resulting VSIX using **Extensions → Install from VSIX…** or:
 
 ```sh
 code --install-extension tokencostsai-local-pricing-preview-0.1.0.vsix
