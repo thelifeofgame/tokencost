@@ -1,0 +1,3 @@
+"schemaVersion","catalogAsOf","route","mode","currency","unit","input","cachedInput","output","cacheWrite","contextWindow","maxOutputTokens","source","details"
+"1","2026-11-30T09:02:24.029314+08:00","openai/gpt-4.1-mini","standard-text","USD","per_1m_tokens","0.4","0.1","1.6","","1047576","32768","https://developers.openai.com/api/docs/models/gpt-4.1-mini","https://tokencostsai.com/calculator/gpt-4.1-mini/"
+"1","2026-11-30T09:02:24.029314+08:00","openai/gpt-4o-mini","standard-text","USD","per_1m_tokens","0.15","0.075","0.6","","128000","16384","https://developers.openai.com/api/docs/models/gpt-4o-mini","https://tokencostsai.com/calculator/gpt-4o-mini/"

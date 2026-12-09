@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.thelifeofgame/tokencost-pricing",
+  "description": "Read-only direct-provider token rates and single-call cost estimates.",
+  "version": "0.1.0",
+  "repository": {
+    "url": "https://github.com/thelifeofgame/tokencost",
+    "source": "github",
+    "subfolder": "developer/pricing"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.example.org/mcp"
+    }
+  ]
+}
