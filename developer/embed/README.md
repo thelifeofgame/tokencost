@@ -1,6 +1,6 @@
 # Embed a price card
 
-Depends on the pricing snapshot in PR #3. From the repo root run `node developer/embed/build.mjs` after a reviewed snapshot update. Commit the generated public/embed files with the change. The cards use HTML and CSS only.
+Uses the pricing snapshot in this repository. From the repo root run `node developer/embed/build.mjs` after a reviewed snapshot update. Commit the generated public/embed files with the change. The cards use HTML and CSS only.
 
 Preview with `python3 -m http.server 3101 --bind 127.0.0.1 --directory public`, then open /embed/openai/gpt-4o-mini/. Embed the preview with:
 
