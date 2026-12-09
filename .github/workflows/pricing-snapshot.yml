@@ -6,6 +6,8 @@ on:
   pull_request:
     paths:
       - 'developer/pricing/**'
+      - 'developer/vscode/**'
+      - 'src/lib/token-cost.mjs'
       - 'src/data/model_pricing_schema.json'
       - 'src/lib/effective-pricing.mjs'
       - '.github/workflows/pricing-snapshot.yml'
@@ -33,3 +35,26 @@ jobs:
           path: pricing-snapshot/
           if-no-files-found: error
           retention-days: 90
+  preview-extension:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+        working-directory: developer/vscode
+      - run: npm test
+        working-directory: developer/vscode
+      - run: npm run package
+        working-directory: developer/vscode
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vscode-pricing-preview-${{ github.run_id }}-${{ github.run_attempt }}
+          path: developer/vscode/*.vsix
+          if-no-files-found: error
+          retention-days: 30
