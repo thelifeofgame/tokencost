@@ -63,10 +63,55 @@ npm run build
 
 ---
 
+## Developer pricing tools
+
+The local tools below use a reviewed snapshot of OpenAI direct standard-text rates for **GPT-4o mini** and **GPT-4.1 mini**. They run offline after setup and do not need an API key. These are estimates, not invoices. The website's broader catalog is separate.
+
+### Install the VS Code extension (local preview)
+
+From the repository root, with Node.js 22.12+ and VS Code 1.96+:
+
+```bash
+cd developer/vscode
+npm ci
+npm run package
+code --install-extension tokencostsai-local-pricing-preview-0.1.0.vsix
+```
+
+If `code` is not on your PATH, select **Extensions → … → Install from VSIX…** and choose the generated file. Open the Command Palette and run **TokenCostsAI: Look Up Model Price** or **TokenCostsAI: Estimate One Call**. This preview is not published to VS Code Marketplace. [Extension guide](developer/vscode/README.md)
+
+### Install the pricing MCP (local)
+
+From the repository root:
+
+```bash
+cd developer/pricing
+npm ci
+npm test
+```
+
+For an MCP client with an `mcpServers` configuration (such as Claude Desktop), register the local server. Replace the path below with the absolute path to your checkout; if the client cannot find `node`, use its absolute executable path.
+
+```json
+{
+  "mcpServers": {
+    "tokencost": {
+      "command": "node",
+      "args": ["/absolute/path/to/tokencost/developer/pricing/server.mjs"]
+    }
+  }
+}
+```
+
+Use `get_model_price` to look up rates or `estimate_call_cost` to estimate a request. [MCP guide and sample inputs](developer/pricing/README.md). No public MCP endpoint is required for local install.
+
+### Data exports and embeddable cards
+
+- Download the [CSV](developer/pricing/snapshots/v1/prices.csv) or [JSON](developer/pricing/snapshots/v1/prices.json), with [schema](developer/pricing/snapshots/v1/schema.json) and [dataset notes](developer/pricing/dataset/README.md).
+- See the [iframe guide](developer/embed/README.md) for local preview and embedding after static hosting.
+
+---
+
 ## 📄 License
 
 This project is licensed under the MIT License.
-
-### Developer pricing tools
-
-[Install the local MCP, estimate a call, or reuse the versioned JSON/CSV snapshot](developer/pricing/README.md).
