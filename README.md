@@ -6,7 +6,22 @@
 
 > The Ultimate AI Bill Simulator & Smart Model Router for Developers, SaaS Builders, and AI FinOps.
 
-🌐 **Production Website**: [https://tokencostsai.com](https://tokencostsai.com)
+**Official website:** [TokenCosts AI (tokencostsai.com)](https://tokencostsai.com/)  
+**Official source repository:** [thelifeofgame/tokencost](https://github.com/thelifeofgame/tokencost)
+
+TokenCosts AI is a web-based LLM API pricing catalog, cost simulator, and model comparison tool. This repository contains the source for that website.
+
+## December 2026 API pricing spot check
+
+Checked on **December 11, 2026**, against the providers' published pricing. Rates are **USD per 1 million tokens** for direct, standard, paid text API requests, without caching, batch discounts, or tool fees. The example is a reproducible calculation, not a live API call or invoice.
+
+| Provider / API model ID | Input | Output | Example: 2,000 input + 100 output tokens | Official source |
+| --- | ---: | ---: | ---: | --- |
+| OpenAI / `gpt-4o-mini` | $0.15 | $0.60 | $0.000360 | [OpenAI model pricing](https://developers.openai.com/api/docs/models/gpt-4o-mini) |
+| OpenAI / `gpt-4.1-mini` | $0.40 | $1.60 | $0.000960 | [OpenAI model pricing](https://developers.openai.com/api/docs/models/gpt-4.1-mini) |
+| Google Gemini Developer API / `gemini-2.5-flash-lite` | $0.10 | $0.40 | $0.000240 | [Google standard paid-tier pricing](https://ai.google.dev/gemini-api/docs/pricing#gemini-2.5-flash-lite) |
+
+Example formula: `(2,000 × input rate + 100 × output rate) ÷ 1,000,000`. For current rates and cache or batch scenarios, see the [TokenCosts AI model pricing catalog](https://tokencostsai.com/models/) and [cost calculator](https://tokencostsai.com/calculator/).
 
 ---
 
